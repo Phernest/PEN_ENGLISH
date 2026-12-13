@@ -132,9 +132,11 @@ export async function switchTab(tab, opts = {}) {
   uiState.currentTab = tab;
 
   // Sync URL hash for native browser Back/Forward & F5 persistence
+  // NEVER clobber OAuth callback tokens (#access_token=...) before Supabase parses them!
   if (!opts.fromHash && typeof window !== "undefined") {
+    const hasOAuthHash = /(?:access_token=|refresh_token=|provider_token=)/.test(window.location.hash || "");
     const desiredHash = `#${tab}`;
-    if (window.location.hash !== desiredHash) {
+    if (!hasOAuthHash && window.location.hash !== desiredHash) {
       try {
         if (opts.replaceHash) {
           window.history.replaceState(null, "", desiredHash);
@@ -362,7 +364,29 @@ document.addEventListener("DOMContentLoaded", async () => {
       updateAccountHeaderUi();
     }
   });
-  initSupabaseAuth();
+  // Detect OAuth callback URL (#access_token=... or ?code=... or ?error=...)
+  const rawHash = window.location.hash || "";
+  const rawSearch = window.location.search || "";
+  const hasOAuthCallback = /(?:access_token=|refresh_token=|error_description=)/.test(rawHash)
+    || /[?&](?:code|error|error_description)=/.test(rawSearch);
+  const urlParams = new URLSearchParams(rawSearch);
+  const oauthErrDesc = urlParams.get("error_description") || new URLSearchParams(rawHash.replace(/^#/, "")).get("error_description");
+  if (oauthErrDesc) {
+    showToast(`Đăng nhập thất bại: ${oauthErrDesc}`, "error");
+    try { window.history.replaceState(null, "", `${window.location.pathname}#dashboard`); } catch (e) {}
+  }
+
+  // If returning from Google OAuth, MUST await initSupabaseAuth() BEFORE switchTab()
+  // so Supabase parses #access_token / ?code before hash routing updates to #dashboard!
+  const authReadyPromise = initSupabaseAuth();
+  if (hasOAuthCallback) {
+    await authReadyPromise;
+    try {
+      if (window.location.search.includes("code=") || /(?:access_token=|refresh_token=)/.test(window.location.hash || "")) {
+        window.history.replaceState(null, "", `${window.location.pathname}#dashboard`);
+      }
+    } catch (e) {}
+  }
 
   document.getElementById("brandHomeBtn").addEventListener("click", () => switchTab("dashboard"));
   document.querySelectorAll(".nav-btn, .mobile-nav-btn").forEach(btn => btn.addEventListener("click", () => {

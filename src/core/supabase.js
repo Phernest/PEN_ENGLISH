@@ -20,6 +20,7 @@ export async function ensureSupabaseClient() {
     clientPromise = import("@supabase/supabase-js").then(({ createClient }) => {
       clientInstance = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
         auth: {
+          flowType: "pkce",
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: true
