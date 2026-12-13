@@ -178,7 +178,7 @@ export function renderReading() {
                   </div>
                   <div class="p-4 bg-white border-t border-cream-border space-y-2.5 text-sm sm:text-base">
                     <p class="text-ink-700 leading-relaxed"><strong class="text-ink-900">Giải thích:</strong> ${q.explanation}</p>
-                    <div class="p-3 rounded-xl bg-honey-50 text-ink-900 text-sm"><strong class="text-honey-600">Dẫn chứng:</strong> ${q.theory}</div>
+                    <div class="p-3 rounded-xl bg-honey-50 text-ink-900 text-sm"><strong class="text-honey-600">Dẫn chứng:</strong> ${escapeHtml(String(q.theory || "").replace(/^Dẫn chứng\s*:?\s*/i, ""))}</div>
                   </div>
                 </div>
               ` : ''}

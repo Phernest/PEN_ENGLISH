@@ -356,5 +356,7 @@ export const appHooks = {
   syncExamTimer: () => {},
   buildFlashcardQueue: () => {},
   buildTheoryUnitMarkup: () => "",
-  ensureTheoryModule: async () => {}
+  ensureTheoryModule: async () => {},
+  setBreadcrumb: () => {},
+  syncSidebarSubNav: () => {}
 };

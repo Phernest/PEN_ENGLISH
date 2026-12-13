@@ -10,13 +10,13 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-honey-100 selection:text-ink-900">
 
-  <!-- FIXED COLLAPSIBLE LEFT SIDEBAR APP SHELL (Desktop >= 1024px) -->
-  <aside id="appSidebar" aria-label="Điều hướng chính" class="hidden lg:flex fixed inset-y-0 left-0 z-30 bg-white border-r border-cream-border flex-col select-none no-print">
+  <!-- FIXED COLLAPSIBLE OLIVE-GREEN LEFT SIDEBAR (nyanenglish.com inspired, Desktop >= 1024px) -->
+  <aside id="appSidebar" aria-label="Điều hướng chính" class="hidden lg:flex fixed inset-y-0 left-0 z-30 flex-col select-none no-print">
     <!-- Brand Header Row -->
-    <div class="sb-brand-row h-[60px] px-4 border-b border-cream-border flex items-center justify-between gap-2 shrink-0">
+    <div class="sb-brand-row h-[54px] px-3.5 flex items-center justify-between gap-2 shrink-0">
       <button id="sidebarBrandBtn" type="button" class="flex items-center gap-2.5 text-left min-w-0 group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-cream-bg border border-cream-border flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-honey-200 transition">
-          <svg viewBox="0 0 40 40" class="w-6 h-6" aria-hidden="true">
+        <div class="w-8 h-8 rounded-full bg-[#FFFAF0] shadow-xs flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+          <svg viewBox="0 0 40 40" class="w-5.5 h-5.5" aria-hidden="true">
             <path d="M18 11 C15 6, 12 6, 11 9 C14 10, 16 11, 18 12" fill="#4E9456"/>
             <path d="M21 11 C24 5, 28 6, 28 9 C25 10, 23 11, 21 12" fill="#6BB172"/>
             <rect x="19.2" y="10" width="1.8" height="4" rx="1" fill="#377740"/>
@@ -31,73 +31,132 @@
           </svg>
         </div>
         <div class="sb-label min-w-0">
-          <div class="font-extrabold text-ink-900 text-[15.5px] leading-tight tracking-tight truncate">nyanpen301</div>
-          <div class="text-[10px] font-extrabold text-honey-700 uppercase tracking-wider">Connectivity 2</div>
+          <div class="font-extrabold text-[#FFFAF0] text-[15px] leading-tight tracking-tight truncate">nyanpen301</div>
+          <div class="text-[9.5px] font-bold text-[#C7D6A7] uppercase tracking-wider">Connectivity 2</div>
         </div>
-      </button>
-      <button id="sidebarToggleBtn" type="button" title="Thu gọn / Mở rộng thanh bên" aria-label="Thu gọn thanh bên" class="sb-label w-8 h-8 rounded-xl hover:bg-cream-bg text-ink-500 hover:text-ink-900 inline-flex items-center justify-center transition shrink-0">
-        <svg class="w-4 h-4" aria-hidden="true"><use href="#i-panel-left-close"/></svg>
       </button>
     </div>
 
-    <!-- Primary Structured Navigation (4 Study Steps + Home) -->
-    <nav id="desktopNav" class="flex-1 overflow-y-auto custom-scroll px-3 py-4 space-y-1.5">
-      <div class="sb-section-title px-2.5 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-ink-400">Học PEN301 theo 4 bước</div>
-
-      <button data-tab="dashboard" title="Trang chủ: Chọn Unit & việc cần học hôm nay" class="nav-btn sb-nav-item w-full px-3 py-2.5 rounded-xl text-[13.5px] font-semibold flex items-center justify-between gap-2 transition">
+    <!-- Primary Structured Navigation (Grouped Olive Sidebar — compact rhythm fits 100% inside 800px height!) -->
+    <nav id="desktopNav" class="flex-1 overflow-y-auto custom-scroll px-2.5 py-1.5 space-y-0.5">
+      <!-- Top Quick Items -->
+      <button type="button" data-tab="dashboard" data-sb-tip="Trang chủ" aria-label="Trang chủ" class="nav-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
         <span class="flex items-center gap-2.5 min-w-0">
           <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-map"/></svg>
-          <span class="sb-label truncate">Trang chủ</span>
+          <span class="sb-label truncate">Hôm nay</span>
         </span>
       </button>
 
-      <button data-tab="theory" data-nav-group="theory" title="Lý thuyết chuẩn PEN301: Sách 2 trang, Sơ đồ tư duy & 12 Bẫy thi" class="nav-btn sb-nav-item w-full px-3 py-2.5 rounded-xl text-[13.5px] font-semibold flex items-center justify-between gap-2 transition">
+      <button type="button" data-tab="mindmap" data-sb-tip="Sơ đồ tư duy" aria-label="Sơ đồ tư duy" class="nav-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
         <span class="flex items-center gap-2.5 min-w-0">
-          <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-library"/></svg>
-          <span class="sb-label truncate">1. Lý thuyết</span>
+          <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-network"/></svg>
+          <span class="sb-label truncate">Sơ đồ tư duy</span>
         </span>
       </button>
 
-      <button data-tab="flashcards" title="Từ vựng IPA: Học mới 4 chặng & Ôn SRS (Thẻ + Gõ tay)" class="nav-btn sb-nav-item w-full px-3 py-2.5 rounded-xl text-[13.5px] font-semibold flex items-center justify-between gap-2 transition">
-        <span class="flex items-center gap-2.5 min-w-0">
-          <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-layers"/></svg>
-          <span class="sb-label truncate">2. Từ vựng</span>
-        </span>
-        <span id="navDueBadge" class="sb-badge-full text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-honey-100 text-honey-700 tabular-nums shrink-0">0</span>
-      </button>
-
-      <button data-tab="practice" data-nav-group="practice" title="Luyện tập 3 kỹ năng: Trắc nghiệm (500), Đọc hiểu (10), Luyện Viết (50)" class="nav-btn sb-nav-item w-full px-3 py-2.5 rounded-xl text-[13.5px] font-semibold flex items-center justify-between gap-2 transition">
-        <span class="flex items-center gap-2.5 min-w-0">
-          <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-check-square"/></svg>
-          <span class="sb-label truncate">3. Luyện tập</span>
-        </span>
-        <span class="sb-badge-full text-[10px] font-bold text-ink-400 shrink-0">Q·Đ·V</span>
-      </button>
-
-      <div class="pt-3 mt-3 border-t border-cream-border">
-        <button data-tab="exam" title="Phòng Thi Ảo PEN301 (45 phút)" class="nav-btn nav-exam-btn sb-nav-item w-full px-3 py-2.5 rounded-xl text-[13.5px] font-extrabold flex items-center justify-between gap-2 border transition">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-timer"/></svg>
-            <span class="sb-label truncate">4. Thi thử</span>
-          </span>
-          <span id="navExamLiveBadge" class="sb-badge-full hidden font-mono text-[10.5px] px-1.5 py-0.5 rounded-full bg-rose-500 text-white tabular-nums shrink-0"></span>
+      <!-- Group 1: Nền tảng (Lý thuyết & Từ vựng with contextual sub-items) -->
+      <div class="sb-group pt-2 mt-1.5 border-t border-white/10 space-y-0.5" data-sb-group="foundation">
+        <button type="button" class="sb-group-hdr sb-section-title w-full px-2.5 py-0.5 flex items-center justify-between text-[10.5px] font-bold text-[#B8C89A] hover:text-[#FFFAF0] transition" aria-expanded="true">
+          <span>Nền tảng</span>
+          <svg class="sb-group-chev w-3.5 h-3.5 transition-transform" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button>
+        <div class="sb-group-body space-y-0.5">
+          <button type="button" data-tab="theory" data-sb-tip="Lý thuyết PEN301" aria-label="Lý thuyết PEN301" class="nav-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-library"/></svg>
+              <span class="sb-label truncate">Lý thuyết</span>
+            </span>
+          </button>
+          <div id="sbSubTheory" class="sb-sub-list hidden pl-8 pr-1 py-0.5 space-y-0.5">
+            <button type="button" data-sb-theory-mode="book" class="sb-sub-item w-full text-left px-2.5 py-1 rounded-lg text-[12px] transition">Sách 2 trang</button>
+            <button type="button" data-sb-theory-mode="scroll" class="sb-sub-item w-full text-left px-2.5 py-1 rounded-lg text-[12px] transition">Đọc dọc</button>
+            <button type="button" data-sb-theory-mode="cheatsheet" class="sb-sub-item w-full text-left px-2.5 py-1 rounded-lg text-[12px] transition">12 Bẫy thi</button>
+          </div>
+
+          <button type="button" data-tab="flashcards" data-sb-tip="Từ vựng IPA & SRS" aria-label="Từ vựng IPA và SRS" class="nav-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-layers"/></svg>
+              <span class="sb-label truncate">Từ vựng</span>
+            </span>
+            <span id="navDueBadge" class="sb-badge-full text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-full bg-black/20 text-[#FFFAF0] tabular-nums shrink-0">0</span>
+          </button>
+          <div id="sbSubVocab" class="sb-sub-list hidden pl-8 pr-1 py-0.5 space-y-0.5">
+            <button type="button" data-sb-fc-view="hub" class="sb-sub-item w-full text-left px-2.5 py-1 rounded-lg text-[12px] transition">Tổng quan kho từ</button>
+            <button type="button" data-sb-fc-view="srs_review" class="sb-sub-item w-full text-left px-2.5 py-1 rounded-lg text-[12px] transition">Ôn tập SRS</button>
+            <button type="button" data-sb-fc-view="study" class="sb-sub-item w-full text-left px-2.5 py-1 rounded-lg text-[12px] transition">Học theo Unit</button>
+            <button type="button" data-sb-fc-view="dictionary" class="sb-sub-item w-full text-left px-2.5 py-1 rounded-lg text-[12px] transition">Tra cứu IPA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 2: Kỹ năng & Luyện tập -->
+      <div class="sb-group pt-2 mt-1.5 border-t border-white/10 space-y-0.5" data-sb-group="practice">
+        <button type="button" class="sb-group-hdr sb-section-title w-full px-2.5 py-0.5 flex items-center justify-between text-[10.5px] font-bold text-[#B8C89A] hover:text-[#FFFAF0] transition" aria-expanded="true">
+          <span>Kỹ năng luyện tập</span>
+          <svg class="sb-group-chev w-3.5 h-3.5 transition-transform" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="sb-group-body space-y-0.5">
+          <button type="button" data-tab="quiz" data-sb-tip="Trắc nghiệm (500)" aria-label="Trắc nghiệm 500 câu" class="nav-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-check-square"/></svg>
+              <span class="sb-label truncate">Trắc nghiệm</span>
+            </span>
+            <span id="navQuizCount" class="sb-badge-full text-[10.5px] font-bold text-[#C7D6A7] tabular-nums shrink-0">500</span>
+          </button>
+
+          <button type="button" data-tab="reading" data-sb-tip="Đọc hiểu (10)" aria-label="Đọc hiểu 10 bài" class="nav-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-book-open-text"/></svg>
+              <span class="sb-label truncate">Đọc hiểu</span>
+            </span>
+            <span id="navReadCount" class="sb-badge-full text-[10.5px] font-bold text-[#C7D6A7] tabular-nums shrink-0">10</span>
+          </button>
+
+          <button type="button" data-tab="writing" data-sb-tip="Luyện Viết (50)" aria-label="Luyện Viết 50 đề" class="nav-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-pen-tool"/></svg>
+              <span class="sb-label truncate">Luyện Viết</span>
+            </span>
+            <span id="navWriteCount" class="sb-badge-full text-[10.5px] font-bold text-[#C7D6A7] tabular-nums shrink-0">50</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Group 3: Luyện thi -->
+      <div class="sb-group pt-2 mt-1.5 border-t border-white/10 space-y-0.5" data-sb-group="exam">
+        <button type="button" class="sb-group-hdr sb-section-title w-full px-2.5 py-0.5 flex items-center justify-between text-[10.5px] font-bold text-[#B8C89A] hover:text-[#FFFAF0] transition" aria-expanded="true">
+          <span>Kiểm tra</span>
+          <svg class="sb-group-chev w-3.5 h-3.5 transition-transform" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="sb-group-body space-y-0.5">
+          <button type="button" data-tab="exam" data-sb-tip="Phòng Thi Ảo (45p)" aria-label="Phòng Thi Ảo 45 phút" class="nav-btn nav-exam-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-timer"/></svg>
+              <span class="sb-label truncate">Phòng Thi Ảo</span>
+            </span>
+            <span id="navExamLiveBadge" class="sb-badge-full hidden font-mono text-[10.5px] px-1.5 py-0.5 rounded-full bg-rose-500 text-white tabular-nums shrink-0"></span>
+          </button>
+        </div>
       </div>
     </nav>
 
-    <!-- Bottom Sidebar Mastery Summary + Expand Rail Toggle -->
-    <div class="p-3 border-t border-cream-border space-y-2 shrink-0">
-      <div class="sb-progress-box p-3 rounded-2xl bg-cream-bg border border-cream-border space-y-1.5">
+    <!-- Bottom Sidebar Collapse Trigger + Mastery Summary -->
+    <div class="px-2.5 pb-2.5 pt-1.5 border-t border-white/10 space-y-1.5 shrink-0">
+      <button id="sidebarToggleBtn" type="button" aria-label="Thu gọn thanh bên" class="sb-label w-full px-2.5 py-1 rounded-lg text-[11.5px] font-bold text-[#C7D6A7] hover:text-[#FFFAF0] hover:bg-white/10 inline-flex items-center gap-2 transition">
+        <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-panel-left-close"/></svg>
+        <span>Thu gọn</span>
+      </button>
+      <div class="sb-progress-box p-2.5 rounded-2xl bg-black/20 border border-white/10 space-y-1">
         <div class="flex items-center justify-between text-[11px] font-extrabold">
-          <span class="text-ink-600">Tiến độ ôn PEN301</span>
-          <span id="sbOverallPct" class="text-honey-700 tabular-nums">0%</span>
+          <span class="text-[#E3ECD2]">Tiến độ PEN301</span>
+          <span id="sbOverallPct" class="text-[#F4C055] tabular-nums">0%</span>
         </div>
-        <div class="h-1.5 rounded-full bg-cream-sand overflow-hidden">
-          <div id="sbOverallBar" class="h-full bg-honey-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        <div class="h-1.5 rounded-full bg-white/15 overflow-hidden">
+          <div id="sbOverallBar" class="h-full bg-[#F4C055] rounded-full transition-all duration-300" style="width:0%"></div>
         </div>
-        <div id="sbStreakLine" class="text-[11px] font-bold text-ink-500">Chuỗi 0 ngày • 10 Unit</div>
+        <div id="sbStreakLine" class="text-[10.5px] font-bold text-[#C7D6A7]">Chuỗi 0 ngày • 0 từ SRS</div>
       </div>
-      <button id="sidebarExpandBtn" type="button" title="Mở rộng thanh bên" aria-label="Mở rộng thanh bên" class="hidden w-full h-9 rounded-xl hover:bg-cream-bg text-ink-500 hover:text-ink-900 items-center justify-center transition">
+      <button id="sidebarExpandBtn" type="button" data-sb-tip="Mở rộng menu" aria-label="Mở rộng thanh bên" class="hidden w-full h-9 rounded-xl bg-white/10 hover:bg-white/20 text-[#FFFAF0] items-center justify-center transition">
         <svg class="w-4 h-4" aria-hidden="true"><use href="#i-panel-left-open"/></svg>
       </button>
     </div>
@@ -105,34 +164,32 @@
 
   <!-- RIGHT MAIN APP WORKSPACE (Shifted cleanly beside Left Sidebar on Desktop) -->
   <div id="appWorkspace" class="min-h-screen flex flex-col">
-  <!-- SLIM WORKSPACE TOP BAR (Desktop Context Bar + Mobile Brand Bar) -->
-  <header class="sticky top-0 z-20 bg-[#F3EFE7]/95 border-b border-cream-border">
+  <!-- SOLID OPAQUE WARM-PAPER TOP BAR (Zero text bleed-through when scrolling Reading!) -->
+  <header class="sticky top-0 z-20 bg-[#FFFAF0] border-b border-[#E3DCC7] shadow-[0_1px_0_rgba(43,51,24,0.04)]">
     <div class="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-7 h-[58px] sm:h-[60px] flex items-center justify-between gap-2">
       <!-- Mobile/Tablet Brand Mascot -->
       <button id="brandHomeBtn" type="button" class="lg:hidden flex items-center gap-2 text-left shrink-0 group focus:outline-none">
-        <div class="w-8 h-8 rounded-xl bg-white shadow-nyan-pill border border-cream-border flex items-center justify-center group-hover:scale-105 transition">
+        <div class="w-8 h-8 rounded-full bg-[#435622] shadow-xs flex items-center justify-center group-hover:scale-105 transition">
           <svg viewBox="0 0 40 40" class="w-6 h-6" aria-hidden="true">
             <path d="M18 11 C15 6, 12 6, 11 9 C14 10, 16 11, 18 12" fill="#4E9456"/>
             <path d="M21 11 C24 5, 28 6, 28 9 C25 10, 23 11, 21 12" fill="#6BB172"/>
             <rect x="19.2" y="10" width="1.8" height="4" rx="1" fill="#377740"/>
-            <polygon points="10,16 13,10 17,14" fill="#8C8F94"/>
-            <polygon points="30,16 27,10 23,14" fill="#8C8F94"/>
-            <ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#8C8F94"/>
-            <circle cx="15.5" cy="22.5" r="1.4" fill="#FFFFFF"/>
-            <circle cx="24.5" cy="22.5" r="1.4" fill="#FFFFFF"/>
+            <polygon points="10,16 13,10 17,14" fill="#D5D7DA"/>
+            <polygon points="30,16 27,10 23,14" fill="#D5D7DA"/>
+            <ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#D5D7DA"/>
+            <circle cx="15.5" cy="22.5" r="1.4" fill="#2B3318"/>
+            <circle cx="24.5" cy="22.5" r="1.4" fill="#2B3318"/>
             <ellipse cx="13" cy="25.5" rx="1.8" ry="1.1" fill="#F28C28" opacity="0.85"/>
             <ellipse cx="27" cy="25.5" rx="1.8" ry="1.1" fill="#F28C28" opacity="0.85"/>
-            <path d="M17.5 24.5 Q18.8 26.2 20 24.5 Q21.2 26.2 22.5 24.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M17.5 24.5 Q18.8 26.2 20 24.5 Q21.2 26.2 22.5 24.5" fill="none" stroke="#2B3318" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
         </div>
         <span class="font-extrabold text-ink-900 text-[15px] tracking-tight">nyanpen301</span>
       </button>
 
-      <!-- Desktop Workspace Context Breadcrumb -->
+      <!-- Desktop Workspace Context Breadcrumb (Synced live with active view & Theory/Vocab sub-mode) -->
       <div class="hidden lg:flex items-center gap-2 min-w-0">
-        <span class="text-xs font-extrabold text-ink-400">Workspace</span>
-        <span class="text-ink-300 text-xs">/</span>
-        <span id="workspaceBreadcrumb" class="text-sm font-extrabold text-ink-900 truncate">Lộ trình học PEN301</span>
+        <span id="workspaceBreadcrumb" class="text-[15px] font-extrabold text-[#2B3318] tracking-tight truncate">Trang chủ PEN301</span>
       </div>
 
       <!-- Floating White Pill Buttons on Right -->
@@ -251,14 +308,14 @@
   </main>
   </div> <!-- /#appWorkspace -->
 
-  <!-- FLOATING CUTE CAT HELPER (Desktop/Tablet only) -->
-  <button id="floatingCatBtn" type="button" title="Mở bảng tra nhanh Lý thuyết PEN301"
-    class="hidden md:flex fixed bottom-5 right-5 z-30 group items-center gap-2 focus:outline-none">
-    <span class="hidden lg:inline-block px-3 py-1.5 rounded-full bg-white text-ink-900 text-xs font-bold shadow-nyan-pill border border-cream-border opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition">
-      Tra nhanh lý thuyết!
+  <!-- FLOATING CUTE CAT HELPER (Unified 1-click tactile pill on Desktop/Tablet during Quiz & Reading) -->
+  <button id="floatingCatBtn" type="button" aria-label="Mở bảng tra nhanh Lý thuyết PEN301"
+    class="hidden md:flex fixed bottom-5 right-5 z-30 group items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full bg-white hover:bg-[#FFF9ED] border-2 border-[#E3DCC7] hover:border-[#F4C055] shadow-nyan cursor-pointer transition hover:-translate-y-0.5 active:translate-y-0 focus:outline-none">
+    <span class="text-xs font-extrabold text-[#2B3318] whitespace-nowrap">
+      Tra lý thuyết
     </span>
-    <div class="w-12 h-12 rounded-full bg-white shadow-nyan border-2 border-cream-border flex items-center justify-center hover:scale-110 transition">
-      <svg viewBox="0 0 48 48" class="w-9 h-9" aria-hidden="true">
+    <span class="w-9 h-9 rounded-full bg-[#FFFAF0] border border-[#E3DCC7] flex items-center justify-center shrink-0">
+      <svg viewBox="0 0 48 48" class="w-7 h-7" aria-hidden="true">
         <path d="M22 12 C18 6, 14 7, 13 10 C17 11, 20 12, 22 13" fill="#5D934A"/>
         <path d="M25 12 C29 6, 33 7, 34 10 C30 11, 27 12, 25 13" fill="#73AC5E"/>
         <rect x="23" y="11" width="2" height="5" rx="1" fill="#497A39"/>
@@ -271,12 +328,12 @@
         <ellipse cx="33" cy="30.5" rx="2.2" ry="1.3" fill="#F2992E" opacity="0.85"/>
         <path d="M21 29.5 Q22.5 31.8 24 29.5 Q25.5 31.8 27 29.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
-    </div>
+    </span>
   </button>
 
-  <!-- QUICK THEORY SLIDE-OVER DRAWER -->
+  <!-- QUICK THEORY SLIDE-OVER DRAWER (invisible + pointer-events-none when closed so edge/shadow never peeks!) -->
   <div id="theoryDrawerBackdrop" class="fixed inset-0 bg-ink-900/35 z-40 hidden transition-opacity"></div>
-  <aside id="theoryDrawer" role="dialog" aria-modal="true" aria-label="Tra nhanh Lý thuyết PEN301" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-[#FBF8F1] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-cream-border">
+  <aside id="theoryDrawer" role="dialog" aria-modal="true" aria-label="Tra nhanh Lý thuyết PEN301" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-[#FBF8F1] shadow-2xl z-50 transform translate-x-full invisible pointer-events-none transition-all duration-200 flex flex-col border-l border-cream-border">
     <div class="px-6 py-5 border-b border-cream-border flex items-center justify-between bg-white">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl bg-honey-50 border border-honey-100 text-honey-600 flex items-center justify-center">
@@ -452,8 +509,8 @@
     </div>
   </div>
 
-  <!-- MOBILE BOTTOM NAVIGATION (Exact 1-to-1 match with 5 Desktop Pillars) -->
-  <nav id="mobileBottomNav" aria-label="Điều hướng nhanh" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 rounded-t-[24px] border-t border-cream-border shadow-nyan-dock px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-1 no-print">
+  <!-- MOBILE BOTTOM NAVIGATION (Solid opaque warm paper so card text NEVER bleeds behind nav labels!) -->
+  <nav id="mobileBottomNav" aria-label="Điều hướng nhanh" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFAF0] rounded-t-[24px] border-t border-[#E3DCC7] shadow-nyan-dock px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-1 no-print">
     <button type="button" data-btab="dashboard" class="mobile-bottom-nav-btn min-h-[50px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-ink-500 transition">
       <svg class="w-[18px] h-[18px]" aria-hidden="true"><use href="#i-map"/></svg>
       <span>Trang chủ</span>

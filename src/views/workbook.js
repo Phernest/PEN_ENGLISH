@@ -206,13 +206,13 @@ function renderLeftPageContent(unitObj, spread) {
   return `
     <div class="flex flex-col h-full">
       <!-- Fixed Running Header -->
-      <div class="px-6 sm:px-8 pt-5 pb-3 border-b border-stone-200 flex items-center justify-between gap-2 shrink-0">
+      <div class="px-5 xl:px-7 pt-5 pb-3 border-b border-stone-200 flex items-center justify-between gap-2 shrink-0">
         <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700">${escapeHtml(lp.kicker || `${unitObj.code} • LÝ THUYẾT`)}</span>
         <span class="text-[11px] font-semibold text-stone-400 truncate">${escapeHtml(unitObj.title)}</span>
       </div>
 
       <!-- Scrollable Paper Body -->
-      <div class="flex-1 overflow-y-auto custom-scroll px-6 sm:px-8 py-5 space-y-5">
+      <div class="flex-1 overflow-y-auto custom-scroll px-5 xl:px-7 py-5 space-y-5">
         <div class="space-y-2">
           <h2 class="wb-serif text-xl sm:text-[23px] font-bold text-stone-900 leading-snug tracking-tight">
             ${escapeHtml(lp.heading || spread.topic)}
@@ -225,10 +225,10 @@ function renderLeftPageContent(unitObj, spread) {
         </div>
       </div>
 
-      <!-- Fixed Running Footer -->
-      <div class="px-6 sm:px-8 py-2.5 border-t border-stone-200/80 flex items-center justify-between gap-2 text-[11px] font-semibold text-stone-400 shrink-0">
-        <span class="truncate" title="${escapeHtml((unitObj.sources || ["Connectivity 2 SB & TB"]).join(" • "))}">${escapeHtml((unitObj.sources || [`Connectivity 2 • ${unitObj.code}`]).join(" · "))}</span>
-        <span class="font-mono text-stone-500 shrink-0">Trang ${leftPageNum}</span>
+      <!-- Fixed Running Footer (Clean wrap — never awkwardly cut mid-word with ellipsis) -->
+      <div class="px-5 xl:px-7 py-2.5 border-t border-stone-200/80 flex items-start justify-between gap-3 text-[10.5px] leading-snug font-semibold text-stone-500 shrink-0">
+        <span class="min-w-0 break-words">${escapeHtml((unitObj.sources || [`Connectivity 2 • ${unitObj.code}`]).join(" · "))}</span>
+        <span class="font-mono text-stone-600 shrink-0 whitespace-nowrap">Trang ${leftPageNum}</span>
       </div>
     </div>
   `;
@@ -296,7 +296,7 @@ function renderRightPageContent(unitObj, spread) {
   return `
     <div class="flex flex-col h-full">
       <!-- Fixed Running Header -->
-      <div class="px-6 sm:px-8 pt-5 pb-3 border-b border-stone-200 flex items-center justify-between gap-2 shrink-0">
+      <div class="px-5 xl:px-7 pt-5 pb-3 border-b border-stone-200 flex items-center justify-between gap-2 shrink-0">
         <span class="text-[11px] font-extrabold uppercase tracking-widest text-stone-500">
           ${escapeHtml(rp.kicker || (isMiniTest ? "KIỂM TRA CUỐI CHƯƠNG" : "VÍ DỤ & THỰC HÀNH NHANH"))}
         </span>
@@ -315,7 +315,7 @@ function renderRightPageContent(unitObj, spread) {
       </div>
 
       <!-- Scrollable Paper Body -->
-      <div class="flex-1 overflow-y-auto custom-scroll px-6 sm:px-8 py-5 space-y-5">
+      <div class="flex-1 overflow-y-auto custom-scroll px-5 xl:px-7 py-5 space-y-5">
         <!-- AUDIO EXAMPLES (Clean hairline-separated list, no nested boxes) -->
         ${examples.length ? `
           <section class="space-y-2 pb-4 border-b border-stone-200">
@@ -466,9 +466,9 @@ function renderRightPageContent(unitObj, spread) {
       </div>
 
       <!-- Fixed Running Footer -->
-      <div class="px-6 sm:px-8 py-2.5 border-t border-stone-200/80 flex items-center justify-between text-[11px] font-semibold text-stone-400 shrink-0">
-        <span>${escapeHtml(spread.topic)}</span>
-        <span class="font-mono text-stone-500">Trang ${rightPageNum}</span>
+      <div class="px-5 xl:px-7 py-2.5 border-t border-stone-200/80 flex items-center justify-between gap-3 text-[11px] font-semibold text-stone-500 shrink-0">
+        <span class="min-w-0 break-words">${escapeHtml(spread.topic)}</span>
+        <span class="font-mono text-stone-600 shrink-0 whitespace-nowrap">Trang ${rightPageNum}</span>
       </div>
     </div>
   `;
@@ -555,6 +555,9 @@ export function renderWorkbookView(cheatsheetHtmlBuilder = null) {
     mode = "book";
     uiState.theoryViewMode = "book";
   }
+
+  // Keep Workspace Breadcrumb & Olive Sidebar Sub-Menu 100% synced with active mode!
+  appHooks.syncSidebarSubNav?.();
 
   const unitObj = units.find(u => u.unitId === uiState.activeTheoryUnit) || units[0];
   uiState.activeTheoryUnit = unitObj.unitId;
@@ -690,15 +693,15 @@ export function renderWorkbookView(cheatsheetHtmlBuilder = null) {
             }">Trang ${spreadIdx * 2 + 2}: Ví dụ &amp; Bài tập</button>
           </div>
 
-          <!-- BOOK CONTAINER + RIGHT-EDGE PROTRUDING INDEX TABS -->
-          <div class="relative flex items-stretch">
+          <!-- BOOK CONTAINER + RIGHT-EDGE PROTRUDING INDEX TABS (min-w-0 prevents 1280px overlap!) -->
+          <div class="relative w-full min-w-0 flex items-stretch gap-0">
             <!-- Open Book Shell -->
-            <div id="wbBookStage" class="wb-book-shell relative flex-1 rounded-2xl overflow-hidden lg:h-[calc(100vh-232px)] lg:min-h-[470px] lg:max-h-[630px] min-h-[480px]">
+            <div id="wbBookStage" class="wb-book-shell relative flex-1 min-w-0 rounded-2xl overflow-hidden lg:h-[calc(100vh-232px)] lg:min-h-[470px] lg:max-h-[630px] min-h-[480px]">
               <!-- Center Book Spine Shadow (Desktop 2-Page Spread) -->
               <div class="hidden lg:block wb-spine-shadow absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-20"></div>
 
               <!-- 2-Page Grid -->
-              <div class="grid grid-cols-1 lg:grid-cols-2 h-full ${animCls}">
+              <div class="grid grid-cols-1 lg:grid-cols-2 h-full min-w-0 ${animCls}">
                 <!-- LEFT PAGE -->
                 <div class="wb-page-left h-full min-w-0 overflow-hidden ${mobSide === "left" ? "block" : "hidden lg:block"} lg:border-r lg:border-stone-300/60">
                   ${renderLeftPageContent(unitObj, spread)}
@@ -710,20 +713,20 @@ export function renderWorkbookView(cheatsheetHtmlBuilder = null) {
               </div>
             </div>
 
-            <!-- PROTRUDING BOOK INDEX TABS (Unit 1..10 along Right Edge on Desktop) -->
-            <div class="hidden lg:flex flex-col justify-center gap-1 py-4 -ml-[1px] z-10 shrink-0 no-print" aria-label="Mục lục chương Unit 1–10">
+            <!-- PROTRUDING BOOK INDEX TABS (Unit 1..10 along Right Edge on Desktop — z-20 & flush outside shell) -->
+            <div class="hidden lg:flex flex-col justify-center gap-1 py-4 pl-0.5 z-20 shrink-0 no-print" aria-label="Mục lục chương Unit 1–10">
               ${units.map(u => {
                 const active = u.unitId === unitObj.unitId;
                 const done = !!wp.completedUnits[u.unitId];
                 return `
                   <button type="button" data-wb-unit="${u.unitId}"
                     title="${escapeHtml(u.code)}: ${escapeHtml(u.title)}${done ? " (Đã hoàn thành)" : ""}"
-                    class="wb-unit-tab pl-2.5 pr-3 py-1.5 rounded-r-xl border border-l-0 text-[11px] font-extrabold transition-all flex items-center gap-1.5 ${
+                    class="wb-unit-tab min-w-[44px] pl-2.5 pr-2.5 py-1.5 rounded-r-xl border text-[11px] font-extrabold transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
                       active
-                        ? "bg-honey-500 text-white border-honey-600 translate-x-0.5 shadow-sm"
+                        ? "bg-honey-500 text-white border-honey-600 shadow-sm"
                         : done
                           ? "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-stone-300"
-                          : "bg-[#F7F3EA] hover:bg-white text-stone-600 border-stone-300"
+                          : "bg-[#F7F3EA] hover:bg-white text-stone-700 border-stone-300"
                     }">
                     <span>U${u.unitId}</span>
                     ${done ? `<span class="w-1.5 h-1.5 rounded-full ${active ? "bg-white" : "bg-emerald-500"}"></span>` : ""}

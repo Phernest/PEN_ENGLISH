@@ -1,5 +1,5 @@
 import "./styles/app.css";
-import { db, ensureDatasets } from "./core/data-loader.js";
+import { db, ensureDatasets, areDatasetsReady, preloadCoreDatasets } from "./core/data-loader.js";
 import {
   appState,
   uiState,
@@ -87,13 +87,59 @@ const VALID_TABS = new Set(["dashboard", "mindmap", "theory", "flashcards", "qui
 const TAB_BREADCRUMBS = {
   dashboard: "Trang chủ PEN301",
   mindmap: "Lý thuyết / Sơ đồ tư duy",
-  theory: "Lý thuyết / Sách học 2 trang",
+  theory: "Lý thuyết / Sách 2 trang",
   flashcards: "Từ vựng & Ôn SRS",
   quiz: "Luyện tập / Trắc nghiệm (500 câu)",
   reading: "Luyện tập / Đọc hiểu (10 bài)",
   writing: "Luyện tập / Luyện Viết (50 đề)",
   exam: "Phòng Thi Ảo PEN301"
 };
+
+const THEORY_MODE_BREADCRUMBS = {
+  book: "Lý thuyết / Sách 2 trang",
+  scroll: "Lý thuyết / Đọc dọc",
+  cheatsheet: "Lý thuyết / 12 Bẫy thi"
+};
+
+const FC_SUBVIEW_BREADCRUMBS = {
+  hub: "Từ vựng / Tổng quan kho từ",
+  srs_review: "Từ vựng / Ôn tập SRS",
+  study: "Từ vựng / Học theo Unit",
+  dictionary: "Từ vựng / Tra cứu IPA"
+};
+
+export function updateWorkspaceBreadcrumb(label) {
+  const bcEl = document.getElementById("workspaceBreadcrumb");
+  if (bcEl && label) bcEl.textContent = label;
+}
+
+export function syncSidebarSubNav() {
+  const tab = uiState.currentTab;
+  const subTheory = document.getElementById("sbSubTheory");
+  const subVocab = document.getElementById("sbSubVocab");
+  if (subTheory) {
+    const showT = tab === "theory";
+    subTheory.classList.toggle("hidden", !showT);
+    if (showT) {
+      const m = uiState.theoryViewMode || "book";
+      subTheory.querySelectorAll("[data-sb-theory-mode]").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.sbTheoryMode === m);
+      });
+      updateWorkspaceBreadcrumb(THEORY_MODE_BREADCRUMBS[m] || TAB_BREADCRUMBS.theory);
+    }
+  }
+  if (subVocab) {
+    const showV = tab === "flashcards";
+    subVocab.classList.toggle("hidden", !showV);
+    if (showV) {
+      const sv = uiState.fcState?.subView || "hub";
+      subVocab.querySelectorAll("[data-sb-fc-view]").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.sbFcView === sv);
+      });
+      updateWorkspaceBreadcrumb(FC_SUBVIEW_BREADCRUMBS[sv] || TAB_BREADCRUMBS.flashcards);
+    }
+  }
+}
 
 export function syncSidebarExamFocus() {
   const inLiveExam = uiState.currentTab === "exam" && appState.activeExam?.status === "in_progress";
@@ -105,7 +151,9 @@ export function updateSidebarProgressUi() {
   const learnedV = Object.values(appState.srs || {}).filter(s => s && s.lastReviewed).length;
   const answeredR = Object.keys(appState.readingProgress || {}).length;
   const totalUnitsWeight = 500 + 272 + 40;
-  const pct = Math.min(100, Math.round(((answeredQ + learnedV + answeredR) / totalUnitsWeight) * 100));
+  const doneTotal = answeredQ + learnedV + answeredR;
+  const rawPct = Math.round((doneTotal / totalUnitsWeight) * 100);
+  const pct = doneTotal > 0 && rawPct === 0 ? 1 : Math.min(100, rawPct);
   const pctEl = document.getElementById("sbOverallPct");
   const barEl = document.getElementById("sbOverallBar");
   const streakEl = document.getElementById("sbStreakLine");
@@ -155,28 +203,19 @@ export async function switchTab(tab, opts = {}) {
   if (target) target.classList.remove("hidden");
 
   document.querySelectorAll(".nav-btn").forEach(btn => {
-    const isExamBtn = btn.classList.contains("nav-exam-btn");
-    const isTheoryGroup = btn.dataset.navGroup === "theory";
-    const isPracticeGroup = btn.dataset.navGroup === "practice";
-    const active = btn.dataset.tab === tab
-      || (isTheoryGroup && (tab === "theory" || tab === "mindmap"))
-      || (isPracticeGroup && (tab === "quiz" || tab === "reading" || tab === "writing"));
-    if (isExamBtn) {
-      btn.className = `nav-btn nav-exam-btn sb-nav-item w-full px-3 py-2.5 rounded-xl text-[13.5px] font-extrabold flex items-center justify-between gap-2 border transition ${
-        active
-          ? "bg-honey-500 text-white border-honey-500 shadow-sm"
-          : "bg-honey-50 text-honey-700 border-honey-200 hover:bg-honey-100"
-      }`;
-    } else {
-      btn.className = `nav-btn sb-nav-item w-full px-3 py-2.5 rounded-xl text-[13.5px] flex items-center justify-between gap-2 transition ${
-        active
-          ? "bg-cream-bg text-ink-900 font-extrabold border border-cream-border shadow-xs"
-          : "text-ink-600 hover:text-ink-900 hover:bg-cream-bg/65 font-semibold border border-transparent"
-      }`;
+    const active = btn.dataset.tab === tab;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-current", active ? "page" : "false");
+    if (active) {
+      const grp = btn.closest(".sb-group");
+      if (grp && grp.classList.contains("is-group-collapsed")) {
+        grp.classList.remove("is-group-collapsed");
+        grp.querySelector(".sb-group-hdr")?.setAttribute("aria-expanded", "true");
+      }
     }
   });
-  const bcEl = document.getElementById("workspaceBreadcrumb");
-  if (bcEl) bcEl.textContent = TAB_BREADCRUMBS[tab] || "nyanpen301";
+  updateWorkspaceBreadcrumb(TAB_BREADCRUMBS[tab] || "nyanpen301");
+  syncSidebarSubNav();
   // Show Floating Cat quick-theory helper ONLY on Desktop/Tablet (>=768px) during Quiz & Reading (never overlap Mobile Bottom Nav!)
   const catBtn = document.getElementById("floatingCatBtn");
   if (catBtn) {
@@ -213,13 +252,22 @@ export async function switchTab(tab, opts = {}) {
     }`;
   });
 
-  if (target && !target.innerHTML.trim()) {
-    renderLoadingSkeleton(target);
+  const needed = TAB_DATASETS[tab] || [];
+  const isInstantReady = !!viewCache[tab] && areDatasetsReady(needed);
+  let skeletonTimer = null;
+  if (target && !target.innerHTML.trim() && !isInstantReady) {
+    skeletonTimer = setTimeout(() => {
+      if (token === pendingNavToken && !target.innerHTML.trim()) {
+        renderLoadingSkeleton(target);
+      }
+    }, 110);
   }
 
   try {
-    const needed = TAB_DATASETS[tab] || [];
-    const [mod] = await Promise.all([loadViewModule(tab), ensureDatasets(needed)]);
+    const [mod] = isInstantReady
+      ? [viewCache[tab]]
+      : await Promise.all([loadViewModule(tab), ensureDatasets(needed)]);
+    if (skeletonTimer) clearTimeout(skeletonTimer);
     if (token !== pendingNavToken) return; // superseded by faster click
 
     if (tab === "dashboard") mod.renderDashboard();
@@ -252,6 +300,8 @@ export async function switchTab(tab, opts = {}) {
 
 // Register cross-view hooks
 appHooks.switchTab = switchTab;
+appHooks.setBreadcrumb = updateWorkspaceBreadcrumb;
+appHooks.syncSidebarSubNav = syncSidebarSubNav;
 appHooks.ensureTheoryModule = async () => {
   await Promise.all([loadViewModule("theory"), ensureDatasets(["theory"])]);
 };
@@ -263,7 +313,7 @@ appHooks.closeTheoryDrawer = () => {
   if (viewCache.theory) viewCache.theory.closeTheoryDrawer();
   else {
     document.getElementById("theoryDrawerBackdrop")?.classList.add("hidden");
-    document.getElementById("theoryDrawer")?.classList.add("translate-x-full");
+    document.getElementById("theoryDrawer")?.classList.add("translate-x-full", "invisible", "pointer-events-none");
   }
 };
 appHooks.buildFlashcardQueue = (resetBatchIdx = false) => {
@@ -335,6 +385,42 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("sidebarExpandBtn")?.addEventListener("click", () => applySidebarCollapsed(false));
   document.getElementById("sidebarBrandBtn")?.addEventListener("click", () => switchTab("dashboard"));
   appHooks.syncSidebarExamFocus = syncSidebarExamFocus;
+
+  // Collapsible Sidebar Section Groups (nyanenglish.com style)
+  document.querySelectorAll(".sb-group-hdr").forEach(hdr => hdr.addEventListener("click", () => {
+    const grp = hdr.closest(".sb-group");
+    if (!grp) return;
+    const willCollapse = !grp.classList.contains("is-group-collapsed");
+    grp.classList.toggle("is-group-collapsed", willCollapse);
+    hdr.setAttribute("aria-expanded", String(!willCollapse));
+  }));
+
+  // Sidebar Contextual Sub-Items (Lý thuyết: Sách 2 trang / Đọc dọc / 12 Bẫy thi)
+  document.querySelectorAll("[data-sb-theory-mode]").forEach(btn => btn.addEventListener("click", () => {
+    uiState.theoryViewMode = btn.dataset.sbTheoryMode || "book";
+    if (uiState.currentTab === "theory" && viewCache.theory) {
+      viewCache.theory.renderTheory();
+      syncSidebarSubNav();
+    } else {
+      switchTab("theory");
+    }
+  }));
+
+  // Sidebar Contextual Sub-Items (Từ vựng: Tổng quan / Ôn SRS / Học Unit / Tra cứu IPA)
+  document.querySelectorAll("[data-sb-fc-view]").forEach(btn => btn.addEventListener("click", async () => {
+    const sv = btn.dataset.sbFcView || "hub";
+    uiState.fcState.subView = sv;
+    if (sv === "srs_review") {
+      uiState.fcState.deckFilter = "srs_due";
+    } else if (sv === "study" && uiState.fcState.deckFilter === "srs_due") {
+      uiState.fcState.deckFilter = "unit_1";
+    }
+    await switchTab("flashcards");
+    if (sv === "srs_review" && viewCache.flashcards?.openSrsReviewSession) {
+      viewCache.flashcards.openSrsReviewSession();
+    }
+    syncSidebarSubNav();
+  }));
 
   document.getElementById("openAuthModalBtn")?.addEventListener("click", openAuthModal);
   document.getElementById("closeAuthModalBtn")?.addEventListener("click", closeAuthModal);
@@ -898,5 +984,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     await switchTab(initialHashTab, { replaceHash: true });
   } else {
     await switchTab("dashboard", { replaceHash: true });
+  }
+
+  // Silently warm local JSON datasets & view chunks in idle time so tab switching is instant (zero "Đang tải..." flash)
+  const warmCache = () => {
+    preloadCoreDatasets();
+    ["theory", "mindmap", "flashcards", "quiz", "reading", "writing", "exam"].forEach(v => {
+      loadViewModule(v).catch(() => {});
+    });
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(warmCache, { timeout: 1200 });
+  } else {
+    setTimeout(warmCache, 250);
   }
 });

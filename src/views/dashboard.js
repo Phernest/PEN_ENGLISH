@@ -229,7 +229,10 @@ export function renderDashboard() {
 
   const srs = getSrsCounts();
   const learnedV = srs.mastered + srs.learning;
-  const overallPct = Math.min(100, Math.round(((answeredQ + learnedV + answeredR) / Math.max(1, totalQ + Math.max(1, srs.total) + totalR)) * 100));
+  const doneTotal = answeredQ + learnedV + answeredR;
+  const denomTotal = Math.max(1, totalQ + Math.max(1, srs.total) + totalR);
+  const rawPct = Math.round((doneTotal / denomTotal) * 100);
+  const overallPct = doneTotal > 0 && rawPct === 0 ? 1 : Math.min(100, rawPct);
 
   const isCram3 = (appState.planMode || "cram3") === "cram3";
   const activePlanArr = isCram3 ? db.STUDY_PLAN_CRAM : db.STUDY_PLAN;

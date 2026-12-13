@@ -37,6 +37,7 @@ export const db = {
 };
 
 const loadedMap = new Map();
+const resolvedSet = new Set();
 
 export function loadDataset(name) {
   if (loadedMap.has(name)) return loadedMap.get(name);
@@ -88,6 +89,7 @@ export function loadDataset(name) {
       default:
         break;
     }
+    resolvedSet.add(name);
     return data;
   }).catch(err => {
     loadedMap.delete(name);
@@ -98,9 +100,24 @@ export function loadDataset(name) {
 }
 
 export function isDatasetLoaded(name) {
-  return loadedMap.has(name);
+  return resolvedSet.has(name);
+}
+
+export function areDatasetsReady(names = []) {
+  return names.every(n => resolvedSet.has(n));
 }
 
 export async function ensureDatasets(names) {
+  if (areDatasetsReady(names)) return;
   await Promise.all(names.map(loadDataset));
+}
+
+const PRELOAD_CORE_LIST = ["study-plan", "workbook", "theory", "vocab", "knowledge-graph", "reading", "quiz", "writing", "exam"];
+let _preloaded = false;
+export function preloadCoreDatasets() {
+  if (_preloaded) return;
+  _preloaded = true;
+  PRELOAD_CORE_LIST.forEach(name => {
+    loadDataset(name).catch(() => {});
+  });
 }

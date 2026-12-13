@@ -811,12 +811,12 @@ export function renderWriting() {
             </div>
           </div>
 
-          <!-- Single-Row Horizontally Scrollable Quick-Insert Connector Bar -->
-          <div class="px-4 py-2 bg-[#FAF8F5] border-b border-cream-border flex items-center gap-1.5 flex-nowrap overflow-x-auto custom-scroll shrink-0 no-print">
-            <span class="text-[11px] font-bold text-gray-400 shrink-0 mr-0.5">Chèn nhanh:</span>
+          <!-- 2-Row Wrapped Quick-Insert Connector Bar (1-tap access, zero horizontal scrolling) -->
+          <div class="px-4 py-2 bg-[#FAF8F5] border-b border-cream-border flex flex-wrap items-center gap-1.5 shrink-0 no-print">
+            <span class="text-[11px] font-bold text-ink-500 shrink-0 mr-0.5">Chèn nhanh:</span>
             ${quickConnectors.map(c => `
               <button type="button" data-insert-text="${escapeHtml(c)}"
-                class="wr-insert-chip min-h-[34px] shrink-0 px-2.5 py-1 rounded-lg bg-white hover:bg-honey-50 border border-cream-border hover:border-honey-300 text-xs font-bold text-gray-700 hover:text-honey-700 transition whitespace-nowrap">+ ${escapeHtml(c)}</button>
+                class="wr-insert-chip min-h-[30px] px-2.5 py-1 rounded-lg bg-white hover:bg-honey-50 border border-cream-border hover:border-honey-300 text-xs font-bold text-ink-700 hover:text-honey-700 transition whitespace-nowrap">+ ${escapeHtml(c)}</button>
             `).join("")}
           </div>
 

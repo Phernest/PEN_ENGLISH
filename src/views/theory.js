@@ -25,7 +25,7 @@ const CHEATSHEET_MATRIX = [
   {
     "pair": "before / already / yet / never",
     "rule": "before (cuối câu khẳng định); already (trước V3 khẳng định); yet (cuối câu phủ định/hỏi); cấm haven't never",
-    "ex": "I've been there before  ≠  I've ever been"
+    "ex": "✓ I've been there before  |  ✗ I've ever been (hỏi: Have you ever been...?)"
   },
   {
     "pair": "Present Perfect vs. PP Continuous",
@@ -679,7 +679,7 @@ function renderCheatsheetMarkup() {
                 <tr class="${i % 2 === 1 ? 'bg-cream-bg/70' : 'bg-white'}">
                   <td class="p-3.5 font-extrabold text-ink-900 whitespace-nowrap">${row.pair}</td>
                   <td class="p-3.5 text-ink-700 leading-relaxed">${row.rule}</td>
-                  <td class="p-3.5 font-mono text-xs sm:text-sm font-bold text-leaf-600">${row.ex}</td>
+                  <td class="p-3.5 font-mono text-xs sm:text-sm font-bold text-leaf-600">${formatTheoryRichText(row.ex)}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -1904,11 +1904,13 @@ export function openTheoryDrawer(unit = 1) {
   uiState.drawerUnit = db.THEORY_UNITS.some(u => u.unit === unit) ? unit : 1;
   renderTheoryDrawer();
   document.getElementById("theoryDrawerBackdrop").classList.remove("hidden");
-  document.getElementById("theoryDrawer").classList.remove("translate-x-full");
+  const dr = document.getElementById("theoryDrawer");
+  dr.classList.remove("invisible", "pointer-events-none", "translate-x-full");
 }
 
 export function closeTheoryDrawer() {
   document.getElementById("theoryDrawerBackdrop").classList.add("hidden");
-  document.getElementById("theoryDrawer").classList.add("translate-x-full");
+  const dr = document.getElementById("theoryDrawer");
+  dr.classList.add("translate-x-full", "invisible", "pointer-events-none");
 }
 

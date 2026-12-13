@@ -2527,6 +2527,7 @@ function bindVocabBannerControls(el, activeCard) {
 export function renderFlashcards() {
   const el = document.getElementById("view-flashcards");
   if (!el) return;
+  appHooks.syncSidebarSubNav?.();
   const allCards = getAllVocabCards();
   const learnedCards = allCards.filter(c => isCardLearned(c.id));
   const unlearnedCards = allCards.filter(c => !isCardLearned(c.id));

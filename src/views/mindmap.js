@@ -550,13 +550,13 @@ export function renderMindMap() {
         </div>
       </div>
 
-      <!-- Mastery Heatmap Filter Pills -->
+      <!-- Mastery Heatmap Filter Pills (100% consistent labels with legend below) -->
       <div class="flex flex-wrap items-center gap-1.5">
         ${[
           ["all", `Tất cả (${allNodes.length})`, "#1E241E"],
-          ["weak", `Hổng (${cntWeak})`, "#DC3553"],
+          ["weak", `Đang hổng (${cntWeak})`, "#DC3553"],
           ["learning", `Đang học (${cntLearning})`, "#F28C28"],
-          ["mastered", `Vững (${cntMastered})`, "#3F8E4F"]
+          ["mastered", `Đã vững (${cntMastered})`, "#3F8E4F"]
         ].map(([val, lbl, dot]) => `
           <button type="button" data-mm-status="${val}" class="mm-status-btn min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold border inline-flex items-center gap-1.5 transition ${
             mm.statusFilter === val
@@ -580,11 +580,11 @@ export function renderMindMap() {
             <span class="text-ink-400">•</span>
             <span class="text-ink-500 font-bold">${mm.groupBy === "clusters" ? "Gom theo 5 nhóm ngữ pháp xuyên suốt 10 Unit" : "Sắp xếp tuần tự Unit 1 → Unit 10"}</span>
           </div>
-          <div class="flex items-center gap-3 text-[11px] font-bold text-ink-600">
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#3F8E4F]"></span> Vững (${cntMastered})</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#F28C28]"></span> Học (${cntLearning})</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#DC3553]"></span> Hổng (${cntWeak})</span>
-            <span class="hidden sm:inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#9CA59A]"></span> Mới (${cntUnstarted})</span>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-ink-600">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#3F8E4F]"></span> Đã vững (${cntMastered})</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#F28C28]"></span> Đang học (${cntLearning})</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#DC3553]"></span> Đang hổng (${cntWeak})</span>
+            <span class="hidden sm:inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#9CA59A]"></span> Chưa học (${cntUnstarted})</span>
           </div>
         </div>
 

@@ -8,15 +8,19 @@
  * Inspired by Airbnb pill generosity + Clay warm pastels + Basecamp sheets
  * ============================================================================ */
 :root {
-  --nyan-canvas: #F3EFE7;
-  --nyan-canvas-warm: #EFE9DD;
+  --nyan-canvas: #FFFAF0;
+  --nyan-canvas-warm: #F5EFE0;
   --nyan-surface: #FFFFFF;
-  --nyan-surface-soft: #FAF7F0;
-  --nyan-sand: #EAE2D3;
-  --nyan-hairline: #E2D9C8;
+  --nyan-surface-soft: #FCF8EE;
+  --nyan-sand: #ECE5D5;
+  --nyan-hairline: #E3DCC7;
   --nyan-border-strong: #D1C5AE;
-  --nyan-sidebar-w: 244px;
-  --nyan-sidebar-mini-w: 76px;
+  --nyan-sidebar-bg: #435622;
+  --nyan-sidebar-border: #36471C;
+  --nyan-sidebar-active: #F4C055;
+  --nyan-sidebar-active-ink: #2B3318;
+  --nyan-sidebar-w: 228px;
+  --nyan-sidebar-mini-w: 68px;
 
   --nyan-primary: #F28C28;
   --nyan-primary-hover: #E27B18;
@@ -24,7 +28,7 @@
   --nyan-primary-soft: #FFF6E8;
   --nyan-primary-ring: rgba(242, 140, 40, 0.30);
 
-  --nyan-ink: #1E241E;
+  --nyan-ink: #2B3318;
   --nyan-body: #424B42;
   --nyan-muted: #656F64;
 
@@ -52,8 +56,53 @@ body {
 }
 
 /* ============================================================================
- * Left Sidebar App Shell & Exam Auto-Focus Layout (Desktop >= 1024px)
+ * Olive-Green Left Sidebar App Shell (nyanenglish.com inspired) & Exam Focus
  * ============================================================================ */
+#appSidebar {
+  background-color: var(--nyan-sidebar-bg);
+  border-right: 1px solid var(--nyan-sidebar-border);
+  color: #EAF0DF;
+}
+#appSidebar .sb-nav-item {
+  position: relative;
+  color: rgba(255, 250, 240, 0.90);
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+#appSidebar .sb-nav-item:hover {
+  background-color: rgba(255, 250, 240, 0.11);
+  color: #FFFAF0;
+}
+#appSidebar .sb-nav-item.is-active {
+  background-color: var(--nyan-sidebar-active);
+  color: var(--nyan-sidebar-active-ink);
+  font-weight: 800;
+  box-shadow: 0 2px 0 rgba(27, 36, 12, 0.24);
+}
+#appSidebar .sb-nav-item.is-active .sb-badge-full {
+  background-color: rgba(43, 51, 24, 0.15);
+  color: #2B3318;
+}
+#appSidebar .sb-sub-item {
+  color: rgba(234, 240, 223, 0.78);
+  font-weight: 600;
+}
+#appSidebar .sb-sub-item:hover {
+  color: #FFFAF0;
+  background-color: rgba(255, 250, 240, 0.09);
+}
+#appSidebar .sb-sub-item.is-active {
+  color: #F4C055;
+  font-weight: 800;
+  background-color: rgba(255, 250, 240, 0.10);
+}
+#appSidebar .sb-group.is-group-collapsed .sb-group-body {
+  display: none;
+}
+#appSidebar .sb-group.is-group-collapsed .sb-group-chev {
+  transform: rotate(-90deg);
+}
+
 @media (min-width: 1024px) {
   #appSidebar {
     width: var(--nyan-sidebar-w);
@@ -66,6 +115,11 @@ body {
   body.sidebar-collapsed #appSidebar,
   body.exam-focus-mode #appSidebar {
     width: var(--nyan-sidebar-mini-w);
+    overflow: visible;
+  }
+  body.sidebar-collapsed #appSidebar #desktopNav,
+  body.exam-focus-mode #appSidebar #desktopNav {
+    overflow: visible;
   }
   body.sidebar-collapsed #appWorkspace,
   body.exam-focus-mode #appWorkspace {
@@ -78,8 +132,14 @@ body {
   body.sidebar-collapsed #appSidebar .sb-badge-full,
   body.exam-focus-mode #appSidebar .sb-badge-full,
   body.sidebar-collapsed #appSidebar .sb-progress-box,
-  body.exam-focus-mode #appSidebar .sb-progress-box {
+  body.exam-focus-mode #appSidebar .sb-progress-box,
+  body.sidebar-collapsed #appSidebar .sb-sub-list,
+  body.exam-focus-mode #appSidebar .sb-sub-list {
     display: none !important;
+  }
+  body.sidebar-collapsed #appSidebar .sb-group.is-group-collapsed .sb-group-body,
+  body.exam-focus-mode #appSidebar .sb-group.is-group-collapsed .sb-group-body {
+    display: block;
   }
   body.sidebar-collapsed #appSidebar .sb-nav-item,
   body.exam-focus-mode #appSidebar .sb-nav-item {
@@ -92,6 +152,25 @@ body {
     justify-content: center;
     padding-left: 0.75rem;
     padding-right: 0.75rem;
+  }
+  /* Hover-only tooltip strictly when sidebar is collapsed (pointer-events: none -> NEVER blocks UI) */
+  body.sidebar-collapsed #appSidebar [data-sb-tip]:hover::after,
+  body.exam-focus-mode #appSidebar [data-sb-tip]:hover::after {
+    content: attr(data-sb-tip);
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: #2B3318;
+    color: #FFFAF0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 9px;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px -6px rgba(27, 36, 12, 0.35);
+    pointer-events: none;
+    z-index: 60;
   }
 }
 
