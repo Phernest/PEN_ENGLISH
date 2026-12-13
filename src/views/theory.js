@@ -1619,13 +1619,13 @@ function bindGuidedEvents(el) {
 
 
 export function renderTheory() {
-  if (!db.WORKBOOK_UNITS || !db.WORKBOOK_UNITS.length) {
+  if (!db.WORKBOOK_UNITS?.length || !db.THEORY_UNITS?.length) {
     const el = document.getElementById("view-theory");
-    if (el) el.innerHTML = `<div class="p-10 text-center text-sm font-bold text-stone-500">Đang tải Giáo trình Tương tác 2 Trang (Connectivity 2)...</div>`;
-    ensureDatasets(["workbook"]).then(() => renderTheory());
+    if (el) el.innerHTML = `<div class="p-10 text-center text-sm font-bold text-stone-500">Đang tải Lý thuyết &amp; Thực hành PEN301...</div>`;
+    ensureDatasets(["workbook", "theory"]).then(() => renderTheory());
     return;
   }
-  renderWorkbookView(() => renderCheatsheetMarkup());
+  renderWorkbookView();
 }
 
 export function renderTheoryLegacy() {

@@ -395,17 +395,13 @@ export function renderDashboard() {
             <svg class="w-3.5 h-3.5 text-[#377740]" aria-hidden="true"><use href="#i-library"/></svg>
             <span>Lý thuyết</span>
           </button>
-          <button type="button" data-step-tab="mindmap" class="dash-step-card px-3 py-2.5 rounded-2xl bg-[#FAF4DE] hover:bg-[#F5EBCB] text-[#2B3318] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-            <svg class="w-3.5 h-3.5 text-[#B45A08]" aria-hidden="true"><use href="#i-network"/></svg>
-            <span>Sơ đồ</span>
+          <button type="button" data-step-tab="flashcards" class="dash-step-card px-3 py-2.5 rounded-2xl bg-[#FDEFE0] hover:bg-[#FAE4CD] text-[#2B3318] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 text-[#C8670E]" aria-hidden="true"><use href="#i-layers"/></svg>
+            <span>Từ vựng</span>
           </button>
           <button type="button" data-step-tab="quiz" class="dash-step-card px-3 py-2.5 rounded-2xl bg-[#E5EFF9] hover:bg-[#D8E7F6] text-[#2B3318] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
             <svg class="w-3.5 h-3.5 text-[#1E568E]" aria-hidden="true"><use href="#i-check-square"/></svg>
             <span>Trắc nghiệm</span>
-          </button>
-          <button type="button" data-step-tab="flashcards" class="dash-step-card px-3 py-2.5 rounded-2xl bg-[#FDEFE0] hover:bg-[#FAE4CD] text-[#2B3318] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-            <svg class="w-3.5 h-3.5 text-[#C8670E]" aria-hidden="true"><use href="#i-layers"/></svg>
-            <span>Từ vựng</span>
           </button>
           <button type="button" data-step-tab="reading" class="dash-step-card px-3 py-2.5 rounded-2xl bg-[#E4F4EA] hover:bg-[#D6ECD9] text-[#2B3318] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
             <svg class="w-3.5 h-3.5 text-[#2D7A4D]" aria-hidden="true"><use href="#i-book-open-text"/></svg>
@@ -414,6 +410,10 @@ export function renderDashboard() {
           <button type="button" data-step-tab="writing" class="dash-step-card px-3 py-2.5 rounded-2xl bg-[#FBEAE8] hover:bg-[#F7DCDA] text-[#2B3318] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
             <svg class="w-3.5 h-3.5 text-[#BE3455]" aria-hidden="true"><use href="#i-pen-tool"/></svg>
             <span>Luyện Viết</span>
+          </button>
+          <button type="button" data-step-tab="exam" class="dash-step-card px-3 py-2.5 rounded-2xl bg-[#FAF4DE] hover:bg-[#F5EBCB] text-[#2B3318] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 text-[#B45A08]" aria-hidden="true"><use href="#i-timer"/></svg>
+            <span>Thi thử 45p</span>
           </button>
         </div>
       </div>
@@ -638,7 +638,7 @@ export function renderDashboard() {
                     <button type="button" data-map-act="theory" data-map-unit="${r.uObj.unit}" class="map-row-btn w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F7F1E2] text-left transition">
                       <span class="flex items-center gap-3 text-sm font-semibold text-[#2B3318]">
                         <svg class="w-4 h-4 text-[#377740] shrink-0" aria-hidden="true"><use href="#i-library"/></svg>
-                        <span>Lý thuyết: Sách 2 trang &amp; Công thức Unit ${r.uObj.unit}</span>
+                        <span>Lý thuyết &amp; Thực hành 3 cấp độ Unit ${r.uObj.unit}</span>
                       </span>
                       <span class="text-xs font-extrabold ${r.wbDone ? "text-[#3E8B70]" : "text-ink-400"}">${r.wbDone ? "Hoàn thành ✓" : "Vào học →"}</span>
                     </button>
@@ -669,23 +669,23 @@ export function renderDashboard() {
             `;
           }).join("") : `<div class="p-6 rounded-2xl bg-white border border-[#E5DEC9] text-center text-xs font-bold text-ink-500">Chưa có Unit nào trong mục lọc này.</div>`}
 
-          <!-- Dashed-Border Final Exam Review Card (Matches Screenshot 2 "Ôn tập giữa khoá") -->
+          <!-- Dashed-Border Final Exam Review Card -->
           <div class="rounded-2xl border-2 border-dashed border-[#D9CEB4] bg-[#FCF9F1] overflow-hidden mt-3">
             <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#EDE6D5]">
               <div class="flex items-center gap-2 font-extrabold text-sm sm:text-[15px] text-[#2B3318]">
                 <svg class="w-4 h-4 text-[#D49424]" aria-hidden="true"><use href="#i-trophy"/></svg>
                 <span>Tổng duyệt cuối kỳ PEN301</span>
               </div>
-              <span class="text-xs font-bold text-ink-500">12 Bẫy thi • Đề thi 45 phút</span>
+              <span class="text-xs font-bold text-ink-500">Chẩn đoán 5p • Lọc Bẫy thi • Đề thi 45 phút</span>
             </div>
             <div class="divide-y divide-[#EFE8D6]">
-              <button type="button" data-step-tab="mindmap" class="dash-step-card w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F5EFE0] text-left transition">
-                <span class="text-sm font-semibold text-[#2B3318]">Sơ đồ tư duy &amp; Đường đua 10 Unit</span>
-                <span class="text-xs font-extrabold text-[#435622]">Mở sơ đồ →</span>
+              <button type="button" id="dashDiagRowBtn" class="w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F5EFE0] text-left transition">
+                <span class="text-sm font-semibold text-[#2B3318]">Chẩn đoán đầu vào 20 câu (tìm 3 Unit hổng nhất)</span>
+                <span class="text-xs font-extrabold text-[#435622]">Làm test 5p →</span>
               </button>
-              <button type="button" id="dashOpenCheatsheetRowBtn" class="w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F5EFE0] text-left transition">
-                <span class="text-sm font-semibold text-[#2B3318]">Cheatsheet: 12 cặp bẫy ngữ pháp dễ nhầm nhất</span>
-                <span class="text-xs font-extrabold text-[#B45A08]">Xem bảng →</span>
+              <button type="button" id="dashTrapQuizRowBtn" class="w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F5EFE0] text-left transition">
+                <span class="text-sm font-semibold text-[#2B3318]">Trắc nghiệm chuyên sâu: Lọc nhanh các câu Bẫy thi (10 Unit)</span>
+                <span class="text-xs font-extrabold text-[#B45A08]">Luyện bẫy thi →</span>
               </button>
               <button type="button" data-step-tab="exam" class="dash-step-card w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F5EFE0] text-left transition">
                 <span class="text-sm font-semibold text-[#2B3318]">Phòng Thi Ảo PEN301 (30 câu V&amp;G + 2 bài Reading • 45 phút)</span>
@@ -782,9 +782,12 @@ export function renderDashboard() {
     uiState.fcState.subView = "study";
     appHooks.switchTab("flashcards");
   });
-  document.getElementById("dashOpenCheatsheetRowBtn")?.addEventListener("click", () => {
-    uiState.theoryViewMode = "cheatsheet";
-    appHooks.switchTab("theory");
+  document.getElementById("dashDiagRowBtn")?.addEventListener("click", openDiagnosticModal);
+  document.getElementById("dashTrapQuizRowBtn")?.addEventListener("click", () => {
+    uiState.quizFilter = { unit: "all", type: "trap", set: "all" };
+    uiState.quizCurrentIdx = 0;
+    uiState.quizListPage = 0;
+    appHooks.switchTab("quiz");
   });
   el.querySelectorAll(".dash-acc-toggle").forEach(btn => btn.addEventListener("click", () => {
     playKeyClick();

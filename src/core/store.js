@@ -36,7 +36,7 @@ export function defaultState() {
     writingDrafts: {},
     theoryNotes: {},
     guidedProgress: {},
-    workbookProgress: { completedUnits: {}, spreadDone: {}, miniTestScores: {}, flip3d: true },
+    workbookProgress: { completedUnits: {}, spreadDone: {}, miniTestScores: {}, theoryAnswers: {}, flip3d: true },
     cramChecks: { c1: false, c2: false, c3: false, c4: false, c5: false },
     diagnosticResult: null,
     planMode: "cram3",
@@ -79,9 +79,10 @@ export function mergeWithDefaultState(parsed) {
           completedUnits: parsed.workbookProgress.completedUnits || {},
           spreadDone: parsed.workbookProgress.spreadDone || {},
           miniTestScores: parsed.workbookProgress.miniTestScores || {},
+          theoryAnswers: parsed.workbookProgress.theoryAnswers || {},
           flip3d: parsed.workbookProgress.flip3d !== undefined ? !!parsed.workbookProgress.flip3d : true
         }
-      : { completedUnits: {}, spreadDone: {}, miniTestScores: {}, flip3d: true },
+      : { completedUnits: {}, spreadDone: {}, miniTestScores: {}, theoryAnswers: {}, flip3d: true },
     cramChecks: parsed.cramChecks && typeof parsed.cramChecks === "object"
       ? { c1: false, c2: false, c3: false, c4: false, c5: false, ...parsed.cramChecks }
       : { c1: false, c2: false, c3: false, c4: false, c5: false },
@@ -264,9 +265,13 @@ export const uiState = {
   readingFontScale: 1,
   readingHelperTab: "questions",
   activeTheoryUnit: 1,
-  theoryViewMode: "book", // "book" | "scroll" | "cheatsheet"
-  theorySpreadIdx: 0,     // 0..4 (5 spreads per unit)
-  theoryMobileSide: "left", // "left" | "right" on <1024px
+  theoryViewMode: "scroll", // Simplified single Vertical Split-View mode
+  theoryPracticeTab: "recognize", // "recognize" | "apply" | "fix"
+  theoryHideVi: false,
+  theoryUnitDropdownOpen: false,
+  theoryNoteDrawerOpen: false,
+  theorySpreadIdx: 0,
+  theoryMobileSide: "left",
   theorySubTab: "core",
   theorySearch: "",
   mindmapState: {

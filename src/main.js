@@ -73,7 +73,6 @@ async function loadViewModule(name) {
 
 const TAB_DATASETS = {
   dashboard: ["study-plan"],
-  mindmap: ["knowledge-graph", "theory", "study-plan"],
   theory: ["workbook", "theory", "vocab"],
   flashcards: ["vocab"],
   quiz: ["quiz"],
@@ -86,19 +85,12 @@ const VALID_TABS = new Set(["dashboard", "mindmap", "theory", "flashcards", "qui
 
 const TAB_BREADCRUMBS = {
   dashboard: "Chào bạn!",
-  mindmap: "Sơ đồ & Đường đua PEN301.",
-  theory: "Lý thuyết. / Sách 2 trang",
+  theory: "Lý thuyết.",
   flashcards: "Từ vựng.",
   quiz: "Trắc nghiệm (500 câu).",
   reading: "Đọc hiểu (10 bài).",
   writing: "Luyện Viết (50 đề).",
   exam: "Phòng Thi Ảo PEN301."
-};
-
-const THEORY_MODE_BREADCRUMBS = {
-  book: "Lý thuyết. / Sách 2 trang",
-  scroll: "Lý thuyết. / Đọc dọc",
-  cheatsheet: "Lý thuyết. / 12 Bẫy thi"
 };
 
 const FC_SUBVIEW_BREADCRUMBS = {
@@ -121,18 +113,10 @@ export function updateWorkspaceBreadcrumb(label) {
 
 export function syncSidebarSubNav() {
   const tab = uiState.currentTab;
-  const subTheory = document.getElementById("sbSubTheory");
   const subVocab = document.getElementById("sbSubVocab");
-  if (subTheory) {
-    const showT = tab === "theory";
-    subTheory.classList.toggle("hidden", !showT);
-    if (showT) {
-      const m = uiState.theoryViewMode || "book";
-      subTheory.querySelectorAll("[data-sb-theory-mode]").forEach(btn => {
-        btn.classList.toggle("is-active", btn.dataset.sbTheoryMode === m);
-      });
-      updateWorkspaceBreadcrumb(THEORY_MODE_BREADCRUMBS[m] || TAB_BREADCRUMBS.theory);
-    }
+  if (tab === "theory") {
+    const uObj = (db.WORKBOOK_UNITS || []).find(u => u.unitId === uiState.activeTheoryUnit);
+    updateWorkspaceBreadcrumb(uObj ? `Lý thuyết. / Unit ${uObj.unitId}: ${uObj.title}` : "Lý thuyết.");
   }
   if (subVocab) {
     const showV = tab === "flashcards";
@@ -172,6 +156,7 @@ let pendingNavToken = 0;
 
 export async function switchTab(tab, opts = {}) {
   if (!VALID_TABS.has(tab)) tab = "dashboard";
+  if (tab === "mindmap") tab = "theory";
   if (tab === "practice") {
     tab = uiState.lastPracticeTab || "quiz";
   }
@@ -399,17 +384,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const willCollapse = !grp.classList.contains("is-group-collapsed");
     grp.classList.toggle("is-group-collapsed", willCollapse);
     hdr.setAttribute("aria-expanded", String(!willCollapse));
-  }));
-
-  // Sidebar Contextual Sub-Items (Lý thuyết: Sách 2 trang / Đọc dọc / 12 Bẫy thi)
-  document.querySelectorAll("[data-sb-theory-mode]").forEach(btn => btn.addEventListener("click", () => {
-    uiState.theoryViewMode = btn.dataset.sbTheoryMode || "book";
-    if (uiState.currentTab === "theory" && viewCache.theory) {
-      viewCache.theory.renderTheory();
-      syncSidebarSubNav();
-    } else {
-      switchTab("theory");
-    }
   }));
 
   // Sidebar Contextual Sub-Items (Từ vựng: Tổng quan / Ôn SRS / Học Unit / Tra cứu IPA)
@@ -995,7 +969,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Silently warm local JSON datasets & view chunks in idle time so tab switching is instant (zero "Đang tải..." flash)
   const warmCache = () => {
     preloadCoreDatasets();
-    ["theory", "mindmap", "flashcards", "quiz", "reading", "writing", "exam"].forEach(v => {
+    ["theory", "flashcards", "quiz", "reading", "writing", "exam"].forEach(v => {
       loadViewModule(v).catch(() => {});
     });
   };
