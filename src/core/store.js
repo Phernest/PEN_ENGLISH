@@ -262,7 +262,7 @@ export const uiState = {
   activePassageId: "r1",
   readingSelectorOpen: false,
   readingFontScale: 1,
-  readingHelperTab: "summary",
+  readingHelperTab: "questions",
   activeTheoryUnit: 1,
   theoryViewMode: "book", // "book" | "scroll" | "cheatsheet"
   theorySpreadIdx: 0,     // 0..4 (5 spreads per unit)

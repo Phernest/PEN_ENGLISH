@@ -1085,88 +1085,181 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
   });
 
   return `
-    <!-- CLEAN 2-CARD VOCAB ACTION HEADER -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-      <!-- LEFT CARD (7 cols): Primary Action — Ôn tập SRS hôm nay (Thẻ + Gõ tay) -->
-      <div class="lg:col-span-7 rounded-[24px] bg-white border border-cream-border p-5 sm:p-6 shadow-nyan-sm flex flex-col justify-between gap-4">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="space-y-1">
-            <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-honey-700">
-              <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-calendar-clock"/></svg>
-              <span>Ôn tập lặp lại ngắt quãng (SRS 5 Cấp)</span>
-            </div>
-            <div class="flex items-baseline gap-2.5 flex-wrap">
-              <span id="fcCard3Count" class="text-3xl font-extrabold ${allDoneToday ? "text-leaf-600" : "text-ink-900"} tabular-nums leading-none">${card3MainNumber}</span>
-              <span id="fcCard3Label" class="text-sm font-bold ${allDoneToday ? "text-leaf-600" : "text-ink-600"}">${card3SubLabel}</span>
-            </div>
-            <p class="text-xs text-ink-500">Mỗi từ ôn gồm <strong>2 bước liên tiếp</strong>: Lật thẻ nghe IPA → Nhập tay từ tiếng Anh, rồi chấm độ nhớ.</p>
+    <!-- NYAN ENGLISH SCREENSHOT 3 VOCAB HUB ARCHITECTURE -->
+    <div class="space-y-4">
+      <!-- 1. TOP WARM-CREAM SRS TODAY BANNER -->
+      <div class="rounded-[24px] bg-[#F5EFE0] border border-[#E5DEC9] px-5 sm:px-6 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+        <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+          <div class="text-center shrink-0 min-w-[68px]">
+            <div id="fcCard3Count" class="text-3xl sm:text-4xl font-black ${allDoneToday ? "text-[#3E8B70]" : "text-[#C8881E]"} tabular-nums leading-none">${card3MainNumber}</div>
+            <div id="fcCard3Label" class="text-[10px] font-extrabold uppercase tracking-wider text-ink-500 mt-1">${counts.due > 0 ? "TỪ ĐẾN HẠN" : allDoneToday ? "ĐÃ ÔN HÔM NAY" : "SẴN SÀNG ÔN"}</div>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-cream-bg border border-cream-border text-[11px] font-bold text-ink-500 shrink-0">
-            ${reviewedTodayCount > 0 ? `Hôm nay đã ôn ${reviewedTodayCount} từ` : `Tối đa ${SRS_SESSION_MAX} từ/phiên`}
-          </span>
+          <div class="min-w-0 border-l border-[#DFD5BE] pl-4 sm:pl-5 space-y-0.5">
+            <div class="text-lg sm:text-xl font-black text-[#2B3318] leading-tight">Ôn tập hôm nay</div>
+            <p class="text-xs sm:text-[13px] text-ink-600 leading-relaxed">
+              Ôn lại các từ theo thuật toán <strong>SRS 5 cấp</strong> (Lật thẻ nghe IPA → Nhập tay tiếng Anh) để nhớ sâu dài hạn.
+            </p>
+          </div>
         </div>
-
-        <!-- Compact 5-Level SRS Distribution Strip -->
-        <div class="grid grid-cols-5 gap-2">
-          ${staircaseBoxes.map(b => {
-            const cnt = counts.levels[b.lv] || 0;
-            return `
-              <div class="rounded-xl bg-cream-bg/80 border border-cream-border px-1.5 py-2 text-center">
-                <div class="text-sm sm:text-base font-extrabold text-ink-900 tabular-nums leading-tight">${cnt}</div>
-                <div class="text-[10px] sm:text-[10.5px] font-bold text-ink-500 mt-0.5 whitespace-nowrap">${b.label}${b.isTop ? " ★" : ""}</div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button id="fcStartSrsReviewBtn" type="button" data-early="${allDoneToday ? "1" : "0"}" class="flex-1 min-w-[200px] py-3 px-5 rounded-2xl tactile-btn-honey text-sm font-extrabold inline-flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>
-            <span>${allDoneToday ? "Ôn sớm thêm (Thẻ + Gõ)" : counts.due > 0 ? `Ôn ngay ${Math.min(SRS_SESSION_MAX, counts.due)} từ (Thẻ + Gõ)` : learnedCards.length > 0 ? "Luyện ôn SRS (Thẻ + Gõ)" : "Bắt đầu học để mở khóa SRS"}</span>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" data-vsub="dictionary" class="fc-subview-btn px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#FFFDF7] border border-[#DFD5BE] text-xs font-extrabold text-[#2B3318] shadow-xs inline-flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 text-ink-600" aria-hidden="true"><use href="#i-search"/></svg>
+            <span>Tra cứu</span>
           </button>
-          ${learnedCards.length > 0 ? `
-            <button type="button" data-vsub="learned" class="fc-subview-btn py-3 px-4 rounded-2xl tactile-btn text-xs sm:text-sm font-extrabold text-ink-800 whitespace-nowrap">
-              Đã học (${learnedCards.length})
-            </button>
-          ` : ""}
+          <button id="fcScrollProgressBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#FFFDF7] border border-[#DFD5BE] text-xs font-extrabold text-[#2B3318] shadow-xs inline-flex items-center gap-1.5 transition">
+            <span>📊</span>
+            <span>Xem tiến độ (${learnedPct}%)</span>
+          </button>
+          <button id="fcStartSrsReviewBtn" type="button" data-early="${allDoneToday ? "1" : "0"}" class="nyan-amber-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span>${allDoneToday ? "Ôn sớm thêm →" : counts.due > 0 ? `Ôn ngay (${Math.min(SRS_SESSION_MAX, counts.due)}) →` : learnedCards.length > 0 ? "Luyện ôn SRS →" : "Ôn ngay →"}</span>
+          </button>
         </div>
       </div>
 
-      <!-- RIGHT CARD (5 cols): Kho từ vựng PEN301 & Học từ mới -->
-      <div class="lg:col-span-5 rounded-[24px] bg-white border border-cream-border p-5 sm:p-6 shadow-nyan-sm flex flex-col justify-between gap-4">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">Tiến độ kho từ PEN301</span>
-            <span class="text-xs font-extrabold text-honey-700 tabular-nums">${learnedPct}% hoàn thành</span>
+      <!-- 2. MIDDLE 2-COLUMN SPLIT: GIÁO TRÌNH TỪ VỰNG (8 cols) + DASHED BỘ TỪ CỦA TÔI (4 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-8 relative overflow-hidden rounded-[24px] bg-[#F4EDE0] border border-[#E5DEC9] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="pointer-events-none absolute -bottom-10 -right-10 w-44 h-44 rounded-full bg-[#E7DEC7]/65" aria-hidden="true"></div>
+          <div class="relative z-10 space-y-1.5 max-w-xl">
+            <h2 class="text-xl sm:text-2xl font-black text-[#2B3318] tracking-tight">Giáo trình từ vựng PEN301</h2>
+            <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">
+              Học trọn bộ <strong>${totalCount} từ vựng chuẩn Connectivity 2</strong> (Unit 1–10) kèm phiên âm IPA, giọng đọc US/UK, ví dụ thực tế và quy trình nhớ sâu 4 chặng.
+            </p>
           </div>
-          <div class="flex items-baseline gap-1.5 tabular-nums">
-            <span class="text-3xl font-extrabold text-ink-900 leading-none">${learnedCards.length}</span>
-            <span class="text-sm font-bold text-ink-500">/ ${totalCount} từ đã học${customCount ? ` (+${customCount} tự tạo)` : ""}</span>
-          </div>
-          <div class="h-2.5 rounded-full bg-cream-sand overflow-hidden">
-            <div class="h-full bg-leaf-500 rounded-full transition-all duration-500" style="width:${learnedPct}%"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-0.5">
-            <button type="button" data-vsub="unlearned" class="fc-subview-btn px-3 py-2 rounded-xl bg-cream-bg hover:bg-honey-50 border border-cream-border text-left transition">
-              <div class="text-base font-extrabold text-ink-900 tabular-nums leading-none">${unlearnedCards.length}</div>
-              <div class="text-[11px] font-bold text-ink-500 mt-0.5">Từ chưa học →</div>
+          <div class="relative z-10 flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" data-open-deck="unlearned" class="hub-deck-btn nyan-amber-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2">
+              <span>Học từ mới tiếp theo →</span>
             </button>
-            <button id="openAddCustomVocabBtn" type="button" class="px-3 py-2 rounded-xl bg-cream-bg hover:bg-honey-50 border border-cream-border text-left transition">
-              <div class="text-base font-extrabold text-honey-700 leading-none">+ Thêm từ</div>
-              <div class="text-[11px] font-bold text-ink-500 mt-0.5">Tự tra IPA &amp; Audio</div>
+            <div class="flex-1 min-w-[140px] max-w-[240px] space-y-1">
+              <div class="flex justify-between text-[11px] font-extrabold text-ink-600 tabular-nums">
+                <span>${learnedCards.length}/${totalCount} từ đã học</span>
+                <span class="text-[#3E8B70]">${learnedPct}%</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/80 border border-[#E2D8C0] overflow-hidden">
+                <div class="h-full bg-[#3E8B70] rounded-full transition-all" style="width:${learnedPct}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashed "Bộ từ của tôi" Card (Exact Screenshot 3 style) -->
+        <div class="lg:col-span-4 rounded-[24px] bg-[#FCF9F1] border-2 border-dashed border-[#D6CCB4] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-1">
+            <h3 class="text-lg font-black text-[#2B3318]">Bộ từ của tôi</h3>
+            <p class="text-xs text-ink-600 leading-relaxed">
+              Đã lưu <strong>${learnedCards.length} từ</strong> vào lịch SRS${customCount ? ` (gồm <strong>${customCount}</strong> từ tự tạo)` : ""} • Tự động nhắc ôn đúng điểm rơi quên.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <button type="button" data-open-deck="unit_1" class="hub-deck-btn nyan-olive-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
+              <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-play"/></svg>
+              <span>Tiếp tục học</span>
+            </button>
+            <div class="flex items-center justify-between gap-2">
+              <button id="openAddCustomVocabBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#FFFDF7] border border-[#DDD3BC] text-xs font-extrabold text-[#2B3318] transition inline-flex items-center gap-1.5">
+                <span>+ Thêm từ mới</span>
+              </button>
+              <button type="button" data-vsub="learned" class="fc-subview-btn text-xs font-extrabold text-[#435622] hover:underline">
+                Đã học (${learnedCards.length}) →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. BOTTOM 4-COLUMN EQUAL WHITE BENTO CARDS (Exact Screenshot 3 cards + 5-Level Bar Chart!) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 items-stretch">
+        <!-- Card A: Học theo chủ đề / Unit -->
+        <div class="relative overflow-hidden rounded-[22px] bg-[#FFFDF8] border border-[#E5DEC9] p-5 flex flex-col justify-between gap-4 shadow-xs">
+          <div class="space-y-1.5">
+            <h3 class="text-base font-black text-[#2B3318]">Học theo Unit</h3>
+            <p class="text-xs text-ink-600 leading-relaxed">
+              10 chủ đề sát giáo trình Connectivity 2 — học thẳng cả Unit, tự động bỏ qua từ đã thuộc.
+            </p>
+          </div>
+          <div class="space-y-2.5">
+            <div class="inline-block px-2.5 py-1 rounded-xl bg-[#F4EFE1] text-[11px] font-extrabold text-[#435622]">
+              Đầy đủ 10 Unit • ${totalCount} từ
+            </div>
+            <div>
+              <button type="button" data-open-deck="unit_1" class="hub-deck-btn nyan-olive-btn px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                <span>Chọn Unit →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card B: 5 Cấp độ SRS (Rising Bar Chart matching Screenshot 3's A1–C2 bars!) -->
+        <div class="rounded-[22px] bg-[#FFFDF8] border border-[#E5DEC9] p-5 flex flex-col justify-between gap-4 shadow-xs">
+          <div class="space-y-1.5">
+            <h3 class="text-base font-black text-[#2B3318]">5 Cấp độ SRS</h3>
+            <p class="text-xs text-ink-600 leading-relaxed">
+              Phân bổ trí nhớ theo 5 hộp Leitner từ mới nhớ (C1) đến thuộc sâu dài hạn (C5 ★).
+            </p>
+          </div>
+          <div class="space-y-3">
+            <div class="grid grid-cols-5 gap-1.5 items-end h-[52px] pt-1">
+              ${staircaseBoxes.map((b, i) => {
+                const cnt = counts.levels[b.lv] || 0;
+                const barColors = ["#90A96A", "#779B59", "#F5C45E", "#F1B24A", "#E99B35"];
+                const barH = [12, 16, 22, 28, 34][i];
+                return `
+                  <div class="flex flex-col items-center gap-1">
+                    <span class="text-[10px] font-black text-[#2B3318] tabular-nums leading-none">${cnt}</span>
+                    <div class="w-full rounded-md" style="height:${barH}px;background:${barColors[i]}"></div>
+                    <span class="text-[9.5px] font-extrabold text-ink-500">C${b.lv}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div>
+              <button type="button" data-vsub="learned" class="fc-subview-btn nyan-olive-btn px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                <span>Xem kho đã học →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card C: Từ chưa học -->
+        <div class="rounded-[22px] bg-[#FFFDF8] border border-[#E5DEC9] p-5 flex flex-col justify-between gap-4 shadow-xs">
+          <div class="space-y-1.5">
+            <h3 class="text-base font-black text-[#2B3318]">Từ chưa học</h3>
+            <p class="text-xs text-ink-600 leading-relaxed">
+              Còn <strong>${unlearnedCards.length} từ</strong> chưa mở khóa. Trộn ngẫu nhiên để luyện phản xạ tự nhiên.
+            </p>
+          </div>
+          <div>
+            <button type="button" data-vsub="unlearned" class="fc-subview-btn nyan-olive-btn px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+              <span>Xem ${unlearnedCards.length} từ →</span>
             </button>
           </div>
         </div>
 
-        <button type="button" data-open-deck="unlearned" class="hub-deck-btn w-full py-3 px-4 rounded-2xl tactile-btn text-ink-900 hover:text-honey-700 text-sm font-extrabold inline-flex items-center justify-center gap-2 transition">
-          <svg class="w-4 h-4 text-honey-600" aria-hidden="true"><use href="#i-play"/></svg>
-          <span>Học ngẫu nhiên từ chưa học →</span>
-        </button>
+        <!-- Card D: Từ hay quên & Tra cứu -->
+        <div class="rounded-[22px] bg-[#FFFDF8] border border-[#E5DEC9] p-5 flex flex-col justify-between gap-4 shadow-xs">
+          <div class="space-y-1.5">
+            <h3 class="text-base font-black text-[#2B3318]">Từ hay quên</h3>
+            <p class="text-xs text-ink-600 leading-relaxed">
+              ${lapsesCards.length > 0 ? `Hiện có <strong>${lapsesCards.length} từ</strong> bạn từng gõ/chọn nhầm — luyện lại để vá lỗ hổng ngay.` : "Chưa có từ nào sai nhiều! Bạn có thể tra cứu nhanh toàn bộ 272 từ kèm IPA."}
+            </p>
+          </div>
+          <div>
+            ${lapsesCards.length > 0 ? `
+              <button type="button" data-open-deck="lapses" class="hub-deck-btn nyan-olive-btn px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                <span>Ôn ${lapsesCards.length} từ hay quên →</span>
+              </button>
+            ` : `
+              <button type="button" data-vsub="dictionary" class="fc-subview-btn nyan-olive-btn px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                <span>Mở từ điển IPA →</span>
+              </button>
+            `}
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- VISUAL 10-UNIT TRACKING TABLE, DECK CARDS & LEARNING HISTORY -->
-    <div class="rounded-[24px] bg-white border border-cream-border p-5 sm:p-6 shadow-nyan-sm space-y-4">
+    <div id="fcStatsTableAnchor" class="rounded-[24px] bg-white border border-cream-border p-5 sm:p-6 shadow-nyan-sm space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-cream-border">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-ink-900">Bảng thống kê &amp; Theo dõi từ vựng</h2>
@@ -2551,6 +2644,10 @@ export function renderFlashcards() {
   if (uiState.fcState.subView === "hub") {
     el.innerHTML = bannerHtml + renderVocabHubBody(allCards, learnedCards, unlearnedCards);
     bindVocabBannerControls(el, null);
+    document.getElementById("fcScrollProgressBtn")?.addEventListener("click", () => {
+      playKeyClick();
+      document.getElementById("fcStatsTableAnchor")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     document.getElementById("fcStartSrsReviewBtn")?.addEventListener("click", (e) => {
       playKeyClick();
       const wantEarly = e.currentTarget?.dataset?.early === "1";

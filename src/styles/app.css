@@ -180,6 +180,55 @@ body.exam-focus-mode #floatingCatBtn {
   display: none !important;
 }
 
+/* Nyan English Tactile Buttons & Playful Surface Primitives */
+.nyan-olive-btn {
+  background: #2F3A1D;
+  color: #FFFAF0;
+  border: 1px solid #222B14;
+  box-shadow: 0 3px 0 #1A210E, 0 8px 18px -10px rgba(27, 36, 12, 0.45);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+}
+.nyan-olive-btn:hover:not(:disabled) {
+  background: #3B4925;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #1A210E, 0 10px 22px -10px rgba(27, 36, 12, 0.5);
+}
+.nyan-olive-btn:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1px 0 #1A210E;
+}
+
+.nyan-amber-btn {
+  background: #F2A438;
+  color: #2B3318;
+  border: 1px solid #DC8E22;
+  box-shadow: 0 3px 0 #B97316, 0 8px 18px -10px rgba(185, 115, 22, 0.4);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+}
+.nyan-amber-btn:hover:not(:disabled) {
+  background: #F6AE47;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #B97316, 0 10px 22px -10px rgba(185, 115, 22, 0.45);
+}
+.nyan-amber-btn:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1px 0 #B97316;
+}
+
+.nyan-dotted-paper {
+  background-color: #FFFAF0;
+  background-image: radial-gradient(#DDD4BE 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.nyan-bento-tile {
+  border-radius: 26px;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.nyan-bento-tile:hover {
+  transform: translateY(-1.5px);
+}
+
 /* Crisp High-Contrast Bento Block Primitives */
 .bento-card {
   background: var(--nyan-surface);

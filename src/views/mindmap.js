@@ -482,6 +482,119 @@ function buildInspectorPanelHtml(node, allNodesMap) {
   `;
 }
 
+function buildDottedWindingPath(graph, unitMasteryCache, selectedNode) {
+  const units = graph.units || [];
+  const masteredCnt = units.filter(u => unitMasteryCache[u.unit]?.status === "mastered").length;
+  const currentActiveUnit = units.find(u => unitMasteryCache[u.unit]?.status !== "mastered")?.unit || 1;
+  const stageHeaders = {
+    1: { num: 1, title: "GIAO TIẾP & TRẢI NGHIỆM", units: [1, 2, 3] },
+    4: { num: 2, title: "ĐỜI SỐNG & THÓI QUEN", units: [4, 5, 6] },
+    7: { num: 3, title: "HÀNH ĐỘNG & ĐẠO ĐỨC", units: [7, 8] },
+    9: { num: 4, title: "NGHỆ THUẬT & CÔNG NGHỆ", units: [9, 10] }
+  };
+  const offsets = [0, 52, 84, 34, -40, -76, -34, 30, 72, 16];
+
+  return `
+    <div class="nyan-dotted-paper p-5 sm:p-8 max-h-[680px] overflow-y-auto custom-scroll space-y-6">
+      <!-- Top Path Summary Header (Matches Screenshot 4) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-dashed border-[#DFD5BE]">
+        <div>
+          <div class="text-sm sm:text-base font-black text-[#2B3318]">Hành trình 10 Unit Connectivity 2</div>
+          <div class="text-xs font-semibold text-ink-500">Bấm từng chặng để xem công thức hoặc vào học ngay</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-extrabold text-ink-600 tabular-nums">Đã vững <strong class="text-[#3E8B70]">${masteredCnt}/10</strong></span>
+          <button type="button" id="mmPathStartBtn" data-unit="${currentActiveUnit}" class="nyan-olive-btn px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+            <span>Bắt đầu U${currentActiveUnit} →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Winding Stepping-Stone Path -->
+      <div class="relative flex flex-col items-center py-2 space-y-4">
+        ${units.map((u, idx) => {
+          const m = unitMasteryCache[u.unit] || { status: "unstarted", pct: 0 };
+          const isCur = u.unit === currentActiveUnit;
+          const isMastered = m.status === "mastered";
+          const isSelectedUnit = selectedNode?.unit === u.unit;
+          const stHdr = stageHeaders[u.unit];
+          const stDone = stHdr ? stHdr.units.filter(un => unitMasteryCache[un]?.status === "mastered").length : 0;
+          const shiftPx = offsets[idx % offsets.length];
+          const labelRight = shiftPx <= 16;
+
+          return `
+            ${stHdr ? `
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-dashed border-[#D6CCB4] text-[11px] font-extrabold text-[#2B3318] shadow-xs mt-1">
+                <span class="w-4 h-4 rounded-full bg-[#F2A438] text-[#2B3318] text-[10px] font-black inline-flex items-center justify-center">${stHdr.num}</span>
+                <span>${stHdr.title}</span>
+                <span class="text-ink-400 tabular-nums">${stDone}/${stHdr.units.length}</span>
+              </div>
+            ` : ""}
+
+            <div class="relative flex flex-col items-center ${isCur ? "pt-6" : ""}">
+              ${idx > 0 ? `<div class="h-5 border-l-[3px] border-dotted border-[#D3C8AE] -mt-3 mb-1"></div>` : ""}
+
+              <div class="relative flex items-center justify-center" style="transform: translateX(${shiftPx}px);">
+                ${isCur ? `
+                  <div class="absolute -top-7 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#2B3318] text-[#FFFAF0] text-[10px] font-extrabold whitespace-nowrap shadow-xs">
+                    Bạn đang ở đây
+                  </div>
+                  <!-- Cute Cat Mascot beside Current Unit -->
+                  <div class="hidden sm:flex absolute -left-16 items-center justify-center pointer-events-none select-none" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" class="w-12 h-12 drop-shadow-sm">
+                      <polygon points="10,18 14,9 20,15" fill="#84878D"/>
+                      <polygon points="38,18 34,9 28,15" fill="#84878D"/>
+                      <ellipse cx="24" cy="28" rx="15" ry="13" fill="#84878D"/>
+                      <circle cx="18.5" cy="25.5" r="1.7" fill="#FFFFFF"/>
+                      <circle cx="29.5" cy="25.5" r="1.7" fill="#FFFFFF"/>
+                      <path d="M21 27.5 Q22.5 29.8 24 27.5 Q25.5 29.8 27 27.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+                      <rect x="16" y="31" width="16" height="10" rx="3" fill="#FFFAF0" stroke="#435622" stroke-width="1.2"/>
+                      <text x="24" y="38.5" text-anchor="middle" fill="#2B3318" font-size="7" font-weight="900">U${u.unit}</text>
+                    </svg>
+                  </div>
+                ` : ""}
+
+                <button type="button" data-mm-path-unit="${u.unit}"
+                  class="mm-path-unit-btn relative flex items-center gap-2.5 group focus:outline-none ${labelRight ? "flex-row" : "flex-row-reverse"}">
+                  <span class="${
+                    isCur
+                      ? "w-12 h-12 bg-[#E99A2E] text-white ring-4 ring-[#F6D05C]/45 shadow-md"
+                      : isMastered
+                        ? "w-11 h-11 bg-[#3E8B70] text-white shadow-sm"
+                        : isSelectedUnit
+                          ? "w-11 h-11 bg-[#2B3318] text-[#F6D05C] ring-4 ring-[#F6D05C]/30 shadow-sm"
+                          : "w-11 h-11 bg-white text-[#2B3318] border-2 border-[#DDD3BC] group-hover:border-[#E99A2E] shadow-xs"
+                  } rounded-full inline-flex items-center justify-center font-black text-sm shrink-0 transition group-hover:scale-105">
+                    ${isCur ? `<svg class="w-4 h-4 ml-0.5" aria-hidden="true"><use href="#i-play"/></svg>` : isMastered ? "✓" : u.unit}
+                  </span>
+
+                  <span class="px-3.5 py-2 rounded-2xl bg-white border ${
+                    isSelectedUnit ? "border-[#E99A2E] ring-2 ring-[#F6D05C]/35" : "border-[#E5DEC9] group-hover:border-[#D6C6A5]"
+                  } shadow-xs text-left max-w-[205px] sm:max-w-[230px] transition">
+                    <div class="text-xs font-extrabold text-[#2B3318] leading-snug truncate">U${u.unit}: ${escapeHtml(u.title)}</div>
+                    <div class="text-[10.5px] font-bold ${isMastered ? "text-[#3E8B70]" : "text-ink-500"} mt-0.5 tabular-nums">
+                      ${m.pct}% • ${m.vLearned}/${m.vTotal} từ • ${m.qCorrect}/${m.qTotal} Quiz
+                    </div>
+                  </span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+
+        <!-- Final Exam Trophy Milestone -->
+        <div class="flex flex-col items-center pt-1">
+          <div class="h-5 border-l-[3px] border-dotted border-[#D3C8AE] -mt-2 mb-1"></div>
+          <button type="button" id="mmPathExamBtn" class="px-5 py-2.5 rounded-full bg-[#2B3318] hover:bg-[#3B4925] text-[#F6D05C] text-xs font-extrabold inline-flex items-center gap-2 shadow-sm transition">
+            <svg class="w-4 h-4" aria-hidden="true"><use href="#i-trophy"/></svg>
+            <span>Đích đến: Phòng Thi Ảo PEN301 (45 phút) →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 export function renderMindMap() {
   const el = document.getElementById("view-mindmap");
   if (!el) return;
@@ -494,7 +607,7 @@ export function renderMindMap() {
   }
 
   const mm = uiState.mindmapState;
-  const { allNodes, groups } = getGroupsAndFilteredNodes(graph, mm);
+  const { allNodes, groups, unitMasteryCache } = getGroupsAndFilteredNodes(graph, mm);
   const allNodesMap = Object.fromEntries(allNodes.map(n => [n.id, n]));
 
   // Ensure selected node is valid
@@ -529,14 +642,17 @@ export function renderMindMap() {
     <!-- UNIFIED CONTROL BENTO BAR -->
     <div class="bento-card p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex flex-wrap items-center gap-2">
-        <!-- View Mode: SVG Mind Map vs Vertical Tree -->
-        <div class="inline-flex rounded-full bg-cream-bg p-1 border border-cream-border">
-          <button type="button" data-mm-mode="canvas" class="mm-mode-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
+        <!-- View Mode: SVG Mind Map vs Vertical Tree vs Dotted Winding Path (Screenshot 4) -->
+        <div class="inline-flex flex-wrap rounded-full bg-cream-bg p-1 border border-cream-border">
+          <button type="button" data-mm-mode="canvas" class="mm-mode-btn min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
             mm.mode === "canvas" ? "bg-white text-ink-900 shadow-nyan-pill" : "text-ink-600 hover:text-ink-900"
-          }"><svg class="w-3.5 h-3.5 text-skysoft-600" aria-hidden="true"><use href="#i-network"/></svg> Sơ đồ Mind Map</button>
-          <button type="button" data-mm-mode="tree" class="mm-mode-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
+          }"><svg class="w-3.5 h-3.5 text-skysoft-600" aria-hidden="true"><use href="#i-network"/></svg> Mind Map</button>
+          <button type="button" data-mm-mode="tree" class="mm-mode-btn min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
             mm.mode === "tree" ? "bg-white text-ink-900 shadow-nyan-pill" : "text-ink-600 hover:text-ink-900"
           }"><svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-git-branch"/></svg> Cây kiến thức</button>
+          <button type="button" data-mm-mode="path" class="mm-mode-btn min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition ${
+            mm.mode === "path" ? "bg-white text-ink-900 shadow-nyan-pill" : "text-ink-600 hover:text-ink-900"
+          }"><svg class="w-3.5 h-3.5 text-[#3E8B70]" aria-hidden="true"><use href="#i-footprints"/></svg> Đường đua 10 Unit</button>
         </div>
 
         <!-- Grouping: 5 Cross-Unit Clusters vs 10 Units -->
@@ -576,9 +692,9 @@ export function renderMindMap() {
         <!-- Map Sub-header Bar -->
         <div class="px-4 py-3 border-b border-cream-border bg-cream-warm/65 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="font-extrabold text-ink-800 flex items-center gap-2">
-            <span>${mm.mode === "canvas" ? "Sơ đồ tư duy tương tác (SVG)" : "Cây phân nhánh kiến thức"}</span>
+            <span>${mm.mode === "path" ? "Đường đua 10 Unit" : mm.mode === "canvas" ? "Sơ đồ tư duy tương tác (SVG)" : "Cây phân nhánh kiến thức"}</span>
             <span class="text-ink-400">•</span>
-            <span class="text-ink-500 font-bold">${mm.groupBy === "clusters" ? "Gom theo 5 nhóm ngữ pháp xuyên suốt 10 Unit" : "Sắp xếp tuần tự Unit 1 → Unit 10"}</span>
+            <span class="text-ink-500 font-bold">${mm.mode === "path" ? "Chinh phục tuần tự Unit 1 → Phòng Thi Ảo" : mm.groupBy === "clusters" ? "Gom theo 5 nhóm ngữ pháp xuyên suốt 10 Unit" : "Sắp xếp tuần tự Unit 1 → Unit 10"}</span>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-ink-600">
             <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#3F8E4F]"></span> Đã vững (${cntMastered})</span>
@@ -588,9 +704,11 @@ export function renderMindMap() {
           </div>
         </div>
 
-        ${mm.mode === "canvas"
-          ? buildInteractiveSvgMindMap(graph, groups, mm, selectedNode?.id)
-          : buildVerticalKnowledgeTree(groups, mm, selectedNode?.id, allNodesMap)}
+        ${mm.mode === "path"
+          ? buildDottedWindingPath(graph, unitMasteryCache, selectedNode)
+          : mm.mode === "canvas"
+            ? buildInteractiveSvgMindMap(graph, groups, mm, selectedNode?.id)
+            : buildVerticalKnowledgeTree(groups, mm, selectedNode?.id, allNodesMap)}
       </div>
 
       <div class="xl:col-span-4 min-w-0">
@@ -638,6 +756,26 @@ export function renderMindMap() {
     mm.selectedNodeId = nEl.dataset.mmNode;
     renderMindMap();
   }));
+
+  // Winding Path unit selection & quick launch
+  el.querySelectorAll(".mm-path-unit-btn").forEach(btn => btn.addEventListener("click", () => {
+    playKeyClick();
+    const u = Number(btn.dataset.mmPathUnit || 1);
+    const firstNode = allNodes.find(n => n.unit === u);
+    if (firstNode) {
+      mm.selectedNodeId = firstNode.id;
+      renderMindMap();
+    }
+  }));
+  document.getElementById("mmPathStartBtn")?.addEventListener("click", e => {
+    const u = Number(e.currentTarget.dataset.unit || 1);
+    uiState.activeTheoryUnit = u;
+    uiState.theoryViewMode = "book";
+    appHooks.switchTab("theory");
+  });
+  document.getElementById("mmPathExamBtn")?.addEventListener("click", () => {
+    appHooks.switchTab("exam");
+  });
 
   // Cross-unit related node jump!
   el.querySelectorAll(".mm-related-btn").forEach(btn => btn.addEventListener("click", () => {

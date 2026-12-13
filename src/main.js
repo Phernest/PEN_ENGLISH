@@ -85,32 +85,38 @@ const TAB_DATASETS = {
 const VALID_TABS = new Set(["dashboard", "mindmap", "theory", "flashcards", "quiz", "reading", "writing", "exam", "dictionary", "practice"]);
 
 const TAB_BREADCRUMBS = {
-  dashboard: "Trang chủ PEN301",
-  mindmap: "Lý thuyết / Sơ đồ tư duy",
-  theory: "Lý thuyết / Sách 2 trang",
-  flashcards: "Từ vựng & Ôn SRS",
-  quiz: "Luyện tập / Trắc nghiệm (500 câu)",
-  reading: "Luyện tập / Đọc hiểu (10 bài)",
-  writing: "Luyện tập / Luyện Viết (50 đề)",
-  exam: "Phòng Thi Ảo PEN301"
+  dashboard: "Chào bạn!",
+  mindmap: "Sơ đồ & Đường đua PEN301.",
+  theory: "Lý thuyết. / Sách 2 trang",
+  flashcards: "Từ vựng.",
+  quiz: "Trắc nghiệm (500 câu).",
+  reading: "Đọc hiểu (10 bài).",
+  writing: "Luyện Viết (50 đề).",
+  exam: "Phòng Thi Ảo PEN301."
 };
 
 const THEORY_MODE_BREADCRUMBS = {
-  book: "Lý thuyết / Sách 2 trang",
-  scroll: "Lý thuyết / Đọc dọc",
-  cheatsheet: "Lý thuyết / 12 Bẫy thi"
+  book: "Lý thuyết. / Sách 2 trang",
+  scroll: "Lý thuyết. / Đọc dọc",
+  cheatsheet: "Lý thuyết. / 12 Bẫy thi"
 };
 
 const FC_SUBVIEW_BREADCRUMBS = {
-  hub: "Từ vựng / Tổng quan kho từ",
-  srs_review: "Từ vựng / Ôn tập SRS",
-  study: "Từ vựng / Học theo Unit",
-  dictionary: "Từ vựng / Tra cứu IPA"
+  hub: "Từ vựng.",
+  srs_review: "Từ vựng. / Ôn tập SRS",
+  study: "Từ vựng. / Học theo Unit",
+  dictionary: "Từ vựng. / Tra cứu IPA"
 };
 
 export function updateWorkspaceBreadcrumb(label) {
   const bcEl = document.getElementById("workspaceBreadcrumb");
-  if (bcEl && label) bcEl.textContent = label;
+  if (!bcEl) return;
+  if (uiState.currentTab === "dashboard") {
+    const profileName = (appState.studentProfile?.fullName || "").trim();
+    bcEl.textContent = profileName ? `Chào ${profileName}` : "Chào bạn, cùng học PEN301 nhé!";
+    return;
+  }
+  if (label) bcEl.textContent = label;
 }
 
 export function syncSidebarSubNav() {
