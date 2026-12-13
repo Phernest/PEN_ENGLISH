@@ -1,0 +1,938 @@
+[
+  {
+    "id": "r1",
+    "unit": 1,
+    "title": "Does Birth Order Determine Personality?",
+    "source": "Connectivity 2 — Unit 1, Lesson 3 (Trang 8)",
+    "summaryVi": "Cuộc phỏng vấn giữa nhà tâm lý học Dr. Priya Khurana và bà mẹ 3 con Rose Jackson (Grace 15t, Emily 12t, Violet 10t) về thuyết thứ tự sinh (birth order theory): con cả Grace chăm chỉ, theo quy tắc nhưng hay tự phê bình (self-critical) vì bố mẹ cho học nhiều lớp; con giữa Emily sinh trước em út chỉ 14 tháng nên ít được làm 'em bé', hay ghen tị và có chút nổi loạn (rebel); con út Violet độc lập, sáng tạo và thích làm trò hề (clown) để thu hút sự chú ý.",
+    "vocabNotes": [
+      {
+        "word": "self-critical",
+        "ipa": "/ˌselfˈkrɪt.ɪ.kəl/",
+        "meaning": "hay tự phê bình, luôn nghĩ mình phải làm tốt hơn nữa"
+      },
+      {
+        "word": "middle child",
+        "ipa": "/ˈmɪd.əl tʃaɪld/",
+        "meaning": "con thứ / con giữa trong gia đình"
+      },
+      {
+        "word": "jealous of",
+        "ipa": "/ˈdʒel.əs əv/",
+        "meaning": "ghen tị với ai đó vì nghĩ họ được quan tâm hơn"
+      },
+      {
+        "word": "rebel",
+        "ipa": "/ˈreb.əl/",
+        "meaning": "người nổi loạn, thích làm ngược điều người khác kỳ vọng"
+      },
+      {
+        "word": "clown",
+        "ipa": "/klaʊn/",
+        "meaning": "người pha trò, thích chọc cười để gây chú ý"
+      }
+    ],
+    "paragraphs": [
+      "Are first-born children more likely to succeed than their siblings? Psychologist Dr. Priya Khurana interviewed Rose Jackson, mother of three children aged 10, 12, and 15, about the classic birth order theory. In the past, people believed the first (or only) child was successful and followed rules, the middle child was difficult and broke rules, and the youngest child was creative and funny.",
+      "Rose says her oldest child, Grace, definitely conforms to the theory: she works hard and plays by the rules, though she tends to be self-critical. Even when Grace succeeds, she feels she could do more. Dr. Khurana explains that first children were thought to become self-critical because parents pushed them to succeed — and Rose admits they took Grace to tons of classes like music and swimming.",
+      "Her second daughter, Emily, is a classic middle child. Because her younger sister Violet was born when Emily was only fourteen months old, Emily never really had a chance to be the 'baby' of the family. Although she is a happy, popular kid, she often feels jealous of Grace and Violet and acts like a bit of a rebel — insisting on wearing flip-flops when her parents want her to wear nice shoes.",
+      "Violet, the youngest child, is very independent and learned to get attention by being a clown. She loves making everyone laugh. When she was six, she got her parents' attention by painting the dining room wall with her finger paints — confirming the theory's idea that the youngest child is often the most creative!"
+    ],
+    "questions": [
+      {
+        "id": "r1_q1",
+        "question": "Why does Rose describe her oldest daughter Grace as 'self-critical'?",
+        "options": [
+          "Even when Grace succeeds, she thinks she could do more.",
+          "Grace refuses to follow family rules.",
+          "Grace prefers wearing flip-flops to nice shoes.",
+          "Grace never attended any music or swimming classes."
+        ],
+        "answer": 0,
+        "explanation": "Grace dù đã thành công vẫn luôn nghĩ mình có thể làm tốt hơn nữa ('self-critical').",
+        "theory": "Dẫn chứng Đoạn 2: 'She tends to be a bit self-critical though. Even when she succeeds, she thinks she could do more.'"
+      },
+      {
+        "id": "r1_q2",
+        "question": "Why did Emily never really get a chance to be the 'baby' of the family?",
+        "options": [
+          "She was an only child.",
+          "She moved away to boarding school early.",
+          "Her parents only focused on her sports classes.",
+          "Her younger sister Violet was born when Emily was only 14 months old."
+        ],
+        "answer": 3,
+        "explanation": "Em út Violet chào đời khi Emily mới được 14 tháng tuổi nên Emily chưa kịp tận hưởng vai trò em út.",
+        "theory": "Dẫn chứng Đoạn 3: 'her younger sister Violet was born when Emily was only fourteen months old.'"
+      },
+      {
+        "id": "r1_q3",
+        "question": "According to the passage, what is a 'rebel'?",
+        "options": [
+          "Someone who always plays by the rules",
+          "Someone who makes everyone laugh with jokes",
+          "Someone who doesn't do what others expect or want them to do",
+          "Someone who is the oldest sibling in a family"
+        ],
+        "answer": 2,
+        "explanation": "'Rebel' là người nổi loạn, không làm theo điều người khác kỳ vọng (ví dụ bố mẹ muốn đi giày đẹp nhưng Emily khăng khăng đi dép kẹp).",
+        "theory": "Từ vựng Reading Unit 1 (Understand from Context): rebel = người nổi loạn / làm trái kỳ vọng."
+      },
+      {
+        "id": "r1_q4",
+        "question": "How does Violet, the youngest child, typically get attention from her family?",
+        "options": [
+          "By complaining about her older sisters",
+          "By being funny like a clown and showing creativity",
+          "By refusing to go out with her parents",
+          "By studying harder than Grace"
+        ],
+        "answer": 1,
+        "explanation": "Violet thu hút sự chú ý bằng cách pha trò hài hước ('being a clown') và tỏ ra rất sáng tạo (từng vẽ tay lên tường phòng ăn).",
+        "theory": "Dẫn chứng Đoạn 4: 'Violet is very independent and learned to get attention by being a clown... confirming the theory's idea that the youngest child is often the most creative!'"
+      }
+    ]
+  },
+  {
+    "id": "r2",
+    "unit": 2,
+    "title": "The Ways We Greet Each Other: It's a Lot More Than 'Hello!'",
+    "source": "Connectivity 2 — Unit 2, Lesson 3 (Trang 20)",
+    "summaryVi": "Bài báo mô tả sự đa dạng trong phong tục chào hỏi toàn cầu: Mỹ bắt tay ngắn chắc nhìn thẳng mắt (hoặc fist bump, ôm vỗ lưng thân mật); Thổ Nhĩ Kỳ bắt tay lỏng hơn và giữ lâu; Mỹ Latinh hôn má giữa nam-nữ; Pháp có số nụ hôn khác nhau theo vùng (Paris 2, Langeac 3, Corsica 5); Ý thường hôn gió (air kiss); Nhật cúi chào sâu hơn với người lớn tuổi/cấp trên; Philippines đưa tay người lớn chạm trán; Thái Lan và Ấn Độ chắp hai lòng bàn tay cúi nhẹ.",
+    "vocabNotes": [
+      {
+        "word": "firm handshake",
+        "ipa": "/fɜːm ˈhænd.ʃeɪk/",
+        "meaning": "cái bắt tay chắc chắn (Mỹ)"
+      },
+      {
+        "word": "looser grip",
+        "ipa": "/ˈluː.sər ɡrɪp/",
+        "meaning": "cầm tay lỏng hơn (Thổ Nhĩ Kỳ)"
+      },
+      {
+        "word": "fist bump",
+        "ipa": "/fɪst bʌmp/",
+        "meaning": "cụng nắm đấm chào bạn bè"
+      },
+      {
+        "word": "air kiss",
+        "ipa": "/eə kɪs/",
+        "meaning": "hôn gió (tạo tiếng hôn nhưng môi không chạm má)"
+      },
+      {
+        "word": "palms together",
+        "ipa": "/pɑːmz təˈɡeð.ər/",
+        "meaning": "chắp hai lòng bàn tay vào nhau"
+      }
+    ],
+    "paragraphs": [
+      "It is natural to think people everywhere greet each other the same way we do, yet greeting customs differ greatly from country to country. In the United States, a short, firm handshake while making eye contact is traditional. In Turkey, however, a tight grip is considered impolite, so people shake hands with a looser grip — and the handshake may last quite a long time.",
+      "In the U.S. and Canada, more informal greetings have also become common: friends often give a 'fist bump,' men may hug while slapping each other on the back, and acquaintances simply wave and say 'Hi.' In Latin America, men and women usually greet with one or more kisses on the cheek, while men shake hands or hug depending on how well they know each other.",
+      "Kissing customs can even vary from city to city! In Paris, people give two kisses; in the southern French city of Langeac, it is three; and on the French island of Corsica, people give five! Meanwhile, in countries like Italy, many people give an 'air kiss' — making a kissing sound without actually touching lips to the cheek.",
+      "In Asia, respect plays a central role in greetings. In Japan, people bow — and bow even deeper when greeting someone older or in a senior position, such as a boss. In the Philippines, younger people show respect to elders by taking the older person's hand and touching it to their forehead. In Thailand and India, people put the palms of their hands together and bow slightly."
+    ],
+    "questions": [
+      {
+        "id": "r2_q1",
+        "question": "What is the main idea of the article?",
+        "options": [
+          "Greeting customs in the U.S. are always formal.",
+          "The ways people greet each other differ around the world.",
+          "Everyone in France gives five kisses on the cheek.",
+          "Handshakes are banned in Asia and Latin America."
+        ],
+        "answer": 1,
+        "explanation": "Ý chính xuyên suốt bài đọc là cách mọi người chào hỏi nhau rất khác biệt giữa các quốc gia và vùng miền trên thế giới.",
+        "theory": "Dẫn chứng Đoạn 1: 'the way people greet each other differs from country to country.'"
+      },
+      {
+        "id": "r2_q2",
+        "question": "How does a traditional handshake in Turkey differ from one in the U.S.?",
+        "options": [
+          "Turkish people use a looser grip and the handshake lasts longer.",
+          "Turkish people never shake hands.",
+          "Turkish people only use a fist bump.",
+          "In the U.S., handshakes last much longer than in Turkey."
+        ],
+        "answer": 0,
+        "explanation": "Ở Thổ Nhĩ Kỳ, nắm tay quá chặt là bất lịch sự nên họ bắt tay lỏng hơn (looser grip) và thường giữ khá lâu.",
+        "theory": "Dẫn chứng Đoạn 1: 'in Turkey, a tight grip isn't polite, so it's important to shake hands with a looser grip... and the handshake may last quite a long time.'"
+      },
+      {
+        "id": "r2_q3",
+        "question": "Where do people give an 'air kiss' without their lips actually touching the face?",
+        "options": [
+          "Corsica",
+          "Japan",
+          "The Philippines",
+          "Italy"
+        ],
+        "answer": 3,
+        "explanation": "Tại Ý (Italy), nhiều người dùng 'air kiss' — tạo ra âm thanh hôn nhưng môi không thực sự chạm vào má.",
+        "theory": "Dẫn chứng Đoạn 3: 'in countries like Italy, many people give an air kiss — making a kissing sound without actually touching lips to the cheek.'"
+      },
+      {
+        "id": "r2_q4",
+        "question": "In which two countries do people put the palms of their hands together and bow slightly?",
+        "options": [
+          "Japan and Korea",
+          "Turkey and Italy",
+          "Thailand and India",
+          "The Philippines and France"
+        ],
+        "answer": 2,
+        "explanation": "Ở Thái Lan và Ấn Độ, mọi người chắp hai lòng bàn tay vào nhau và cúi đầu nhẹ.",
+        "theory": "Dẫn chứng Đoạn 4: 'In Thailand and India, people put the palms of their hands together and bow slightly.'"
+      }
+    ]
+  },
+  {
+    "id": "r3",
+    "unit": 3,
+    "title": "What Is It About Our Favorite Movies?",
+    "source": "Connectivity 2 — Unit 3, Lesson 4 (Trang 34)",
+    "summaryVi": "Bài viết phân tích 4 yếu tố khiến khán giả yêu thích một bộ phim: (1) Kịch bản (screenplay) xây dựng nhân vật và cốt truyện chặt chẽ; (2) Diễn xuất của diễn viên (Jackie Chan nổi tiếng hành động-hài, Meryl Streep đa tài bắt chước giọng và hát được); (3) Đạo diễn & quay phim (Alfonso Cuarón thắng Oscar Đạo diễn xuất sắc với phim Roma, giữ bí mật kịch bản đến sát ngày quay); (4) Kỹ xảo máy tính (special effects) tạo khủng long như thật trong Jurassic World hay siêu anh hùng trong The Avengers.",
+    "vocabNotes": [
+      {
+        "word": "screenplay",
+        "ipa": "/ˈskriːn.pleɪ/",
+        "meaning": "kịch bản phim (do screenwriter viết)"
+      },
+      {
+        "word": "cinematographer",
+        "ipa": "/ˌsɪn.ə.məˈtɒɡ.rə.fər/",
+        "meaning": "người phụ trách quay phim, ánh sáng và góc máy cận cảnh"
+      },
+      {
+        "word": "close-up",
+        "ipa": "/ˈkləʊs.ʌp/",
+        "meaning": "cảnh quay cận mặt"
+      },
+      {
+        "word": "acclaim",
+        "ipa": "/əˈkleɪm/",
+        "meaning": "sự ca ngợi, tán dương từ giới phê bình"
+      },
+      {
+        "word": "special effects",
+        "ipa": "/ˌspeʃ.əl ɪˈfekts/",
+        "meaning": "kỹ xảo điện ảnh (thường dựng bằng máy tính)"
+      }
+    ],
+    "paragraphs": [
+      "Have you ever thought about what makes us love our favorite movies? Everything begins with a strong screenplay. The screenwriter develops the characters and tells their story; a weak screenplay can leave audiences feeling confused or bored to tears.",
+      "An actor's performance is another major reason people love a film. Some actors shine by playing a signature role: Chinese star Jackie Chan excites viewers with breathtaking martial-arts stunts and comedy. Other actors are multi-talented — U.S. actress Meryl Streep is famous for copying accents, playing completely different characters in every movie, and even singing.",
+      "Although audiences do not see the director on screen, the director decides how to tell the story and collaborates with a cinematographer on lighting and close-ups. Mexican director Alfonso Cuarón, who won an Oscar for Best Director for Roma, waited until just one or two days before shooting to tell his actors about a scene, helping them deliver natural performances.",
+      "Finally, special effects have thrilled moviegoers since early cinema. Today's computerized effects look astonishingly real: Jurassic World brought terrifying, lifelike dinosaurs to the screen, while action hits like The Avengers let superhuman heroes jump off buildings and walk through walls."
+    ],
+    "questions": [
+      {
+        "id": "r3_q1",
+        "question": "What is the main idea of the article?",
+        "options": [
+          "Only famous actors make a movie successful.",
+          "Special effects have completely replaced screenwriters.",
+          "There are several key aspects of filmmaking that affect how we feel about a movie.",
+          "Directors are more famous than actors."
+        ],
+        "answer": 2,
+        "explanation": "Bài viết phân tích nhiều khía cạnh cùng quyết định sức hút của phim: kịch bản, diễn xuất, đạo diễn/quay phim và kỹ xảo.",
+        "theory": "Dẫn chứng toàn bài (Unit 3, Page 34 Exercise B): 'There are several aspects of movie making that affect how we feel about a movie.'"
+      },
+      {
+        "id": "r3_q2",
+        "question": "What is the job of a cinematographer according to the passage?",
+        "options": [
+          "Writing the dialogue and characters",
+          "Helping the director make decisions about lighting and close-ups",
+          "Performing dangerous action stunts",
+          "Selling tickets at the theater"
+        ],
+        "answer": 1,
+        "explanation": "Cinematographer phối hợp với đạo diễn để quyết định về ánh sáng (lighting) và góc quay cận cảnh (close-ups).",
+        "theory": "Dẫn chứng Đoạn 3: 'collaborates with a cinematographer on lighting and close-ups.'"
+      },
+      {
+        "id": "r3_q3",
+        "question": "Why is Meryl Streep described as 'multi-talented'?",
+        "options": [
+          "She can copy accents, play completely different characters, and sing.",
+          "She directs and writes all of her own movies.",
+          "She designs computerized dinosaurs for action films.",
+          "She only performs martial arts in action comedies."
+        ],
+        "answer": 0,
+        "explanation": "Meryl Streep nổi tiếng nhờ khả năng bắt chước nhiều giọng nói, hóa thân vào các vai hoàn toàn khác biệt và còn biết hát.",
+        "theory": "Dẫn chứng Đoạn 2: 'famous for copying accents, playing completely different characters in every movie, and even singing.'"
+      },
+      {
+        "id": "r3_q4",
+        "question": "What unusual technique did director Alfonso Cuarón use while filming 'Roma'?",
+        "options": [
+          "He filmed the entire movie using animated characters.",
+          "He refused to work with a cinematographer.",
+          "He let the audience vote on the ending.",
+          "He didn't tell his actors about a scene until one or two days before filming."
+        ],
+        "answer": 3,
+        "explanation": "Alfonso Cuarón chỉ tiết lộ nội dung cảnh quay cho diễn viên trước 1–2 ngày để giữ cảm xúc tự nhiên nhất.",
+        "theory": "Dẫn chứng Đoạn 3: 'waited until just one or two days before shooting to tell his actors about a scene.'"
+      }
+    ]
+  },
+  {
+    "id": "r4",
+    "unit": 4,
+    "title": "MyHouse = YourHotel: Short-Term Vacation Rental Reviews",
+    "source": "Connectivity 2 — Unit 4, Lesson 4 (Trang 46)",
+    "summaryVi": "Trang rao thuê phòng ngắn hạn tại Bedford Falls của hai chủ nhà Ivan & Miranda (1 phòng ngủ riêng có khóa, bếp & phòng tắm dùng chung; chủ nhà đi sớm về muộn và ít nấu ăn). Ba khách đánh giá: Raymond (Kuala Lumpur) khen nhà siêu sạch, gần bảo tàng nghệ thuật, thích trò chuyện cùng chủ nhà; CityGirl (New York) cảnh báo trang web không ghi quy định cấm thú cưng (chó Puffy phải ở ngoài) & cấm dẫn khách tự do, nhưng khen phòng có khóa và bếp riêng; GourmetGary (Atlanta) quay lại lần 2, khen bếp xịn nấu món Pháp, gần siêu thị 24/7 và đảm bảo sự riêng tư.",
+    "vocabNotes": [
+      {
+        "word": "short-term rental",
+        "ipa": "/ˌʃɔːt.tɜːm ˈren.təl/",
+        "meaning": "nhà/phòng cho thuê ngắn hạn du lịch"
+      },
+      {
+        "word": "no-pet policy",
+        "ipa": "/nəʊ pet ˈpɒl.ə.si/",
+        "meaning": "quy định không cho mang thú cưng"
+      },
+      {
+        "word": "gourmet kitchen",
+        "ipa": "/ˈɡʊə.meɪ ˈkɪtʃ.ɪn/",
+        "meaning": "nhà bếp trang bị đầy đủ chuẩn đầu bếp"
+      },
+      {
+        "word": "home away from home",
+        "ipa": "/həʊm əˈweɪ frəm həʊm/",
+        "meaning": "nơi ở xa nhà nhưng thoải mái như ở nhà"
+      },
+      {
+        "word": "privacy",
+        "ipa": "/ˈprɪv.ə.si/",
+        "meaning": "sự riêng tư"
+      }
+    ],
+    "paragraphs": [
+      "MyHouse = YourHotel — Large private bedroom with shared bath and shared kitchen in Bedford Falls (1–2 guests, 754 Reviews). Owners Ivan and Miranda write: 'We leave early and come back late, and we usually eat out on weeknights, so the kitchen will be all yours! Feel free to contact us with any questions or for local recommendations.'",
+      "Raymond (Kuala Lumpur): 'The house is awesome! It's super-clean and comfortable, though a little small. Even though the kitchen is shared, Miranda and Ivan don't cook much, so you feel like the whole house is yours. When they're around, they're so fun to talk to — I'd actually like them to be there more! It's near the art museum and everything else.'",
+      "CityGirl (New York): 'Beware! The website doesn't mention the no-guest and no-pet policy. I travel everywhere with my dog Puffy, but when I arrived, Ivan told me the dog had to stay outside. I also had to ask permission before inviting local friends over for drinks. Upside? The bedroom door has a lock and the owners never use the kitchen, so it's all yours.'",
+      "GourmetGary (Atlanta): 'This was our second stay, and it was even better than the first! Walking distance to a 24/7 supermarket and lots of restaurants. As a gourmet cook, I love the truly great kitchen here. The owners are always available for restaurant recommendations, yet they're never in your way. Great place if you value privacy — a true home away from home!'"
+    ],
+    "questions": [
+      {
+        "id": "r4_q1",
+        "question": "Why was CityGirl unhappy when she first arrived at the rental house?",
+        "options": [
+          "The bedroom door did not have a lock.",
+          "The house was dirty and far from the city.",
+          "The owners used the kitchen all day long.",
+          "The website failed to mention the no-pet and no-guest policies."
+        ],
+        "answer": 3,
+        "explanation": "Trang web không ghi rõ nội quy cấm thú cưng (chó Puffy phải ở ngoài) và phải xin phép trước khi mời bạn đến chơi.",
+        "theory": "Dẫn chứng Đoạn 3: 'Beware! The website doesn't mention the no-guest and no-pet policy.'"
+      },
+      {
+        "id": "r4_q2",
+        "question": "Which reviewer explicitly highlights that the house is great for people who value privacy?",
+        "options": [
+          "Only Raymond",
+          "Ivan and Miranda",
+          "GourmetGary",
+          "No one mentioned privacy"
+        ],
+        "answer": 2,
+        "explanation": "GourmetGary khen chủ nhà không bao giờ làm phiền ('never in your way') và khẳng định đây là nơi tuyệt vời nếu bạn thích sự riêng tư ('Great place if you value privacy').",
+        "theory": "Dẫn chứng Đoạn 4: 'Great place if you value privacy — a true home away from home!'"
+      },
+      {
+        "id": "r4_q3",
+        "question": "What positive point did ALL THREE guests (Raymond, CityGirl, and GourmetGary) agree on?",
+        "options": [
+          "They all brought their pets to the house.",
+          "They all enjoyed having the kitchen practically to themselves.",
+          "They all wished the owners stayed home more often.",
+          "They all visited the art museum twice."
+        ],
+        "answer": 1,
+        "explanation": "Cả 3 người đều đánh giá tích cực về nhà bếp: Raymond và CityGirl đều nói chủ nhà hầu như không nấu ăn nên bếp như của riêng khách, còn GourmetGary khen bếp cực chuẩn.",
+        "theory": "Dẫn chứng Đoạn 2, 3 & 4 (Unit 4 Page 46 Exercise B4): cả 3 khách đều nhận xét tích cực về căn bếp."
+      },
+      {
+        "id": "r4_q4",
+        "question": "How does Raymond differ from GourmetGary regarding the owners?",
+        "options": [
+          "Raymond wished the owners were home more often to chat, while GourmetGary appreciated that they stayed out of the way.",
+          "Raymond never spoke to the owners.",
+          "Raymond disliked the owners' cooking.",
+          "GourmetGary stayed only one night and hated the location."
+        ],
+        "answer": 0,
+        "explanation": "Raymond thích trò chuyện và ước chủ nhà ở nhà nhiều hơn, trong khi GourmetGary đánh giá cao việc chủ nhà không gây phiền hà và giữ sự riêng tư.",
+        "theory": "Dẫn chứng Đoạn 2 ('I'd actually like them to be there more!') vs. Đoạn 4 ('they're never in your way')."
+      }
+    ]
+  },
+  {
+    "id": "r5",
+    "unit": 5,
+    "title": "Teens Anonymous: Outer Beauty vs. Inner Beauty",
+    "source": "Connectivity 2 — Unit 5, Lesson 4 (Trang 58)",
+    "summaryVi": "Chuyên mục tư vấn ẩn danh của Malcolm Stone trên Teens Anonymous giải đáp hai bức thư: Plain Wayne (19 tuổi, Atlanta) thấy mình kém sang vì ảnh bạn bè trên mạng xã hội đẹp hoàn hảo như ngôi sao; Amy (18 tuổi, Allentown) lo bạn bè bị ám ảnh bởi ngoại hình. Malcolm khẳng định ảnh số chỉ tạo ra hình ảnh lý tưởng hóa, giả tạo và hời hợt (superficial), còn vẻ đẹp thật là nội tâm (kindness, generosity, humor) — không chỉ nằm ở lớp da bên ngoài (isn't skin deep).",
+    "vocabNotes": [
+      {
+        "word": "identity",
+        "ipa": "/aɪˈden.tə.ti/",
+        "meaning": "danh tính (don't share your identity = ẩn danh)"
+      },
+      {
+        "word": "idealized",
+        "ipa": "/aɪˈdɪə.laɪzd/",
+        "meaning": "được lý tưởng hóa (trông đẹp hơn thực tế)"
+      },
+      {
+        "word": "superficial",
+        "ipa": "/ˌsuː.pəˈfɪʃ.əl/",
+        "meaning": "hời hợt, chỉ ở vẻ bề ngoài"
+      },
+      {
+        "word": "have a good handle on",
+        "ipa": "/hæv ə ɡʊd ˈhæn.dəl ɒn/",
+        "meaning": "hiểu rõ vấn đề gì đó"
+      },
+      {
+        "word": "A picture is worth a thousand words",
+        "ipa": "/ə ˈpɪk.tʃər ɪz wɜːθ ə ˈθaʊ.zənd wɜːdz/",
+        "meaning": "Một bức ảnh đáng giá hơn ngàn lời nói"
+      }
+    ],
+    "paragraphs": [
+      "Welcome to Teens Anonymous — an online advice column where young people can ask questions without sharing their identity. This week, advisor Malcolm Stone responds to two readers worried about how media and digital photos shape the way we define beauty.",
+      "Dear Malcolm, I'm 19 and live in Atlanta. Lately I've been feeling really uncool. Whenever my friends post photos on social media, they look like movie stars — completely flawless, even though they look totally normal in real life. Why do I feel so bad about my own appearance? — Plain Wayne",
+      "Dear Plain Wayne, people say 'a picture is worth a thousand words,' but digital images and social media often create an idealized, false image that doesn't reflect reality. A photo only captures superficial outer beauty. Real beauty is inner beauty — something no digital filter or camera can ever show.",
+      "Dear Malcolm, I'm 18 from Allentown. My friends are obsessed with looking like models and actors. They spend hours exercising and talking about diets because they think beauty is only about how you look on the outside. How can I help them? — Amy",
+      "Dear Amy, you already have a good handle on the problem. The media constantly pushes impossible standards that make people compare themselves unfairly. Remind your friends that true beauty — kindness, generosity, and a sense of humor — isn't just skin deep."
+    ],
+    "questions": [
+      {
+        "id": "r5_q1",
+        "question": "Why does Plain Wayne feel 'uncool'?",
+        "options": [
+          "His friends' social media photos look unrealistically perfect like movie stars.",
+          "His friends don't invite him to parties.",
+          "He doesn't own a smartphone or camera.",
+          "He wants to become a professional actor in Atlanta."
+        ],
+        "answer": 0,
+        "explanation": "Plain Wayne lo lắng vì bạn bè đăng ảnh lên mạng xã hội trông đẹp hoàn hảo như ngôi sao điện ảnh, khác hẳn ngoài đời thật.",
+        "theory": "Dẫn chứng Đoạn 2: 'Whenever my friends post photos on social media, they look like movie stars — completely flawless, even though they look totally normal in real life.'"
+      },
+      {
+        "id": "r5_q2",
+        "question": "In Malcolm Stone's reply, what does 'idealized' mean?",
+        "options": [
+          "Completely natural and unedited",
+          "Taken by a professional journalist",
+          "Old-fashioned and unpopular",
+          "Made to look much better than reality"
+        ],
+        "answer": 3,
+        "explanation": "'Idealized' (được lý tưởng hóa) có nghĩa là trông đẹp hơn thực tế, tạo ra hình ảnh giả tạo (false image).",
+        "theory": "Từ vựng Reading Unit 5 (Understand from Context): idealized = trông đẹp hơn thực tế; đối lập với reality."
+      },
+      {
+        "id": "r5_q3",
+        "question": "What does the phrase 'have a good handle on the problem' mean in Malcolm's letter to Amy?",
+        "options": [
+          "To ignore the problem completely",
+          "To cause a serious problem",
+          "To understand the problem well",
+          "To take a photo of the problem"
+        ],
+        "answer": 2,
+        "explanation": "Cụm thành ngữ 'have a good handle on [something]' nghĩa là hiểu rõ, nắm bắt tốt vấn đề nào đó.",
+        "theory": "Từ vựng Reading Unit 5: have a good handle on = hiểu rõ vấn đề gì đó."
+      },
+      {
+        "id": "r5_q4",
+        "question": "According to Malcolm Stone, what are examples of true inner beauty?",
+        "options": [
+          "Digital filters and stylish clothes",
+          "Kindness, generosity, and a sense of humor",
+          "Looking like models and exercising for hours",
+          "Having thousands of social media followers"
+        ],
+        "answer": 1,
+        "explanation": "Malcolm khuyên Amy nhắc bạn bè rằng vẻ đẹp thực sự gồm lòng tốt (kindness), sự hào phóng (generosity) và khiếu hài hước (humor).",
+        "theory": "Dẫn chứng Đoạn 5: 'true beauty — kindness, generosity, and a sense of humor — isn't just skin deep.'"
+      }
+    ]
+  },
+  {
+    "id": "r6",
+    "unit": 6,
+    "title": "The Ideal Diet? Hard for the Average Person to Judge",
+    "source": "Connectivity 2 — Unit 6, Lesson 3 (Trang 68–69)",
+    "summaryVi": "Bài đọc lý giải vì sao người bình thường khó xác định chế độ ăn lý tưởng: giảm cân giúp phòng viêm khớp, tim mạch, huyết áp cao, tiểu đường nhưng lời khuyên khoa học thường mâu thuẫn, thay đổi triệt để (radically). Ngoài ra còn có động lực đạo đức và môi trường (chăn nuôi tạo ra 18% khí nhà kính). Cuối cùng, đa số chọn cách ăn uống thực tế, cân bằng và chấp nhận ai cũng có lúc phá lệ.",
+    "vocabNotes": [
+      {
+        "word": "motivation",
+        "ipa": "/ˌməʊ.tɪˈveɪ.ʃən/",
+        "meaning": "động lực khiến ta làm việc gì"
+      },
+      {
+        "word": "beneficial ↔ harmful",
+        "ipa": "/ˌben.ɪˈfɪʃ.əl/ ↔ /ˈhɑːm.fəl/",
+        "meaning": "có lợi ↔ có hại"
+      },
+      {
+        "word": "average person",
+        "ipa": "/ˈæv.ər.ɪdʒ ˈpɜː.sən/",
+        "meaning": "người bình thường (không có chuyên môn khoa học)"
+      },
+      {
+        "word": "radically",
+        "ipa": "/ˈræd.ɪ.kəl.i/",
+        "meaning": "một cách triệt để / thay đổi rất nhiều"
+      },
+      {
+        "word": "ethical",
+        "ipa": "/ˈeθ.ɪ.kəl/",
+        "meaning": "thuộc về đạo đức (đúng/sai)"
+      }
+    ],
+    "paragraphs": [
+      "People adopt special diets for many different reasons. For those who are overweight or obese, losing weight is an important motivation because it helps prevent serious health conditions such as arthritis, heart disease, high blood pressure, and diabetes.",
+      "However, deciding on the ideal diet is hard for the average person to judge. Expert advice seems to change radically from one year to the next. One study claims that carbohydrates are harmful and should be strictly limited, while a newer study argues that certain carbs are actually beneficial.",
+      "Health is not the only reason people change how they eat. Many vegetarians and vegans make dietary choices for ethical reasons, believing it is wrong to kill animals for food. Others focus on protecting the planet: one widely cited study found that livestock farming produces about 18 percent of the greenhouse gases responsible for global warming.",
+      "Because scientific studies so often contradict each other, most nutrition-conscious people end up choosing a commonsense approach: eating a balanced variety of foods to get essential nutrients, maintaining a healthy weight, and admitting honestly that everyone cheats from time to time."
+    ],
+    "questions": [
+      {
+        "id": "r6_q1",
+        "question": "Why is it difficult for the average person to choose the 'ideal diet'?",
+        "options": [
+          "Healthy foods are unavailable in supermarkets.",
+          "Scientific studies and expert advice frequently change radically and contradict each other.",
+          "Doctors never recommend losing weight.",
+          "Everyone has food allergies."
+        ],
+        "answer": 1,
+        "explanation": "Lời khuyên của chuyên gia thay đổi triệt để (change radically) và các nghiên cứu khoa học thường mâu thuẫn nhau nên người bình thường khó biết tin vào đâu.",
+        "theory": "Dẫn chứng Đoạn 2: 'Expert advice seems to change radically... One study claims carbs are harmful, while a newer study argues they are beneficial.'"
+      },
+      {
+        "id": "r6_q2",
+        "question": "According to the passage, what environmental impact is linked to livestock farming?",
+        "options": [
+          "It produces about 18% of greenhouse gases causing global warming.",
+          "It uses 50% of the world's electricity.",
+          "It eliminates all starchy vegetables.",
+          "It has no measurable impact on the environment."
+        ],
+        "answer": 0,
+        "explanation": "Nghiên cứu trong bài chỉ ra ngành chăn nuôi (livestock farming) tạo ra khoảng 18% lượng khí nhà kính gây nóng lên toàn cầu.",
+        "theory": "Dẫn chứng Đoạn 3: 'livestock farming produces about 18 percent of the greenhouse gases responsible for global warming.'"
+      },
+      {
+        "id": "r6_q3",
+        "question": "Which pair of words in the passage are antonyms (opposite in meaning)?",
+        "options": [
+          "ethical / average",
+          "overweight / obese",
+          "motivation / limit",
+          "beneficial / harmful"
+        ],
+        "answer": 3,
+        "explanation": "'Beneficial' (có lợi) trái nghĩa với 'harmful' (có hại).",
+        "theory": "Từ vựng Reading Unit 6: beneficial (có lợi) ↔ harmful (có hại)."
+      },
+      {
+        "id": "r6_q4",
+        "question": "What does the 'commonsense approach' to eating involve?",
+        "options": [
+          "Never eating any carbohydrates or fats ever again",
+          "Following only the newest celebrity diet every month",
+          "Eating a balanced variety of foods and accepting that everyone cheats occasionally",
+          "Skipping meals to lose weight faster"
+        ],
+        "answer": 2,
+        "explanation": "Cách tiếp cận thực tế là ăn đa dạng, cân bằng dinh dưỡng, giữ cân nặng hợp lý và thừa nhận ai cũng có lúc 'phá lệ' (everyone cheats from time to time).",
+        "theory": "Dẫn chứng Đoạn 4: 'a commonsense approach: eating a balanced variety of foods... and admitting honestly that everyone cheats from time to time.'"
+      }
+    ]
+  },
+  {
+    "id": "r7",
+    "unit": 7,
+    "title": "A Father's Letter to His Teenaged Daughter",
+    "source": "Connectivity 2 — Unit 7, Lesson 4 (Trang 82–83)",
+    "summaryVi": "Bức thư trên tạp chí Today's Family của người bố gửi con gái Sophie nhân sinh nhật 18 tuổi sắp có bằng lái, chia sẻ 6 nguyên tắc lái xe an toàn: (1) Cảnh giác tài xế xấu; (2) Tránh xao nhãng (đổi đài radio, nhắn tin — muốn ăn thì pull over); (3) Giảm tốc dưới giới hạn khi đường ướt để tránh đạp phanh gấp làm trượt bánh (skid); (4) Kiểm tra đồng hồ xăng & áp suất lốp tránh xẹp lốp; (5) Tôn trọng tài xế khác; (6) Giữ khoảng cách an toàn tránh tai nạn liên hoàn.",
+    "vocabNotes": [
+      {
+        "word": "apply your brakes",
+        "ipa": "/əˈplaɪ jɔː breɪks/",
+        "meaning": "đạp phanh xe"
+      },
+      {
+        "word": "skid",
+        "ipa": "/skɪd/",
+        "meaning": "trượt bánh xe"
+      },
+      {
+        "word": "pull over",
+        "ipa": "/pʊl ˈəʊ.vər/",
+        "meaning": "tấp xe vào lề đường"
+      },
+      {
+        "word": "gas gauge",
+        "ipa": "/ɡæs ɡeɪdʒ/",
+        "meaning": "đồng hồ báo xăng"
+      },
+      {
+        "word": "chain reaction",
+        "ipa": "/ˌtʃeɪn riˈæk.ʃən/",
+        "meaning": "phản ứng dây chuyền (đâm liên hoàn)"
+      }
+    ],
+    "paragraphs": [
+      "Dear Sophie, Happy 18th birthday! Soon you'll have your driver's license, and I want to share six essential rules to keep you safe on the road.",
+      "First, don't expect other drivers to behave properly — stay alert for aggressive or drunk drivers and be ready to get out of their way. Second, avoid distractions: never take your eyes off the road to text, look at a screen, or change radio stations. If you feel hungry, pull over to eat.",
+      "Third, control your speed. Always observe the speed limit, and drive below the limit when roads are wet. Stopping takes longer on a wet road, and braking too hard on a wet road can easily cause your car to skid. Fourth, plan ahead: watch your gas gauge so you don't run out of fuel, carry cash or a credit card, and check your tire pressure regularly so you don't get a flat tire.",
+      "Fifth, respect other drivers. Even if someone makes you angry, never honk your horn angrily, stare, gesture, or flash your lights — it distracts them and can trigger road rage. Finally, always maintain a safe following distance so you don't rear-end the car ahead and cause a chain reaction pileup."
+    ],
+    "questions": [
+      {
+        "id": "r7_q1",
+        "question": "When should a driver drive BELOW the posted speed limit?",
+        "options": [
+          "Only on highways at night",
+          "Whenever listening to the radio",
+          "When the roads are wet",
+          "When driving a convertible"
+        ],
+        "answer": 2,
+        "explanation": "Người bố dặn phải giảm tốc xuống dưới giới hạn khi đường ướt (when roads are wet) vì quãng đường phanh dài hơn.",
+        "theory": "Dẫn chứng Đoạn 3: 'Always observe the speed limit, and drive below the limit when roads are wet.'"
+      },
+      {
+        "id": "r7_q2",
+        "question": "What can cause a car to skid according to the father's letter?",
+        "options": [
+          "Checking tire pressure too often",
+          "Braking too hard on a wet road",
+          "Maintaining a safe following distance",
+          "Pulling over to eat a snack"
+        ],
+        "answer": 1,
+        "explanation": "Đạp phanh quá mạnh trên đường ướt (braking too hard on a wet road) rất dễ khiến xe bị trượt bánh (skid).",
+        "theory": "Dẫn chứng Đoạn 3: 'braking too hard on a wet road can easily cause your car to skid.'"
+      },
+      {
+        "id": "r7_q3",
+        "question": "Which of the following is mentioned as an example of distracted driving?",
+        "options": [
+          "Changing radio stations",
+          "Checking the gas gauge",
+          "Observing the speed limit",
+          "Carrying a credit card"
+        ],
+        "answer": 0,
+        "explanation": "Đổi kênh radio (changing radio stations), nhắn tin hay nhìn màn hình đều khiến tài xế rời mắt khỏi đường (distracted driving).",
+        "theory": "Dẫn chứng Đoạn 2: 'never take your eyes off the road to text, look at a screen, or change radio stations.'"
+      },
+      {
+        "id": "r7_q4",
+        "question": "Why does the father advise Sophie to check her tire pressure regularly?",
+        "options": [
+          "To make the car go faster",
+          "To avoid paying for gas",
+          "To save money on car insurance",
+          "So she doesn't get a flat tire"
+        ],
+        "answer": 3,
+        "explanation": "Kiểm tra áp suất lốp thường xuyên giúp tránh bị xẹp lốp/thủng lốp giữa đường (so you don't get a flat tire).",
+        "theory": "Dẫn chứng Đoạn 3: 'check your tire pressure regularly so you don't get a flat tire.'"
+      }
+    ]
+  },
+  {
+    "id": "r8",
+    "unit": 8,
+    "title": "How Honest Is the Average Person?",
+    "source": "Connectivity 2 — Unit 8, Lesson 4 (Trang 94)",
+    "summaryVi": "Nghiên cứu thực nghiệm của các nhà khoa học Mỹ & Thụy Sĩ đặt hơn 17.000 ví nhựa trong suốt tại 355 thành phố ở 40 quốc gia (gồm danh sách mua đồ, chìa khóa, danh thiếp 'chủ nhân'). Kết quả bất ngờ: tỷ lệ trả lại ví CÓ tiền (~14 USD) cao hơn ví không tiền, và khi tăng lên ~95 USD tại 3 nước, tỷ lệ trả lại còn cao hơn nữa. Lý do: con người sợ cảm thấy tội lỗi (feel guilty) nếu hành xử không trung thực.",
+    "vocabNotes": [
+      {
+        "word": "figure",
+        "ipa": "/ˈfɪɡ.ər/",
+        "meaning": "cho rằng, nghĩ rằng (= think)"
+      },
+      {
+        "word": "in fact / even",
+        "ipa": "/ɪn fækt/ • /ˈiː.vən/",
+        "meaning": "nhấn mạnh điều gây bất ngờ"
+      },
+      {
+        "word": "transparent",
+        "ipa": "/trænˈspær.ənt/",
+        "meaning": "trong suốt (có thể nhìn thấy bên trong)"
+      },
+      {
+        "word": "\"found\" / \"owner's\"",
+        "ipa": "/faʊnd/ • /ˈəʊ.nəz/",
+        "meaning": "dấu ngoặc kép mang nghĩa giả định phục vụ thí nghiệm"
+      }
+    ],
+    "paragraphs": [
+      "How honest is the average person? To find out, researchers from the United States and Switzerland conducted a massive experiment across 355 cities in 40 countries. They turned in more than 17,000 'found' transparent plastic wallets at banks, theaters, museums, post offices, hotels, police stations, and even courthouses.",
+      "Each wallet contained a grocery list, a key, and a business card with the 'owner's' contact information. Some wallets held no money at all, while others contained about $14 in local currency. Because the wallets were transparent, anyone who received one could immediately see whether there was cash inside.",
+      "The researchers figured people might be more tempted to keep wallets with cash. In fact, the opposite happened! Although return rates varied from country to country, in almost every nation people were MORE likely to contact the owner when the wallet contained money than when it had none.",
+      "In a second test in three countries, researchers increased the cash to about $95 — and return rates climbed even higher. The scientists concluded that people didn't just care about money; they knew they would feel guilty and view themselves as dishonest if they kept a wallet containing a large amount of cash."
+    ],
+    "questions": [
+      {
+        "id": "r8_q1",
+        "question": "Why did the researchers use transparent plastic wallets in the experiment?",
+        "options": [
+          "Because leather wallets were too expensive to buy",
+          "To hide the business card inside",
+          "Because transparent wallets are waterproof",
+          "So recipients could immediately see whether there was cash inside"
+        ],
+        "answer": 3,
+        "explanation": "Ví nhựa trong suốt giúp người nhận lập tức nhìn thấy bên trong có tiền mặt hay không.",
+        "theory": "Dẫn chứng Đoạn 2: 'Because the wallets were transparent, anyone who received one could immediately see whether there was cash inside.'"
+      },
+      {
+        "id": "r8_q2",
+        "question": "What was the surprising result of the two experiments?",
+        "options": [
+          "People returned empty wallets much more often than wallets with cash.",
+          "Nobody returned the wallets with $95 inside.",
+          "People were more likely to return wallets when they contained money, and even more so with $95.",
+          "Return rates were identical in all 40 countries."
+        ],
+        "answer": 2,
+        "explanation": "Kết quả hoàn toàn bất ngờ: tỷ lệ trả lại ví có tiền (~14 USD) cao hơn ví không tiền, và khi tăng lên ~95 USD thì tỷ lệ trả lại còn tăng cao hơn nữa.",
+        "theory": "Dẫn chứng Đoạn 3 & 4: 'people were MORE likely to contact the owner when the wallet contained money... increased to $95 and return rates climbed even higher.'"
+      },
+      {
+        "id": "r8_q3",
+        "question": "Why are the words 'found' and 'owner's' placed in quotation marks in the passage?",
+        "options": [
+          "They are spelling mistakes in the original report.",
+          "Because the researchers only pretended to find the wallets and the owner was fictional.",
+          "Because the words are translated from Swiss German.",
+          "To show that the wallets were stolen."
+        ],
+        "answer": 1,
+        "explanation": "Dấu ngoặc kép mang nghĩa giả định vì các nhà nghiên cứu thực chất giả vờ nhặt được ví và 'chủ nhân' trên danh thiếp là nhân vật hư cấu phục vụ thí nghiệm.",
+        "theory": "Teacher's Notes Trang T94: Dấu ngoặc kép ở 'found' và 'owner's' nhấn mạnh tính chất giả định của thí nghiệm."
+      },
+      {
+        "id": "r8_q4",
+        "question": "In paragraph 3, the verb 'figured' is closest in meaning to ______.",
+        "options": [
+          "thought",
+          "counted",
+          "refused",
+          "promised"
+        ],
+        "answer": 0,
+        "explanation": "Đáp án đúng: \"thought — cho rằng, nghĩ rằng\". Trong ngữ cảnh đọc hiểu, 'figure' = 'think'.",
+        "theory": "Từ vựng Reading Unit 8 (Trang T94): figure = think (cho rằng, suy đoán)."
+      }
+    ]
+  },
+  {
+    "id": "r9",
+    "unit": 9,
+    "title": "To Educate, Move, and Inspire: The Louvre & MOBA",
+    "source": "Connectivity 2 — Unit 9, Lesson 4 (Trang 106)",
+    "summaryVi": "Bài đọc về vai trò của bảo tàng: The Louvre (Paris, mở cửa năm 1793) là bảo tàng nghệ thuật lớn nhất và đông khách nhất thế giới (~10,2 triệu lượt/năm). Trước đây kiệt tác như Mona Lisa của Leonardo da Vinci bị cất kín trong phòng ngủ Hoàng đế Napoleon, nay mọi người dân bình thường đều có thể chiêm ngưỡng. Ngược lại, Bảo tàng Nghệ thuật Xấu (MOBA — gần Boston, do Scott Wilson lập năm 1994 từ bức tranh nhặt trong thùng rác) trưng bày tranh 'quá tệ để bỏ qua' và thậm chí từ chối tác phẩm 'chưa đủ tệ' nhằm khuyến khích khách thảo luận thế nào là nghệ thuật đẹp/xấu.",
+    "vocabNotes": [
+      {
+        "word": "enormous",
+        "ipa": "/ɪˈnɔː.məs/",
+        "meaning": "khổng lồ, to lớn (= huge)"
+      },
+      {
+        "word": "masterpiece",
+        "ipa": "/ˈmɑː.stə.piːs/",
+        "meaning": "kiệt tác nghệ thuật"
+      },
+      {
+        "word": "ordinary",
+        "ipa": "/ˈɔː.dən.ər.i/",
+        "meaning": "bình thường (không giàu có quyền lực)"
+      },
+      {
+        "word": "glimpse",
+        "ipa": "/ɡlɪmps/",
+        "meaning": "cái nhìn thoáng qua nhanh chóng"
+      },
+      {
+        "word": "donate",
+        "ipa": "/dəʊˈneɪt/",
+        "meaning": "hiến tặng, quyên góp cho bảo tàng/tổ chức"
+      }
+    ],
+    "paragraphs": [
+      "What is the world's largest and most visited art museum? It is the Louvre in Paris, opened in 1793 and attracting over 10.2 million visitors a year. For centuries, Europe's greatest paintings and sculptures were kept privately in the homes of the rich and powerful — Leonardo da Vinci's 16th-century masterpiece, the Mona Lisa, was even hidden in Emperor Napoleon Bonaparte's bedroom. Today, millions of ordinary people wait in line to get a quick glimpse of it, fulfilling a key role of museums: to educate, move, and inspire everyone.",
+      "There are roughly 55,000 museums worldwide. Among the top three most visited — the Louvre (Paris, 10.2M), the National Museum of China (Beijing, 8.6M), and the Metropolitan Museum of Art (New York, 7.36M) — two are art museums, while Beijing's focuses on Chinese history illustrated through fine paintings, sculptures, gold and silver jewelry, and handicrafts.",
+      "On the other hand, not all art museums display great masterpieces. In 1994, Scott Wilson found a painting in the street garbage; he mainly wanted the frame, but he and a friend decided to honor the artist's effort and founded the Museum of Bad Art (MOBA) near Boston.",
+      "MOBA exhibits works that would never appear in any other museum, many donated by the artists themselves. Surprisingly, many donations are rejected for being 'not bad enough.' Calling its collection 'too bad to be ignored,' MOBA serves another vital role of museums: encouraging visitors to think critically and debate what makes art 'good' or 'bad.'"
+    ],
+    "questions": [
+      {
+        "id": "r9_q1",
+        "question": "Where was Leonardo da Vinci's 'Mona Lisa' once hidden from the public?",
+        "options": [
+          "On a wall in Emperor Napoleon Bonaparte's bedroom",
+          "In the Museum of Bad Art in Boston",
+          "Inside the National Museum of China",
+          "In a street garbage bin in Paris"
+        ],
+        "answer": 0,
+        "explanation": "Kiệt tác Mona Lisa từng bị giấu khỏi công chúng và treo trên tường phòng ngủ của Hoàng đế Pháp Napoleon Bonaparte.",
+        "theory": "Dẫn chứng Đoạn 1: 'was even hidden in Emperor Napoleon Bonaparte's bedroom.'"
+      },
+      {
+        "id": "r9_q2",
+        "question": "According to the passage, which statement about the world's top three most visited museums is TRUE?",
+        "options": [
+          "All three focus exclusively on modern art.",
+          "MOBA is one of the top three most visited museums.",
+          "The Metropolitan Museum of Art has more visitors than the Louvre.",
+          "The National Museum of China is the second most visited and focuses on Chinese history."
+        ],
+        "answer": 3,
+        "explanation": "Bảo tàng Quốc gia Trung Quốc (8,6 triệu lượt) đứng thứ 2 thế giới và tập trung vào lịch sử Trung Hoa (chỉ 2 trong 3 bảo tàng hàng đầu là bảo tàng nghệ thuật).",
+        "theory": "Dẫn chứng Đoạn 2: 'the Louvre (10.2M), the National Museum of China (8.6M), and the Metropolitan Museum of Art (7.36M) — two are art museums, while Beijing's focuses on Chinese history.'"
+      },
+      {
+        "id": "r9_q3",
+        "question": "Why does the Museum of Bad Art (MOBA) reject some donated artworks?",
+        "options": [
+          "Because they are too old and fragile",
+          "Because the frames are missing",
+          "Because they are 'not bad enough' (too good for the collection)",
+          "Because MOBA only accepts sculptures"
+        ],
+        "answer": 2,
+        "explanation": "MOBA từ chối nhiều tác phẩm được tặng vì chúng 'chưa đủ tệ' (tức là vẽ đẹp quá so với tiêu chí của bảo tàng).",
+        "theory": "Dẫn chứng Đoạn 4: 'many donations are rejected for being \"not bad enough.\"'"
+      },
+      {
+        "id": "r9_q4",
+        "question": "In paragraph 1, the word 'glimpse' is closest in meaning to ______.",
+        "options": [
+          "a large stone sculpture",
+          "a quick look at something",
+          "a formal art donation",
+          "a private museum tour"
+        ],
+        "answer": 1,
+        "explanation": "'Glimpse' nghĩa là cái nhìn lướt nhanh, thoáng qua (du khách xếp hàng nhiều giờ để nhìn thoáng qua bức Mona Lisa).",
+        "theory": "Từ vựng Reading Unit 9 (Page 107 Exercise C): glimpse = a quick look at something."
+      }
+    ]
+  },
+  {
+    "id": "r10",
+    "unit": 10,
+    "title": "The Downsides of the Internet",
+    "source": "Connectivity 2 — Unit 10, Lesson 4 (Trang 118)",
+    "summaryVi": "Bên cạnh lợi ích kết nối, giải trí và tra cứu tức thì, Internet mang lại 3 mặt trái nghiêm trọng: (1) Cyber predators (tội phạm mạng) giả danh cơ quan chính phủ/công ty lớn để 'phish' lấy số thẻ tín dụng hoặc gửi tệp đính kèm (attachment) chứa virus; (2) Cyberbullying (bắt nạt trực tuyến) đưa nạn bắt nạt từ sân trường vào ngay phòng riêng, khiến hơn 30% trẻ em/thiếu niên từng là nạn nhân do kẻ xấu dễ ẩn danh (anonymously); (3) Trolling (khiêu khích trên mạng) cố tình đăng ý kiến trái chiều hoặc tin giả để chọc giận cộng đồng → cần kiểm chứng nguồn tin cẩn thận.",
+    "vocabNotes": [
+      {
+        "word": "cyber predator",
+        "ipa": "/ˈsaɪ.bər ˈpred.ə.tər/",
+        "meaning": "tội phạm mạng săn tìm nạn nhân để lợi dụng/lừa đảo"
+      },
+      {
+        "word": "phish",
+        "ipa": "/fɪʃ/",
+        "meaning": "lừa đảo chiếm đoạt thông tin cá nhân / thẻ tín dụng"
+      },
+      {
+        "word": "take advantage of",
+        "ipa": "/teɪk ədˈvɑːn.tɪdʒ əv/",
+        "meaning": "lợi dụng ai đó làm điều mình muốn"
+      },
+      {
+        "word": "cyberbullying",
+        "ipa": "/ˈsaɪ.bəˌbʊl.i.ɪŋ/",
+        "meaning": "bắt nạt qua mạng xã hội"
+      },
+      {
+        "word": "trolling",
+        "ipa": "/ˈtrəʊ.lɪŋ/",
+        "meaning": "cố tình đăng bài tiêu cực/tin giả gây phẫn nộ trên mạng"
+      }
+    ],
+    "paragraphs": [
+      "It is hard to imagine life without the Internet's benefits — social connections, entertainment, online shopping, and instant access to information. However, the Internet has also created serious downsides for anyone hoping to go online worry-free.",
+      "First, cyber predators — criminals looking for users they can take advantage of — search for emails and phone numbers to 'phish' for personal data or break into devices. Pretending to work for a government agency or well-known company, they may ask for your credit card number to 'solve a problem,' or send a message with an attachment that installs a virus as soon as you click it.",
+      "Second, cyberbullying has become alarmingly common on social media, where teens post hurtful comments about peers they label 'uncool.' Unlike traditional playground bullying, cyberbullying invades the privacy of a young person's bedroom. Psychologists note that people feel freer to bully online — especially anonymously — and over 30% of children and teens report being victims.",
+      "A newer problem is 'trolling': posting provocative messages in online groups not to hold a thoughtful debate, but purely to trigger anger and drive others away. Trolls also spread false news about politics and celebrities, making it essential to verify sources before believing what you read online."
+    ],
+    "questions": [
+      {
+        "id": "r10_q1",
+        "question": "What is the main idea of the article?",
+        "options": [
+          "Bullying only happens in school playgrounds.",
+          "Cyber predators, cyberbullies, and trolls are serious downsides of the Internet.",
+          "Everyone should permanently stop using smartphones.",
+          "Government agencies often ask for credit card numbers by email."
+        ],
+        "answer": 1,
+        "explanation": "Bài viết tập trung cảnh báo 3 mặt trái lớn của Internet: tội phạm lừa đảo mạng (cyber predators), bắt nạt trực tuyến (cyberbullies) và kẻ khiêu khích/tung tin giả (trolls).",
+        "theory": "Dẫn chứng toàn bài (Unit 10 Page 118 Exercise B): 'Cyber criminals, cyberbullies, and trolls are some downsides of the Internet.'"
+      },
+      {
+        "id": "r10_q2",
+        "question": "How do cyber predators commonly trick people into infecting their devices with a virus?",
+        "options": [
+          "By sending a message with an attachment that triggers a virus when clicked",
+          "By deleting the user's browsing history",
+          "By installing a password manager automatically",
+          "By moving the user's Wi-Fi router"
+        ],
+        "answer": 0,
+        "explanation": "Tội phạm mạng thường gửi tin nhắn kèm tệp đính kèm (attachment); khi nạn nhân bấm vào, virus sẽ xâm nhập thiết bị.",
+        "theory": "Dẫn chứng Đoạn 2: 'send a message with an attachment that installs a virus as soon as you click it.'"
+      },
+      {
+        "id": "r10_q3",
+        "question": "According to psychologists in the article, why do kids feel freer to bully others online than in person?",
+        "options": [
+          "Because online groups have strict moderators",
+          "Because parents encourage cyberbullying",
+          "Because less than 5% of teens use social media",
+          "Especially because they can do it anonymously"
+        ],
+        "answer": 3,
+        "explanation": "Các nhà tâm lý chỉ ra trẻ cảm thấy tự do bắt nạt trên mạng xã hội hơn ngoài đời, đặc biệt khi chúng có thể ẩn danh (anonymously).",
+        "theory": "Dẫn chứng Đoạn 3: 'people feel freer to bully online — especially anonymously — and over 30% of children and teens report being victims.'"
+      },
+      {
+        "id": "r10_q4",
+        "question": "What is the main goal of an Internet 'troll' according to paragraph 4?",
+        "options": [
+          "To start respectful, educational discussions",
+          "To help people check reliable news sources",
+          "To produce strong emotional reactions like anger and spread false information",
+          "To fix slow Internet connections"
+        ],
+        "answer": 2,
+        "explanation": "Kẻ 'troll' không nhằm thảo luận xây dựng mà cố tình chọc giận cộng đồng (strong emotional reactions) và tung tin giả.",
+        "theory": "Dẫn chứng Đoạn 4: 'purely to trigger anger and drive others away. Trolls also spread false news...'"
+      }
+    ]
+  }
+]

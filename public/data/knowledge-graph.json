@@ -1,0 +1,538 @@
+{
+  "rootTitle": "PEN301 • Connectivity 2",
+  "rootSubtitle": "10 Unit • 5 Cụm liên kết",
+  "clusters": [
+    {
+      "id": "c_verbs",
+      "title": "Động từ & Dạng từ",
+      "shortTitle": "Động từ & Dạng từ",
+      "color": "#F28C28",
+      "softBg": "#FFF5E6",
+      "border": "#FBD594",
+      "ink": "#B45A08",
+      "desc": "Gerund/Infinitive, Used to/Would, Phrasal Verbs, Bị động & Mục đích (U1, U6, U7, U9, U10)"
+    },
+    {
+      "id": "c_tenses",
+      "title": "Hệ thống Thì",
+      "shortTitle": "Hệ thống Thì",
+      "color": "#2E7BB8",
+      "softBg": "#EEF6FF",
+      "border": "#C9E0FA",
+      "ink": "#1E568E",
+      "desc": "Simple Past, Present Perfect (for/since), Future & Past/Perfect Continuous (U2, U3, U4, U7)"
+    },
+    {
+      "id": "c_cond_modals",
+      "title": "Điều kiện & Khuyết thiếu",
+      "shortTitle": "Điều kiện & Modals",
+      "color": "#7C5CBF",
+      "softBg": "#F5F0FF",
+      "border": "#DDD0FB",
+      "ink": "#5D42A3",
+      "desc": "Would rather, Conditionals Type 0/1/2 & Động từ khuyết thiếu đạo đức (U3, U4, U8)"
+    },
+    {
+      "id": "c_nouns_comp",
+      "title": "Danh/Đại từ & So sánh",
+      "shortTitle": "Danh/Đại từ & So sánh",
+      "color": "#3F8E4F",
+      "softBg": "#EEF9F1",
+      "border": "#C5E9CE",
+      "ink": "#29693A",
+      "desc": "Tính từ -ed/-ing, Lượng từ, Đại từ bất định, Sở hữu & So sánh (U2, U5, U8, U10)"
+    },
+    {
+      "id": "c_questions_writing",
+      "title": "Câu hỏi, Viết & Bẫy thi",
+      "shortTitle": "Viết & Bẫy thi",
+      "color": "#DC3553",
+      "softBg": "#FFF1F3",
+      "border": "#FECDD5",
+      "ink": "#BE123C",
+      "desc": "Negative Yes/No, Parallel Structure, Run-on/Fragment, Topic Sentence & Linking Words"
+    }
+  ],
+  "units": [
+    { "unit": 1, "title": "Making New Friends", "short": "U1: Tình bạn & V-ing/to-V" },
+    { "unit": 2, "title": "Sharing Life Experiences", "short": "U2: Trải nghiệm & Thì HTHT" },
+    { "unit": 3, "title": "Talking about Movies", "short": "U3: Phim ảnh & For/Since" },
+    { "unit": 4, "title": "Away from Home", "short": "U4: Khách sạn & Điều kiện 0/1" },
+    { "unit": 5, "title": "Looking Good", "short": "U5: Lượng từ & Đại từ bất định" },
+    { "unit": 6, "title": "Eating Well", "short": "U6: Ăn uống & Used to/Would" },
+    { "unit": 7, "title": "Driving Around", "short": "U7: Lái xe & Phrasal Verbs" },
+    { "unit": 8, "title": "Doing the Right Thing", "short": "U8: Đạo đức & Điều kiện 2" },
+    { "unit": 9, "title": "Enjoying the Arts", "short": "U9: Nghệ thuật & Bị động" },
+    { "unit": 10, "title": "Technology", "short": "U10: Công nghệ & So sánh" }
+  ],
+  "nodes": [
+    {
+      "id": "u1_g1",
+      "unit": 1,
+      "cluster": "c_verbs",
+      "shortLabel": "V-ing vs. to-V & 4 từ đổi nghĩa",
+      "title": "Gerund (V-ing) vs. Infinitive (to-V) & 4 động từ đổi nghĩa",
+      "formula": "enjoy/avoid/suggest + V-ing  |  decide/hope/plan + to-V  |  remember/forget/stop/try",
+      "mindset": "V-ing gắn với hoạt động thực tế/đã xảy ra; to-V hướng tới mục đích/dự định (nhớ 3 ngoại lệ V-ing: suggest, consider, postpone).",
+      "examples": [
+        { "en": "I remember locking the door before we left.", "vi": "Tôi nhớ là đã khóa cửa rồi (ký ức quá khứ)." },
+        { "en": "Please remember to lock the door tonight.", "vi": "Tối nay nhớ khóa cửa nhé (việc cần làm)." }
+      ],
+      "trap": "Bẫy: 'stop to smoke' (dừng việc khác ĐỂ hút thuốc) ≠ 'stop smoking' (bỏ hẳn thuốc lá); 'suggest' luôn đi với V-ing, không dùng 'suggest to do'.",
+      "relatedIds": ["u1_g2", "u6_g2", "u10_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u1_g2",
+      "unit": 1,
+      "cluster": "c_verbs",
+      "shortLabel": "Giới từ + V-ing & Phủ định",
+      "title": "Sau Giới từ bắt buộc V-ing & Phủ định not + V-ing / not to-V",
+      "formula": "Adj/Verb + Preposition + V-ing  |  not + V-ing  |  not + to-V",
+      "mindset": "Sau giới từ (in, of, about, to-giới từ) luôn cần Danh từ → động từ phải biến thành Gerund (V-ing).",
+      "examples": [
+        { "en": "I look forward to seeing you next week.", "vi": "Tôi mong đợi gặp bạn vào tuần tới." },
+        { "en": "She reminded him not to be late again.", "vi": "Cô ấy nhắc anh đừng trễ nữa." }
+      ],
+      "trap": "Bẫy kinh điển: 'look forward to', 'be used to', 'object to' có 'to' là giới từ → PHẢI dùng V-ing; không viết 'to not be'.",
+      "relatedIds": ["u1_g1", "u6_g2", "u7_g3"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u1_w1",
+      "unit": 1,
+      "cluster": "c_questions_writing",
+      "shortLabel": "Cấu trúc song song (Parallel)",
+      "title": "Parallel Structure — Song song hóa danh sách trong câu",
+      "formula": "A, B, and C phải cùng từ loại (cùng V-ing, cùng to-V, hoặc cùng Adj)",
+      "mindset": "Khi liệt kê với and / or / but, mọi vế phải giữ đúng một khuôn dạng ngữ pháp thống nhất.",
+      "examples": [
+        { "en": "She enjoys hiking, swimming, and cooking.", "vi": "Cô ấy thích leo núi, bơi lội và nấu ăn." },
+        { "en": "He is honest, patient, and dependable.", "vi": "Anh ấy trung thực, kiên nhẫn và đáng tin." }
+      ],
+      "trap": "Bẫy Writing: Viết 'enjoys hiking, swimming, and to cook' bị lệch dạng (V-ing trộn to-V).",
+      "relatedIds": ["u2_w1", "u3_w1", "u1_g1"],
+      "quizFilterType": "writing",
+      "theorySubTab": "writing",
+      "guidedTrack": "structure"
+    },
+    {
+      "id": "u2_g1",
+      "unit": 2,
+      "cluster": "c_tenses",
+      "shortLabel": "Simple Past vs. Present Perfect",
+      "title": "Quá khứ đơn vs. Hiện tại hoàn thành (Trạng từ bất định)",
+      "formula": "S + V2/ed (yesterday, in 2022)  |  S + have/has + V3 (ever, never, already, yet, before)",
+      "mindset": "Có mốc thời gian đã chấm dứt trong quá khứ → Quá khứ đơn; hỏi/kể trải nghiệm không nêu rõ lúc nào → Hiện tại hoàn thành.",
+      "examples": [
+        { "en": "Have you ever tried bungee jumping?", "vi": "Bạn đã từng thử nhảy bungee bao giờ chưa?" },
+        { "en": "Yes, I tried it two years ago in Da Lat.", "vi": "Rồi, tôi đã thử 2 năm trước ở Đà Lạt." }
+      ],
+      "trap": "Bẫy: Dùng Present Perfect khi câu có 'yesterday / last week / ago' (sai!). 'Yet' đứng cuối câu phủ định/hỏi.",
+      "relatedIds": ["u3_g1", "u7_g1", "u7_g2"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u2_g2",
+      "unit": 2,
+      "cluster": "c_nouns_comp",
+      "shortLabel": "Tính từ phân từ -ed vs. -ing",
+      "title": "Participial Adjectives (-ing gây ra cảm xúc vs. -ed cảm thấy)",
+      "formula": "V-ing = tính chất gây ra (boring, thrilling)  |  V-ed = cảm xúc con người cảm nhận (bored, thrilled)",
+      "mindset": "Đuôi -ing mô tả TÁC NHÂN (chuyến đi/bộ phim), đuôi -ed mô tả NGƯỜI CẢM NHẬN.",
+      "examples": [
+        { "en": "The mountain hike was exhausting.", "vi": "Chuyến leo núi thật kiệt sức." },
+        { "en": "We felt completely exhausted after the hike.", "vi": "Chúng tôi thấy kiệt sức hoàn toàn sau chuyến đi." }
+      ],
+      "trap": "Bẫy: 'I am boring' nghĩa là 'Tôi là người nhạt nhẽo' chứ KHÔNG phải 'Tôi đang chán' (phải là 'I am bored').",
+      "relatedIds": ["u5_g1", "u10_g2", "u2_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u2_w1",
+      "unit": 2,
+      "cluster": "c_questions_writing",
+      "shortLabel": "Sửa lỗi Run-on & Comma Splice",
+      "title": "Tránh câu chạy dài (Run-on Sentence) & Lỗi phẩy nối câu",
+      "formula": "Sửa bằng 3 cách: Dấu chấm (.)  |  Dấu phẩy + FANBOYS (, and/but/so)  |  Từ nối phụ thuộc (because/although)",
+      "mindset": "Hai mệnh đề độc lập KHÔNG bao giờ được dính liền nhau hoặc chỉ nối bằng 1 dấu phẩy trần.",
+      "examples": [
+        { "en": "The trip was tiring, but we loved every minute.", "vi": "Chuyến đi mệt nhưng chúng tôi thích từng phút giây." },
+        { "en": "Because it rained heavily, we stayed inside.", "vi": "Vì trời mưa to nên chúng tôi ở trong nhà." }
+      ],
+      "trap": "Bẫy Writing: Viết 'We arrived late, the hotel was full.' (Comma splice) → sửa thành ', so the hotel...' hoặc dấu chấm.",
+      "relatedIds": ["u1_w1", "u3_w1", "u10_w1"],
+      "quizFilterType": "writing",
+      "theorySubTab": "writing",
+      "guidedTrack": "structure"
+    },
+    {
+      "id": "u3_g1",
+      "unit": 3,
+      "cluster": "c_tenses",
+      "shortLabel": "HTHT với For / Since",
+      "title": "Present Perfect với For (khoảng thời gian) vs. Since (mốc bắt đầu)",
+      "formula": "for + khoảng (3 hours, 5 years, a long time)  |  since + mốc (2019, Monday, I was a child)",
+      "mindset": "Đếm được độ dài → FOR; chỉ đích danh điểm khởi đầu trên lịch/đồng hồ → SINCE.",
+      "examples": [
+        { "en": "She has directed films for over ten years.", "vi": "Cô ấy đã đạo diễn phim hơn 10 năm." },
+        { "en": "I haven't seen a horror movie since last October.", "vi": "Tôi chưa xem phim kinh dị kể từ tháng 10 năm ngoái." }
+      ],
+      "trap": "Bẫy: Dùng 'since 3 years' (sai → for 3 years) hoặc dùng với 'How long did you live here?' khi hiện tại vẫn còn sống.",
+      "relatedIds": ["u2_g1", "u7_g1", "u3_g2"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u3_g2",
+      "unit": 3,
+      "cluster": "c_cond_modals",
+      "shortLabel": "Would rather vs. Would like",
+      "title": "Diễn đạt sở thích & ưu tiên (Would rather / Would like / Prefer)",
+      "formula": "would rather + V0 (than V0)  |  would rather not + V0  |  would like + to-V",
+      "mindset": "'Would rather' luôn đi với động từ NGUYÊN MẪU KHÔNG TO (V0), còn 'would like' đi với to-V.",
+      "examples": [
+        { "en": "I'd rather watch a comedy than a sci-fi film.", "vi": "Tôi thích xem phim hài hơn phim viễn tưởng." },
+        { "en": "He'd rather not go out in this rain.", "vi": "Anh ấy thà không ra ngoài dưới mưa này." }
+      ],
+      "trap": "Bẫy: Viết 'I would rather to stay home' hoặc 'would not rather' (sai! Phải là 'would rather not stay').",
+      "relatedIds": ["u4_g2", "u8_g2", "u1_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "structure"
+    },
+    {
+      "id": "u3_w1",
+      "unit": 3,
+      "cluster": "c_questions_writing",
+      "shortLabel": "Câu chủ đề (Topic Sentence)",
+      "title": "Viết Topic Sentence chuẩn 3 phần đoạn văn PEN301",
+      "formula": "Topic Sentence = Topic (Chủ đề) + Controlling Idea (Ý kiểm soát rõ ràng)",
+      "mindset": "Câu đầu đoạn không quá rộng, không quá cụ thể như số liệu, mà định hướng rõ toàn bộ câu bổ trợ phía sau.",
+      "examples": [
+        { "en": "Parasite is an unforgettable film because of its screenplay and acting.", "vi": "Parasite là bộ phim khó quên nhờ kịch bản và diễn xuất." },
+        { "en": "In conclusion, strong acting makes any movie worth watching.", "vi": "Tóm lại, diễn xuất tốt khiến mọi bộ phim đều đáng xem." }
+      ],
+      "trap": "Bẫy Writing: Thêm ý mới hoàn toàn ở câu kết (Concluding sentence) hoặc mở đoạn bằng 'Today I will write about...'.",
+      "relatedIds": ["u1_w1", "u2_w1", "u10_w1"],
+      "quizFilterType": "writing",
+      "theorySubTab": "writing",
+      "guidedTrack": "structure"
+    },
+    {
+      "id": "u4_g1",
+      "unit": 4,
+      "cluster": "c_tenses",
+      "shortLabel": "Tương lai Will vs. Be going to",
+      "title": "Will (quyết định tức thời/lời hứa) vs. Be going to (kế hoạch sẵn)",
+      "formula": "S + will + V0 (tức thời, lời hứa)  |  S + am/is/are going to + V0 (kế hoạch / bằng chứng rõ)",
+      "mindset": "Đã lên lịch trước hoặc thấy mây đen sắp mưa → Be going to; nảy ra ngay lúc nói hoặc đề nghị giúp → Will.",
+      "examples": [
+        { "en": "I'll call housekeeping right away for extra towels.", "vi": "Tôi sẽ gọi dọn phòng ngay để lấy thêm khăn." },
+        { "en": "We're going to check out at 10 a.m. tomorrow.", "vi": "Chúng tôi dự định trả phòng lúc 10 giờ sáng mai." }
+      ],
+      "trap": "Bẫy: Dùng 'will' trong mệnh đề thời gian/điều kiện (when, as soon as, if) → phải dùng Hiện tại đơn.",
+      "relatedIds": ["u4_g2", "u2_g1", "u7_g2"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u4_g2",
+      "unit": 4,
+      "cluster": "c_cond_modals",
+      "shortLabel": "Điều kiện có thực (Type 0 & 1)",
+      "title": "Real Conditionals (Loại 0 sự thật & Loại 1 tương lai) + Modals",
+      "formula": "Type 0: If + HTĐ, HTĐ  |  Type 1: If + HTĐ, will / can / should / have to + V0",
+      "mindset": "Mệnh đề IF diễn tả điều kiện có thật LUÔN chia Hiện tại đơn — tuyệt đối không nhét 'will' vào sau 'if'.",
+      "examples": [
+        { "en": "If you book early, you will get a suite upgrade.", "vi": "Nếu bạn đặt sớm, bạn sẽ được nâng hạng phòng suite." },
+        { "en": "You have to show your passport when you check in.", "vi": "Bạn phải xuất trình hộ chiếu khi nhận phòng." }
+      ],
+      "trap": "Bẫy: 'If it will rain tomorrow...' (sai → 'If it rains') và nhầm 'don't have to' (không cần) với 'mustn't' (cấm).",
+      "relatedIds": ["u8_g2", "u8_g3", "u4_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u5_g1",
+      "unit": 5,
+      "cluster": "c_nouns_comp",
+      "shortLabel": "Lượng từ (Quantifiers) & Danh từ",
+      "title": "Quantifiers cho Danh từ Đếm được (CN) vs. Không đếm được (UN)",
+      "formula": "CN: many, a few, several  |  UN: much, a little  |  Cả hai: some, any, a lot of, plenty of",
+      "mindset": "Mỹ phẩm/chất lỏng (shampoo, toothpaste, soap, advice) là UN → dùng đơn vị đong (a tube of, a bar of, a bottle of).",
+      "examples": [
+        { "en": "She bought a tube of toothpaste and two bars of soap.", "vi": "Cô ấy mua 1 tuýp kem đánh răng và 2 bánh xà phòng." },
+        { "en": "We only have a little sunscreen left.", "vi": "Chúng ta chỉ còn một ít kem chống nắng." }
+      ],
+      "trap": "Bẫy: Dùng 'many' hoặc 'a few' cho 'shampoo / lotion / money / information' (phải dùng much / a little).",
+      "relatedIds": ["u5_g2", "u2_g2", "u8_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u5_g2",
+      "unit": 5,
+      "cluster": "c_nouns_comp",
+      "shortLabel": "Đại từ bất định (Indefinite)",
+      "title": "Indefinite Pronouns (someone / anyone / no one / everyone)",
+      "formula": "some- (khẳng định, lời mời) | any- (phủ định, câu hỏi) | no- (đi với V khẳng định) + V SỐ ÍT",
+      "mindset": "MỌI đại từ bất định kết thúc bằng -one / -body / -thing đều chia động từ SỐ ÍT (is, has, wants).",
+      "examples": [
+        { "en": "Everyone wants to feel confident in their own skin.", "vi": "Mọi người đều muốn tự tin với chính mình." },
+        { "en": "Nobody knows where the scissors are.", "vi": "Không ai biết cái kéo ở đâu." }
+      ],
+      "trap": "Bẫy kép: Phủ định kép 'I didn't see nobody' (sai → didn't see anybody) và chia số nhiều 'Everyone are' (sai → is).",
+      "relatedIds": ["u5_g1", "u8_g1", "u6_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u6_g1",
+      "unit": 6,
+      "cluster": "c_questions_writing",
+      "shortLabel": "Câu hỏi Yes/No phủ định",
+      "title": "Negative Yes/No Questions & Cách trả lời chuẩn tiếng Anh",
+      "formula": "Don't / Isn't / Haven't + S + ...?  →  Sự thật CÓ = Yes, S do/is  |  Sự thật KHÔNG = No, S don't/isn't",
+      "mindset": "Trả lời theo SỰ THẬT chứ KHÔNG dịch ngược kiểu tiếng Việt ('Đúng rồi, tôi không thích' → phải nói 'No, I don't').",
+      "examples": [
+        { "en": "Don't you like spicy food? — No, I don't. It's too hot.", "vi": "Bạn không thích đồ cay à? — Ừ, tôi không thích." },
+        { "en": "Isn't she a vegetarian? — Yes, she is.", "vi": "Cô ấy là người ăn chay phải không? — Đúng rồi." }
+      ],
+      "trap": "Bẫy sinh viên Việt hay dính nhất: Trả lời 'Yes, I don't' khi đồng ý với vế phủ định (tuyệt đối sai!).",
+      "relatedIds": ["u6_g2", "u5_g2", "u9_g2"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u6_g2",
+      "unit": 6,
+      "cluster": "c_verbs",
+      "shortLabel": "Used to vs. Be used to vs. Would",
+      "title": "Phân biệt Used to + V0, Be/Get used to + V-ing & Would + V0",
+      "formula": "used to + V0 (thói quen/trạng thái cũ) | be/get used to + V-ing/N (quen với) | would + V0 (chỉ hành động lặp)",
+      "mindset": "Stative verbs (live, love, be, have) chỉ đi với USED TO, KHÔNG đi với WOULD; có 'be/get' trước 'used to' → bắt buộc V-ing.",
+      "examples": [
+        { "en": "I used to hate broccoli, but now I love it.", "vi": "Trước đây tôi từng ghét bông cải xanh, giờ thì thích." },
+        { "en": "She is getting used to eating healthy snacks.", "vi": "Cô ấy đang quen dần với việc ăn đồ ăn vặt lành mạnh." }
+      ],
+      "trap": "Bẫy: 'Did you used to...' (sai → 'Did you use to...'), và 'I would live in Hanoi' (sai vì 'live' là trạng thái).",
+      "relatedIds": ["u1_g2", "u1_g1", "u2_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u7_g1",
+      "unit": 7,
+      "cluster": "c_tenses",
+      "shortLabel": "HTHT Tiếp diễn (Have been V-ing)",
+      "title": "Present Perfect Continuous — Nhấn mạnh sự liên tục đến hiện tại",
+      "formula": "S + have/has + been + V-ing (for / since / all morning / lately)",
+      "mindset": "Nhấn mạnh quá trình hành động kéo dài liên tục tới lúc nói (không dùng với stative verbs như know, own, like).",
+      "examples": [
+        { "en": "We have been waiting in traffic for forty minutes.", "vi": "Chúng tôi đã kẹt xe chờ suốt 40 phút rồi." },
+        { "en": "How long has he been driving that rental car?", "vi": "Anh ấy đã lái chiếc xe thuê đó bao lâu rồi?" }
+      ],
+      "trap": "Bẫy: 'I have been knowing him for 5 years' (sai! 'know' là stative verb → dùng 'have known').",
+      "relatedIds": ["u3_g1", "u2_g1", "u7_g2"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u7_g2",
+      "unit": 7,
+      "cluster": "c_tenses",
+      "shortLabel": "Past Continuous & When/While",
+      "title": "Quá khứ tiếp diễn kết hợp Quá khứ đơn (Hành động nền vs. Cắt ngang)",
+      "formula": "While + Past Continuous (was/were V-ing), Past Simple (V2/ed)  |  Past Cont. + when + Past Simple",
+      "mindset": "Việc đang diễn ra dài (nền) = Past Continuous; việc đột ngột xen vào = Past Simple.",
+      "examples": [
+        { "en": "I was driving to work when another car hit my bumper.", "vi": "Tôi đang lái xe đi làm thì xe khác đâm vào cản xe." },
+        { "en": "While she was texting, she missed the red light.", "vi": "Trong lúc nhắn tin, cô ấy lỡ đèn đỏ." }
+      ],
+      "trap": "Bẫy: Chia cả 2 vế cùng Past Simple làm mất nghĩa 'đang diễn ra thì bị cắt ngang'.",
+      "relatedIds": ["u2_g1", "u7_g1", "u4_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u7_g3",
+      "unit": 7,
+      "cluster": "c_verbs",
+      "shortLabel": "Separable Phrasal Verbs",
+      "title": "Cụm động từ tách được (Drop off / Pick up / Turn on / Fill up)",
+      "formula": "V + Noun + Prep  HOẶC  V + Prep + Noun  |  NHƯNG với Đại từ (it/them): BẮT BUỘC V + Pronoun + Prep",
+      "mindset": "Tân ngữ là DANH TỪ thì đứng giữa hay cuối đều đúng; tân ngữ là ĐẠI TỪ (it, him, them) BẮT BUỘC kẹp ở giữa!",
+      "examples": [
+        { "en": "I'll drop the rental car off at noon. / I'll drop it off.", "vi": "Tôi sẽ trả xe thuê vào buổi trưa / trả nó." },
+        { "en": "Don't forget to turn the headlights on / turn them on.", "vi": "Đừng quên bật đèn pha lên nhé." }
+      ],
+      "trap": "Bẫy cực hay ra thi: 'drop off it' / 'pick up them' / 'turn on it' → 100% SAI! Phải là 'drop it off', 'pick them up'.",
+      "relatedIds": ["u1_g2", "u8_g1", "u9_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "structure"
+    },
+    {
+      "id": "u8_g1",
+      "unit": 8,
+      "cluster": "c_nouns_comp",
+      "shortLabel": "Whose, Sở hữu & Đại từ",
+      "title": "Whose vs. Who's, Tính từ sở hữu & Đại từ sở hữu (mine, yours, theirs)",
+      "formula": "Whose + Noun (Hỏi chủ sở hữu)  |  Possessive Adj + Noun (my wallet)  |  Possessive Pronoun đứng độc lập (mine)",
+      "mindset": "Tính từ sở hữu (my, her, their) luôn cần Danh từ đi sau; Đại từ sở hữu (mine, hers, theirs) đứng một mình thay cả cụm.",
+      "examples": [
+        { "en": "Whose wallet is this? — I think it's hers, not mine.", "vi": "Ví này của ai? — Tôi nghĩ là của cô ấy, không phải của tôi." },
+        { "en": "Our values are similar to theirs.", "vi": "Giá trị của chúng tôi giống với của họ." }
+      ],
+      "trap": "Bẫy: Nhầm 'whose' (của ai) với 'who's' (= who is/has), và thêm dấu nháy sai vào 'her's / your's / their's'.",
+      "relatedIds": ["u5_g2", "u7_g3", "u5_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u8_g2",
+      "unit": 8,
+      "cluster": "c_cond_modals",
+      "shortLabel": "Điều kiện Loại 2 (Unreal)",
+      "title": "Present Unreal Conditional — Giả định trái thực tế hiện tại",
+      "formula": "If + S + V2/ed (be → were), S + would / could / might + V0",
+      "mindset": "Lùi 1 thì về quá khứ giả định để nói tình huống tưởng tượng không có thật ở hiện tại; 'to be' ưu tiên dùng 'were' cho mọi ngôi.",
+      "examples": [
+        { "en": "If I found a wallet full of cash, I would return it.", "vi": "Nếu tôi nhặt được ví đầy tiền, tôi sẽ trả lại." },
+        { "en": "If I were you, I would tell the cashier immediately.", "vi": "Nếu tôi là bạn, tôi sẽ báo thu ngân ngay." }
+      ],
+      "trap": "Bẫy: Nhét 'would' vào ngay trong mệnh đề IF ('If I would find...' → SAI! Phải là 'If I found').",
+      "relatedIds": ["u4_g2", "u8_g3", "u3_g2"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u8_g3",
+      "unit": 8,
+      "cluster": "c_cond_modals",
+      "shortLabel": "Modals Đạo đức & Nghĩa vụ",
+      "title": "Động từ khuyết thiếu đạo đức (Should / Ought to / Must / Have to)",
+      "formula": "Lời khuyên: should / ought to / had better + V0  |  Bắt buộc: must / have to + V0",
+      "mindset": "Phân biệt mức độ ép buộc: should/ought to (nên làm vì đạo đức) vs. must/have to (bắt buộc) vs. mustn't (cấm đoán).",
+      "examples": [
+        { "en": "You ought to return the extra change to the cashier.", "vi": "Bạn nên trả lại tiền thừa cho thu ngân." },
+        { "en": "Students must not cheat during the final exam.", "vi": "Sinh viên không được phép gian lận trong kỳ thi." }
+      ],
+      "trap": "Bẫy: Quên 'to' sau 'ought' ('ought return' → SAI) hoặc dùng 'had better to go' (SAI → 'had better go').",
+      "relatedIds": ["u4_g2", "u8_g2", "u3_g2"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u9_g1",
+      "unit": 9,
+      "cluster": "c_verbs",
+      "shortLabel": "Ngoại động từ vs. Nội động từ",
+      "title": "Transitive (có O → đổi bị động được) vs. Intransitive (không có O)",
+      "formula": "Transitive: S + V + O (paint, sculpt, design)  |  Intransitive: happen, arrive, die, exist, appear, seem",
+      "mindset": "CHỈ ngoại động từ (có tân ngữ chịu tác động) mới chuyển sang câu bị động được; nội động từ KHÔNG BAO GIỜ chia bị động!",
+      "examples": [
+        { "en": "The exhibition opened last Friday. (KHÔNG: was happened)", "vi": "Triển lãm khai mạc thứ Sáu trước." },
+        { "en": "A strange accident happened near the museum.", "vi": "Một tai nạn lạ đã xảy ra gần bảo tàng." }
+      ],
+      "trap": "Bẫy siêu hiểm: 'The accident was happened' / 'The statue was appeared' → 100% SAI vì happen/appear là nội động từ.",
+      "relatedIds": ["u9_g2", "u7_g3", "u1_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u9_g2",
+      "unit": 9,
+      "cluster": "c_verbs",
+      "shortLabel": "Câu Bị động mọi thì (Passive)",
+      "title": "Passive Voice — Công thức Bị động các thì & Câu hỏi Yes/No",
+      "formula": "S + be (chia theo thì) + V3/ed (+ by agent)  |  HTĐ: is/are V3 | QKĐ: was/were V3 | HTHT: has/have been V3 | Modal: can be V3",
+      "mindset": "Linh hồn của câu bị động là BE + V3/ed: thì nào thì biến động từ BE theo đúng thì đó, V3 giữ nguyên!",
+      "examples": [
+        { "en": "The Mona Lisa was painted by Leonardo da Vinci.", "vi": "Bức Mona Lisa được vẽ bởi Leonardo da Vinci." },
+        { "en": "Have those ceramic bowls been displayed yet?", "vi": "Những chiếc bát gốm đó đã được trưng bày chưa?" }
+      ],
+      "trap": "Bẫy: Thiếu 'be/been' ('was paint', 'has painted by') hoặc đặt sai vị trí trong câu hỏi bị động.",
+      "relatedIds": ["u9_g1", "u2_g1", "u6_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u10_g1",
+      "unit": 10,
+      "cluster": "c_verbs",
+      "shortLabel": "Mục đích: to-V / in order to / for",
+      "title": "Expressing Purpose — Phân biệt to-V, in order to & for + N / V-ing",
+      "formula": "Mục đích hành động: (in order) to + V0  |  Công dụng vật / trước Danh từ: for + Noun / for + V-ing",
+      "mindset": "Hỏi 'làm việc X ĐỂ làm gì' → (in order) to + V0; nói 'thiết bị dùng cho mục đích gì / trước Danh từ' → FOR.",
+      "examples": [
+        { "en": "I bought a new laptop (in order) to edit videos faster.", "vi": "Tôi mua laptop mới để dựng video nhanh hơn." },
+        { "en": "This app is designed for organizing study notes.", "vi": "Ứng dụng này được thiết kế để sắp xếp ghi chú học tập." }
+      ],
+      "trap": "Bẫy: Viết 'I use this app for study' hoặc 'for to learn' (sai! Phải là 'to study' hoặc 'for studying').",
+      "relatedIds": ["u1_g1", "u1_g2", "u10_g2"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "structure"
+    },
+    {
+      "id": "u10_g2",
+      "unit": 10,
+      "cluster": "c_nouns_comp",
+      "shortLabel": "So sánh as...as & Trạng từ",
+      "title": "Comparisons: as + Adj/Adv + as, So sánh hơn/nhất & Trạng từ",
+      "formula": "(not) as + Adj/Adv + as  |  short-er / more + long  |  good→better/best  |  well→better/best",
+      "mindset": "Giữa 'as ... as' LUÔN giữ dạng NGUYÊN MẪU (không thêm -er hay more); động từ thường đi với TRẠNG TỪ (runs faster / more smoothly).",
+      "examples": [
+        { "en": "This tablet is just as fast as my old desktop.", "vi": "Chiếc máy tính bảng này nhanh ngang máy bàn cũ của tôi." },
+        { "en": "The new browser loads pages much more quickly.", "vi": "Trình duyệt mới tải trang nhanh hơn nhiều." }
+      ],
+      "trap": "Bẫy: Viết 'as faster as' (sai → as fast as) hoặc dùng tính từ bổ nghĩa động từ thường ('works good' → 'works well').",
+      "relatedIds": ["u2_g2", "u5_g1", "u10_g1"],
+      "quizFilterType": "grammar",
+      "theorySubTab": "core",
+      "guidedTrack": "grammar"
+    },
+    {
+      "id": "u10_w1",
+      "unit": 10,
+      "cluster": "c_questions_writing",
+      "shortLabel": "Từ nối & Liên kết đoạn văn",
+      "title": "Signal & Linking Words xuyên suốt 50 đề Writing PEN301",
+      "formula": "Liệt kê: First, Second, Finally | Bổ sung: In addition, Moreover | Ví dụ: For example | Kết: In conclusion",
+      "mindset": "Mỗi từ nối chuyển đoạn phải đi kèm dấu phẩy và khớp logic (bổ sung ≠ tương phản However ≠ kết quả Therefore).",
+      "examples": [
+        { "en": "In addition, smart devices help students review vocabulary anywhere.", "vi": "Ngoài ra, thiết bị thông minh giúp sinh viên ôn từ mọi nơi." },
+        { "en": "However, spending too much time online can reduce focus.", "vi": "Tuy nhiên, dùng mạng quá nhiều có thể làm giảm tập trung." }
+      ],
+      "trap": "Bẫy Writing: Dùng 'Although ... but ...' cùng lúc trong 1 câu (thừa từ nối) hoặc quên dấu phẩy sau 'However / Therefore'.",
+      "relatedIds": ["u1_w1", "u2_w1", "u3_w1"],
+      "quizFilterType": "writing",
+      "theorySubTab": "writing",
+      "guidedTrack": "structure"
+    }
+  ]
+}

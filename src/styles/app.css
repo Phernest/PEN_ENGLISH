@@ -1,0 +1,553 @@
+@import "./fonts.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ * nyanpen301 — Warm Playful Modern Design Tokens (synced with DESIGN.md)
+ * Inspired by Airbnb pill generosity + Clay warm pastels + Basecamp sheets
+ * ============================================================================ */
+:root {
+  --nyan-canvas: #F3EFE7;
+  --nyan-canvas-warm: #EFE9DD;
+  --nyan-surface: #FFFFFF;
+  --nyan-surface-soft: #FAF7F0;
+  --nyan-sand: #EAE2D3;
+  --nyan-hairline: #E2D9C8;
+  --nyan-border-strong: #D1C5AE;
+  --nyan-sidebar-w: 244px;
+  --nyan-sidebar-mini-w: 76px;
+
+  --nyan-primary: #F28C28;
+  --nyan-primary-hover: #E27B18;
+  --nyan-primary-active: #C8670E;
+  --nyan-primary-soft: #FFF6E8;
+  --nyan-primary-ring: rgba(242, 140, 40, 0.30);
+
+  --nyan-ink: #1E241E;
+  --nyan-body: #424B42;
+  --nyan-muted: #656F64;
+
+  --nyan-skill-vocab-bg: #FFF6E8;
+  --nyan-skill-theory-bg: #EEF6FF;
+  --nyan-skill-reading-bg: #EEF9F1;
+  --nyan-skill-writing-bg: #F5F0FF;
+  --nyan-skill-exam-bg: #FFF1F3;
+
+  --nyan-shadow-card: 0 1px 2px rgba(34, 28, 18, 0.05), 0 8px 22px -12px rgba(48, 38, 22, 0.11);
+  --nyan-shadow-card-hover: 0 3px 10px rgba(34, 28, 18, 0.07), 0 16px 32px -14px rgba(48, 38, 22, 0.16);
+  --nyan-shadow-pill: 0 2px 8px -2px rgba(48, 38, 22, 0.11), 0 0 0 1px rgba(34, 28, 18, 0.06);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  background-color: var(--nyan-canvas);
+  color: var(--nyan-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* ============================================================================
+ * Left Sidebar App Shell & Exam Auto-Focus Layout (Desktop >= 1024px)
+ * ============================================================================ */
+@media (min-width: 1024px) {
+  #appSidebar {
+    width: var(--nyan-sidebar-w);
+    transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #appWorkspace {
+    margin-left: var(--nyan-sidebar-w);
+    transition: margin-left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body.sidebar-collapsed #appSidebar,
+  body.exam-focus-mode #appSidebar {
+    width: var(--nyan-sidebar-mini-w);
+  }
+  body.sidebar-collapsed #appWorkspace,
+  body.exam-focus-mode #appWorkspace {
+    margin-left: var(--nyan-sidebar-mini-w);
+  }
+  body.sidebar-collapsed #appSidebar .sb-label,
+  body.exam-focus-mode #appSidebar .sb-label,
+  body.sidebar-collapsed #appSidebar .sb-section-title,
+  body.exam-focus-mode #appSidebar .sb-section-title,
+  body.sidebar-collapsed #appSidebar .sb-badge-full,
+  body.exam-focus-mode #appSidebar .sb-badge-full,
+  body.sidebar-collapsed #appSidebar .sb-progress-box,
+  body.exam-focus-mode #appSidebar .sb-progress-box {
+    display: none !important;
+  }
+  body.sidebar-collapsed #appSidebar .sb-nav-item,
+  body.exam-focus-mode #appSidebar .sb-nav-item {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  body.sidebar-collapsed #appSidebar .sb-brand-row,
+  body.exam-focus-mode #appSidebar .sb-brand-row {
+    justify-content: center;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+/* Live Exam Focus Mode on Mobile: hide Bottom Nav so answers are never blocked and users cannot accidentally exit */
+body.exam-focus-mode #mobileBottomNav,
+body.exam-focus-mode #floatingCatBtn {
+  display: none !important;
+}
+
+/* Crisp High-Contrast Bento Block Primitives */
+.bento-card {
+  background: var(--nyan-surface);
+  border: 1px solid var(--nyan-hairline);
+  border-radius: 22px;
+  box-shadow: var(--nyan-shadow-card);
+}
+.bento-section-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--nyan-muted);
+}
+.studio-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--nyan-hairline);
+}
+
+/* Interactive Mind Map SVG Canvas */
+.mindmap-canvas-wrap {
+  background-color: #FAF8F3;
+  background-image: radial-gradient(rgba(166, 152, 128, 0.24) 1px, transparent 1px);
+  background-size: 20px 20px;
+  touch-action: none;
+  user-select: none;
+}
+.mm-node-group { cursor: pointer; transition: opacity 0.16s ease; }
+.mm-node-group:hover .mm-node-rect { filter: drop-shadow(0 6px 12px rgba(34, 28, 18, 0.14)); }
+
+/* Global Keyboard Accessibility Focus Ring */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--nyan-primary);
+  outline-offset: 2px;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.perspective-1200 { perspective: 1200px; }
+.transform-style-3d { transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
+
+.custom-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+.custom-scroll::-webkit-scrollbar-track { background: transparent; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #DDD3C0; border-radius: 9999px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: #C7BA9F; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(7px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-fade-slide { animation: fadeSlide 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes tileShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.animate-tile-shake { animation: tileShake 0.42s ease-in-out; }
+
+/* Performance: Skip layout & paint for off-screen cards in long Dictionary (272) & Quiz (500) lists */
+.cv-auto-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+.cv-auto-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.nyan-folder-tab {
+  position: relative;
+  border-radius: 16px 16px 0 0;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+ * Warm Playful Modern Surface Cards (Basecamp Sheet + Airbnb Ring + Clay Tints)
+ * ============================================================================ */
+.paper-card {
+  position: relative;
+  background: var(--nyan-surface);
+  border: 1px solid var(--nyan-hairline);
+  border-radius: 26px;
+  box-shadow: var(--nyan-shadow-card);
+  transition: box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.paper-card-tan {
+  background: linear-gradient(180deg, #FDF8EE 0%, #F7EFE0 100%);
+  border: 1px solid #E7DBC4;
+  border-radius: 26px;
+  box-shadow: 0 1px 2px rgba(42, 36, 24, 0.03), 0 8px 22px -12px rgba(68, 52, 26, 0.08);
+}
+.paper-card-sky {
+  background: linear-gradient(180deg, #F5FAFF 0%, #ECF5FE 100%);
+  border: 1px solid #CFE3FA;
+  border-radius: 26px;
+  box-shadow: 0 1px 2px rgba(30, 86, 142, 0.04), 0 8px 22px -12px rgba(30, 86, 142, 0.09);
+}
+.paper-card-mint {
+  background: linear-gradient(180deg, #F4FCF6 0%, #EAF8EE 100%);
+  border: 1px solid #C6E9CE;
+  border-radius: 26px;
+  box-shadow: 0 1px 2px rgba(41, 105, 58, 0.04), 0 8px 22px -12px rgba(41, 105, 58, 0.09);
+}
+.paper-card-lavender {
+  background: linear-gradient(180deg, #FAF7FF 0%, #F2ECFE 100%);
+  border: 1px solid #DDD0FB;
+  border-radius: 26px;
+  box-shadow: 0 1px 2px rgba(93, 66, 163, 0.04), 0 8px 22px -12px rgba(93, 66, 163, 0.09);
+}
+.paper-card-peach {
+  background: linear-gradient(180deg, #FFFBF3 0%, #FFF3E0 100%);
+  border: 1px solid #FBD8A8;
+  border-radius: 26px;
+  box-shadow: 0 1px 2px rgba(180, 90, 8, 0.04), 0 8px 22px -12px rgba(180, 90, 8, 0.10);
+}
+
+/* Interactive gentle lift (Airbnb / Clay hover choreography) */
+.nyan-card-lift {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+}
+.nyan-card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--nyan-shadow-card-hover);
+  border-color: #DFC9A4;
+}
+
+/* ============================================================================
+ * Playful Tactile Buttons (Friendly Cushioned Press + Soft Glow)
+ * ============================================================================ */
+.tactile-btn {
+  background: #FFFFFF;
+  border: 1px solid #DFD4BF;
+  box-shadow: 0 2px 0 #DDD1B9, 0 4px 12px -4px rgba(68, 52, 26, 0.08);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.tactile-btn:hover:not(:disabled) {
+  background: #FFFBF4;
+  border-color: #D2C3A7;
+  box-shadow: 0 3px 0 #D8CAAE, 0 6px 16px -4px rgba(68, 52, 26, 0.11);
+  transform: translateY(-1px);
+}
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1px 0 #DDD1B9;
+}
+.tactile-btn:disabled {
+  background: #F4EFE6;
+  border-color: #E5DEC9;
+  color: #8C968A;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.tactile-btn-honey {
+  background: linear-gradient(180deg, #F69A38 0%, #F28C28 100%);
+  border: 1px solid #D97616;
+  box-shadow: 0 3px 0 #C4650C, 0 8px 20px -6px rgba(242, 140, 40, 0.42);
+  color: #FFFFFF;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.15s ease;
+}
+.tactile-btn-honey:hover:not(:disabled) {
+  background: linear-gradient(180deg, #F39029 0%, #E57E18 100%);
+  box-shadow: 0 4px 0 #BE600A, 0 12px 24px -6px rgba(242, 140, 40, 0.48);
+  transform: translateY(-1px);
+}
+.tactile-btn-honey:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C4650C;
+}
+.tactile-btn-honey:disabled {
+  background: #E8E2D5;
+  border-color: #DDD5C4;
+  color: #7D857C;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Segmented Pill Container (Airbnb / Clay nav pill track) */
+.nyan-pill-track {
+  background: rgba(244, 237, 224, 0.85);
+  border: 1px solid rgba(234, 226, 210, 0.9);
+  border-radius: 9999px;
+  padding: 4px;
+}
+
+/* Keycaps & Typing Tray */
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #F8F4EC;
+  border: 1px solid #DFD4BF;
+  box-shadow: 0 1px 0 #DDD1B9;
+  color: #565146;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.typing-tray {
+  background: #FAF4E8;
+  border: 1px solid #E5D9C2;
+  border-radius: 20px;
+}
+.vi-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: #F4E2BE;
+  color: #6B4A14;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.word-underline {
+  border-bottom: 2.5px solid #F2992E;
+  padding-bottom: 1px;
+}
+
+/* Basecamp Signature Marker-Pen & Pastel Study Highlights */
+.hl-yellow {
+  background: linear-gradient(180deg, transparent 42%, #FFE27A 42%, #FFE27A 92%, transparent 92%);
+  padding: 0 4px;
+  font-weight: 800;
+  color: #1E241E;
+  border-radius: 4px;
+}
+.hl-green {
+  background: #DCF5E2;
+  color: #215A30;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+.hl-rose {
+  background: #FFE5E9;
+  color: #A61B38;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+.hl-sky {
+  background: #DFEEFD;
+  color: #194A7A;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.direct-caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.15em;
+  background-color: var(--nyan-primary);
+  border-radius: 2px;
+  vertical-align: -0.14em;
+  margin: 0 0.5px;
+  box-shadow: 0 0 8px rgba(242, 140, 40, 0.45);
+  animation: caretBlink 0.9s step-end infinite;
+}
+
+/* Warm Study Sheet Theory Styles (Softened Basecamp Editorial Feel) */
+.theory-formula-card {
+  background: linear-gradient(180deg, #FFFBF2 0%, #FDF4E3 100%);
+  border: 1px solid #F1DCBA;
+  border-left: 4px solid #F28C28;
+  border-radius: 18px;
+}
+.formula-tok {
+  display: inline-block;
+  padding: 1px 7px;
+  margin: 0 1px;
+  border-radius: 7px;
+  background: #FEE8C2;
+  color: #824004;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.91em;
+  font-weight: 700;
+}
+.theory-note-box {
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFF7E2 100%);
+  border: 1px solid #F5DBA3;
+  border-left: 4px solid #F28C28;
+  border-radius: 20px;
+}
+.theory-trap-box {
+  background: linear-gradient(180deg, #FFF8F9 0%, #FFF0F3 100%);
+  border: 1px solid #FECDD5;
+  border-left: 4px solid #DC3553;
+  border-radius: 20px;
+}
+.theory-code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.87em;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: #F6EFE2;
+  color: #273026;
+  border: 1px solid #E6DAC4;
+}
+.theory-prose strong { color: #1E241E; font-weight: 800; }
+.theory-prose em { color: #2E4B32; font-style: italic; font-weight: 500; }
+.snd-range { accent-color: var(--nyan-primary); cursor: pointer; }
+
+/* Stepped Micro-Learning Inline Highlights */
+.guided-hl-u, .guided-prose u {
+  text-decoration: none;
+  border-bottom: 2.5px solid #F28C28;
+  padding-bottom: 1px;
+  color: #1E241E;
+  font-weight: 800;
+}
+.guided-hl-del, .guided-prose del {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #DC3553;
+  background: #FFE5E9;
+  color: #A61B38;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* Clean Zoom-Safe Exam Writing Paper (Minimal Margin Notebook Sheet) */
+.notebook-grid-textarea {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 15.5px;
+  font-weight: 450;
+  line-height: 1.75;
+  padding: 20px 24px 26px 38px;
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, transparent 22px, rgba(234, 88, 12, 0.22) 22px, rgba(234, 88, 12, 0.22) 23.5px, transparent 23.5px);
+  background-size: 100% 100%;
+  background-attachment: local;
+  letter-spacing: 0.004em;
+}
+
+/* ============================================================================
+ * Interactive 2-Page Spread Workbook (Academic Paper + Book Spine + 3D Flip)
+ * ============================================================================ */
+.wb-desk {
+  background: #F3EFE6;
+}
+.wb-book-shell {
+  background: #FDFBF7;
+  border: 1px solid #E5DFD3;
+  box-shadow:
+    0 2px 4px rgba(31, 41, 55, 0.05),
+    0 18px 44px -16px rgba(55, 42, 24, 0.22),
+    0 4px 0 #E8E1D3,
+    0 7px 0 #DDD5C4;
+  perspective: 1800px;
+}
+.wb-page-left {
+  background: linear-gradient(to right, #FDFBF7 91%, #F5F0E6 98%, #EAE3D5 100%);
+}
+.wb-page-right {
+  background: linear-gradient(to left, #FDFBF7 91%, #F5F0E6 98%, #EAE3D5 100%);
+}
+.wb-spine-shadow {
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(68, 52, 26, 0) 0%,
+    rgba(68, 52, 26, 0.08) 42%,
+    rgba(68, 52, 26, 0.16) 50%,
+    rgba(68, 52, 26, 0.07) 58%,
+    rgba(68, 52, 26, 0) 100%
+  );
+}
+.wb-serif {
+  font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+}
+.wb-prose u {
+  text-decoration: none;
+  border-bottom: 2px solid #EA580C;
+  padding-bottom: 1px;
+  font-weight: 700;
+  color: #1F2937;
+}
+.wb-prose code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.87em;
+  background: #F3EFE6;
+  color: #9A3412;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid #E7DFCE;
+}
+@keyframes wbFlipNext {
+  0% { opacity: 0.45; transform: rotateY(-12deg) translateX(18px); transform-origin: left center; }
+  100% { opacity: 1; transform: rotateY(0deg) translateX(0); transform-origin: left center; }
+}
+@keyframes wbFlipPrev {
+  0% { opacity: 0.45; transform: rotateY(12deg) translateX(-18px); transform-origin: right center; }
+  100% { opacity: 1; transform: rotateY(0deg) translateX(0); transform-origin: right center; }
+}
+@keyframes wbInstantSlide {
+  0% { opacity: 0.6; transform: translateX(8px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.wb-anim-flip-next { animation: wbFlipNext 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.wb-anim-flip-prev { animation: wbFlipPrev 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.wb-anim-slide { animation: wbInstantSlide 0.2s ease-out forwards; }
+
+.wb-stamp {
+  transform: rotate(-5deg);
+  border: 2.5px solid #059669;
+  color: #047857;
+  background: rgba(236, 253, 245, 0.92);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, #appSidebar, #floatingCatBtn, #toastContainer, #mobileBottomNav, .no-print { display: none !important; }
+  #appWorkspace { margin-left: 0 !important; }
+  body { background: #FFFFFF !important; background-image: none !important; }
+  .paper-card, .paper-card-tan, .paper-card-sky { box-shadow: none !important; border: 1px solid #D4D4D4 !important; }
+}

@@ -1,0 +1,1795 @@
+{
+  "STUDY_PLAN": [
+    {
+      "day": 1,
+      "shortLabel": "Unit 1",
+      "subLabel": "Making New Friends",
+      "duration": "~75 phút",
+      "unit": 1,
+      "title": "Ngày 1: Unit 1 — Making New Friends",
+      "focus": "Gerunds & Infinitives, V-ing sau giới từ, Parallel Structure, Reading & Writing Topic 1",
+      "tasks": [
+        {
+          "id": "d1_t1",
+          "text": "Đọc Sổ tay Lý thuyết Unit 1 (hoặc Học từng bước nếu hổng gốc)",
+          "actions": [
+            {
+              "label": "Sổ tay U1",
+              "tab": "theory",
+              "unit": 1,
+              "mode": "unit"
+            },
+            {
+              "label": "Học từng bước",
+              "tab": "theory",
+              "unit": 1,
+              "mode": "guided"
+            }
+          ]
+        },
+        {
+          "id": "d1_t2",
+          "text": "Học 1–2 đợt từ vựng IPA Unit 1 (4 chặng nhớ sâu)",
+          "actions": [
+            {
+              "label": "Từ vựng U1",
+              "tab": "flashcards",
+              "unit": 1
+            }
+          ]
+        },
+        {
+          "id": "d1_t3",
+          "text": "Làm Quiz Unit 1 (50 câu) & Reading Birth Order",
+          "actions": [
+            {
+              "label": "Quiz U1",
+              "tab": "quiz",
+              "unit": 1
+            },
+            {
+              "label": "Reading U1",
+              "tab": "reading",
+              "passageId": "r1"
+            }
+          ]
+        },
+        {
+          "id": "d1_t4",
+          "text": "Viết 1 đoạn Writing (~150 từ) & tự chấm bằng Rubric — Topic A Close Friend",
+          "actions": [
+            {
+              "label": "Writing U1",
+              "tab": "writing",
+              "unit": 1,
+              "topicId": "w1_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "shortLabel": "Unit 2",
+      "subLabel": "Life Experiences",
+      "duration": "~75 phút",
+      "unit": 2,
+      "title": "Ngày 2: Unit 2 — Sharing Life Experiences",
+      "focus": "Simple Past vs. Present Perfect, Trạng từ bất định, Tính từ -ed/-ing, Run-on & Writing",
+      "tasks": [
+        {
+          "id": "d2_t1",
+          "text": "Chốt Quá khứ đơn vs. Hiện tại hoàn thành, bẫy trạng từ & Run-on Sentences",
+          "actions": [
+            {
+              "label": "Sổ tay U2",
+              "tab": "theory",
+              "unit": 2,
+              "mode": "unit"
+            },
+            {
+              "label": "Học từng bước",
+              "tab": "theory",
+              "unit": 2,
+              "mode": "guided"
+            }
+          ]
+        },
+        {
+          "id": "d2_t2",
+          "text": "Ôn SRS đến hạn + Học 1–2 đợt từ vựng IPA Unit 2",
+          "actions": [
+            {
+              "label": "Từ vựng U2",
+              "tab": "flashcards",
+              "unit": 2
+            }
+          ]
+        },
+        {
+          "id": "d2_t3",
+          "text": "Làm Quiz Unit 2 & Reading Greeting Customs Around the World",
+          "actions": [
+            {
+              "label": "Quiz U2",
+              "tab": "quiz",
+              "unit": 2
+            },
+            {
+              "label": "Reading U2",
+              "tab": "reading",
+              "passageId": "r2"
+            }
+          ]
+        },
+        {
+          "id": "d2_t4",
+          "text": "Viết 1 đoạn Writing (~150 từ) — Topic A Memorable Trip",
+          "actions": [
+            {
+              "label": "Writing U2",
+              "tab": "writing",
+              "unit": 2,
+              "topicId": "w2_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "shortLabel": "Unit 3–4",
+      "subLabel": "Movies & Hotels",
+      "duration": "~2 giờ (chia 2 ca)",
+      "unit": 3,
+      "title": "Ngày 3: Unit 3 & 4 — Movies & Away from Home",
+      "focus": "For/Since, Would rather vs. Would like (U3) • Will/Be going to, Conditional 0/1 & Fragment (U4)",
+      "tasks": [
+        {
+          "id": "d3_t1",
+          "text": "Đọc Sổ tay Lý thuyết & Bẫy thi Unit 3 & Unit 4",
+          "actions": [
+            {
+              "label": "Lý thuyết U3",
+              "tab": "theory",
+              "unit": 3,
+              "mode": "unit"
+            },
+            {
+              "label": "Lý thuyết U4",
+              "tab": "theory",
+              "unit": 4,
+              "mode": "unit"
+            }
+          ]
+        },
+        {
+          "id": "d3_t2",
+          "text": "Học 1 đợt từ vựng trọng tâm cho mỗi Unit 3 & 4",
+          "actions": [
+            {
+              "label": "Từ vựng U3",
+              "tab": "flashcards",
+              "unit": 3
+            },
+            {
+              "label": "Từ vựng U4",
+              "tab": "flashcards",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "d3_t3",
+          "text": "Làm Quiz & Reading cả Unit 3 và Unit 4",
+          "actions": [
+            {
+              "label": "Quiz U3",
+              "tab": "quiz",
+              "unit": 3
+            },
+            {
+              "label": "Quiz U4",
+              "tab": "quiz",
+              "unit": 4
+            },
+            {
+              "label": "Reading U3",
+              "tab": "reading",
+              "passageId": "r3"
+            },
+            {
+              "label": "Reading U4",
+              "tab": "reading",
+              "passageId": "r4"
+            }
+          ]
+        },
+        {
+          "id": "d3_t4",
+          "text": "Viết 1 bài Writing (chọn Movie Review U3 hoặc Hotel Review U4)",
+          "actions": [
+            {
+              "label": "Writing U3",
+              "tab": "writing",
+              "unit": 3,
+              "topicId": "w3_1"
+            },
+            {
+              "label": "Writing U4",
+              "tab": "writing",
+              "unit": 4,
+              "topicId": "w4_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "shortLabel": "Unit 5",
+      "subLabel": "Looking Good",
+      "duration": "~80 phút",
+      "unit": 5,
+      "title": "Ngày 4: Unit 5 — Looking Good (Personal Care)",
+      "focus": "Lượng từ (some/any/many/much/fewer/less), Đại từ bất định, Formal Letter & Teens Anonymous",
+      "tasks": [
+        {
+          "id": "d4_t1",
+          "text": "Đọc Sổ tay Lý thuyết Unit 5: Lượng từ, Containers, Đại từ bất định & Formal Letter",
+          "actions": [
+            {
+              "label": "Sổ tay U5",
+              "tab": "theory",
+              "unit": 5,
+              "mode": "unit"
+            },
+            {
+              "label": "Học từng bước",
+              "tab": "theory",
+              "unit": 5,
+              "mode": "guided"
+            }
+          ]
+        },
+        {
+          "id": "d4_t2",
+          "text": "Học 1–2 đợt từ vựng IPA Unit 5 (Tools vs. Products & Salon)",
+          "actions": [
+            {
+              "label": "Từ vựng U5",
+              "tab": "flashcards",
+              "unit": 5
+            }
+          ]
+        },
+        {
+          "id": "d4_t3",
+          "text": "Làm Quiz Unit 5 & Reading Teens Anonymous",
+          "actions": [
+            {
+              "label": "Quiz U5",
+              "tab": "quiz",
+              "unit": 5
+            },
+            {
+              "label": "Reading U5",
+              "tab": "reading",
+              "passageId": "r5"
+            }
+          ]
+        },
+        {
+          "id": "d4_t4",
+          "text": "Viết 1 bài Writing & đối chiếu bài mẫu — Topic Unit 5",
+          "actions": [
+            {
+              "label": "Writing U5",
+              "tab": "writing",
+              "unit": 5,
+              "topicId": "w5_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "shortLabel": "Unit 6–7",
+      "subLabel": "Eating & Driving",
+      "duration": "~2 giờ (chia 2 ca)",
+      "unit": 6,
+      "title": "Ngày 5: Unit 6 & 7 — Eating Well & Driving Around",
+      "focus": "Used to / Be used to / Would, Câu hỏi phủ định (U6) • PPC, Past Cont. & Separable Phrasal Verbs (U7)",
+      "tasks": [
+        {
+          "id": "d5_t1",
+          "text": "Đọc Sổ tay Lý thuyết & Bẫy thi Unit 6 & Unit 7",
+          "actions": [
+            {
+              "label": "Lý thuyết U6",
+              "tab": "theory",
+              "unit": 6,
+              "mode": "unit"
+            },
+            {
+              "label": "Lý thuyết U7",
+              "tab": "theory",
+              "unit": 7,
+              "mode": "unit"
+            }
+          ]
+        },
+        {
+          "id": "d5_t2",
+          "text": "Ôn SRS + Học 1 đợt từ vựng trọng tâm Unit 6 & Unit 7",
+          "actions": [
+            {
+              "label": "Từ vựng U6",
+              "tab": "flashcards",
+              "unit": 6
+            },
+            {
+              "label": "Từ vựng U7",
+              "tab": "flashcards",
+              "unit": 7
+            }
+          ]
+        },
+        {
+          "id": "d5_t3",
+          "text": "Làm Quiz & Reading cả Unit 6 và Unit 7",
+          "actions": [
+            {
+              "label": "Quiz U6",
+              "tab": "quiz",
+              "unit": 6
+            },
+            {
+              "label": "Quiz U7",
+              "tab": "quiz",
+              "unit": 7
+            },
+            {
+              "label": "Reading U6",
+              "tab": "reading",
+              "passageId": "r6"
+            },
+            {
+              "label": "Reading U7",
+              "tab": "reading",
+              "passageId": "r7"
+            }
+          ]
+        },
+        {
+          "id": "d5_t4",
+          "text": "Viết 1 bài Writing (Food in Your Country U6 hoặc Advice for New Driver U7)",
+          "actions": [
+            {
+              "label": "Writing U6",
+              "tab": "writing",
+              "unit": 6,
+              "topicId": "w6_1"
+            },
+            {
+              "label": "Writing U7",
+              "tab": "writing",
+              "unit": 7,
+              "topicId": "w7_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "shortLabel": "Unit 8–9",
+      "subLabel": "Ethics & Arts",
+      "duration": "~2.5 giờ (chia 2 ca)",
+      "unit": 8,
+      "title": "Ngày 6: Unit 8 & 9 — Doing the Right Thing & Enjoying the Arts",
+      "focus": "Possessive Pronouns, Conditional 2, Modals đạo đức (U8) • Passive Voice mọi thì & Nội động từ (U9)",
+      "tasks": [
+        {
+          "id": "d6_t1",
+          "text": "Chốt Conditional 2 + Modals đạo đức (U8) & Bị động + Nội động từ (U9)",
+          "actions": [
+            {
+              "label": "Lý thuyết U8",
+              "tab": "theory",
+              "unit": 8,
+              "mode": "unit"
+            },
+            {
+              "label": "Lý thuyết U9",
+              "tab": "theory",
+              "unit": 9,
+              "mode": "unit"
+            }
+          ]
+        },
+        {
+          "id": "d6_t2",
+          "text": "Học 1 đợt từ vựng trọng tâm Unit 8 & Unit 9",
+          "actions": [
+            {
+              "label": "Từ vựng U8",
+              "tab": "flashcards",
+              "unit": 8
+            },
+            {
+              "label": "Từ vựng U9",
+              "tab": "flashcards",
+              "unit": 9
+            }
+          ]
+        },
+        {
+          "id": "d6_t3",
+          "text": "Làm Quiz & Reading cả Unit 8 và Unit 9",
+          "actions": [
+            {
+              "label": "Quiz U8",
+              "tab": "quiz",
+              "unit": 8
+            },
+            {
+              "label": "Quiz U9",
+              "tab": "quiz",
+              "unit": 9
+            },
+            {
+              "label": "Reading U8",
+              "tab": "reading",
+              "passageId": "r8"
+            },
+            {
+              "label": "Reading U9",
+              "tab": "reading",
+              "passageId": "r9"
+            }
+          ]
+        },
+        {
+          "id": "d6_t4",
+          "text": "Viết 1 bài Writing (Views on Honesty U8 hoặc Artist You Admire U9)",
+          "actions": [
+            {
+              "label": "Writing U8",
+              "tab": "writing",
+              "unit": 8,
+              "topicId": "w8_1"
+            },
+            {
+              "label": "Writing U9",
+              "tab": "writing",
+              "unit": 9,
+              "topicId": "w9_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "shortLabel": "U10 & Thi thử",
+      "subLabel": "Tech & Phòng Thi",
+      "duration": "~2 giờ (75p + 45p)",
+      "unit": 10,
+      "title": "Ngày 7: Unit 10 & Tổng duyệt Phòng Thi Ảo PEN301",
+      "focus": "Ca 1 (75p): Chốt trọn Unit 10 + Rà Cheatsheet 12 bẫy • Ca 2 (45p): Thi thử đề độc quyền 30 VG + 2 Reading",
+      "tasks": [
+        {
+          "id": "d7_t1",
+          "text": "Ca 1A: Học Lý thuyết + Từ vựng IPA Unit 10 & rà Cheatsheet 12 bẫy thi",
+          "actions": [
+            {
+              "label": "Lý thuyết U10",
+              "tab": "theory",
+              "unit": 10,
+              "mode": "unit"
+            },
+            {
+              "label": "Từ vựng U10",
+              "tab": "flashcards",
+              "unit": 10
+            },
+            {
+              "label": "Cheatsheet 12 bẫy",
+              "tab": "theory",
+              "mode": "cheatsheet"
+            }
+          ]
+        },
+        {
+          "id": "d7_t2",
+          "text": "Ca 1B: Làm Quiz U10, Reading U10 & viết 1 bài Writing U10",
+          "actions": [
+            {
+              "label": "Quiz U10",
+              "tab": "quiz",
+              "unit": 10
+            },
+            {
+              "label": "Reading U10",
+              "tab": "reading",
+              "passageId": "r10"
+            },
+            {
+              "label": "Writing U10",
+              "tab": "writing",
+              "unit": 10,
+              "topicId": "w10_1"
+            }
+          ]
+        },
+        {
+          "id": "d7_t3",
+          "text": "Ca 2 (45 phút): Vào Phòng Thi Ảo làm Đề Độc Quyền (30 VG mới + 2 Reading mới — không trùng ôn tập)",
+          "actions": [
+            {
+              "label": "Vào Phòng Thi Ảo",
+              "tab": "exam"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "STUDY_PLAN_CRAM": [
+    {
+      "day": 1,
+      "shortLabel": "Cấp tốc 1",
+      "subLabel": "Chẩn đoán + U1–4",
+      "duration": "~2.5 giờ",
+      "unit": 1,
+      "title": "Ngày 1 (Cấp tốc): Chẩn đoán lỗ hổng & Chốt nhanh Unit 1–4",
+      "focus": "Làm Test Chẩn đoán 20 câu (5p) → Quét Sổ tay + Bẫy thi U1–4 → Làm câu Bẫy thi & 1 bài Writing",
+      "tasks": [
+        {
+          "id": "c1_t1",
+          "text": "Làm bài Test Chẩn đoán nhanh 20 câu (5 phút) để biết chính xác 3 Unit yếu nhất",
+          "actions": [
+            {
+              "label": "Mở Test Chẩn đoán",
+              "tab": "diagnostic"
+            }
+          ]
+        },
+        {
+          "id": "c1_t2",
+          "text": "Quét nhanh Sổ tay + Bẫy thi Unit 1, 2, 3, 4 (chỉ mở Học từng bước cho Unit bị hổng)",
+          "actions": [
+            {
+              "label": "U1",
+              "tab": "theory",
+              "unit": 1,
+              "mode": "unit"
+            },
+            {
+              "label": "U2",
+              "tab": "theory",
+              "unit": 2,
+              "mode": "unit"
+            },
+            {
+              "label": "U3",
+              "tab": "theory",
+              "unit": 3,
+              "mode": "unit"
+            },
+            {
+              "label": "U4",
+              "tab": "theory",
+              "unit": 4,
+              "mode": "unit"
+            }
+          ]
+        },
+        {
+          "id": "c1_t3",
+          "text": "Luyện bộ câu Bẫy thi (Trap Questions) + Đọc nhanh Reading U1 & U4",
+          "actions": [
+            {
+              "label": "Quiz Bẫy thi",
+              "tab": "quiz",
+              "filterTrap": true
+            },
+            {
+              "label": "Reading U1",
+              "tab": "reading",
+              "passageId": "r1"
+            },
+            {
+              "label": "Reading U4",
+              "tab": "reading",
+              "passageId": "r4"
+            }
+          ]
+        },
+        {
+          "id": "c1_t4",
+          "text": "Viết 1 bài Writing trọng tâm (U1 hoặc U4) & kiểm tra bằng Rubric tự chấm",
+          "actions": [
+            {
+              "label": "Writing U1",
+              "tab": "writing",
+              "unit": 1,
+              "topicId": "w1_1"
+            },
+            {
+              "label": "Writing U4",
+              "tab": "writing",
+              "unit": 4,
+              "topicId": "w4_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "shortLabel": "Cấp tốc 2",
+      "subLabel": "Trọng tâm U5–8",
+      "duration": "~2.5 giờ",
+      "unit": 5,
+      "title": "Ngày 2 (Cấp tốc): Chốt điểm rơi ra thi Unit 5–8",
+      "focus": "Lượng từ/Đại từ bất định (U5) • Used to/Would (U6) • Phrasal Verbs (U7) • Cond. 2 & Modals (U8)",
+      "tasks": [
+        {
+          "id": "c2_t1",
+          "text": "Quét nhanh Sổ tay + Bẫy thi Unit 5, 6, 7, 8 (tập trung bảng đối chiếu)",
+          "actions": [
+            {
+              "label": "U5",
+              "tab": "theory",
+              "unit": 5,
+              "mode": "unit"
+            },
+            {
+              "label": "U6",
+              "tab": "theory",
+              "unit": 6,
+              "mode": "unit"
+            },
+            {
+              "label": "U7",
+              "tab": "theory",
+              "unit": 7,
+              "mode": "unit"
+            },
+            {
+              "label": "U8",
+              "tab": "theory",
+              "unit": 8,
+              "mode": "unit"
+            }
+          ]
+        },
+        {
+          "id": "c2_t2",
+          "text": "Luyện Quiz cho các Unit 5–8 + Ôn lại các câu đã làm sai",
+          "actions": [
+            {
+              "label": "Quiz U5",
+              "tab": "quiz",
+              "unit": 5
+            },
+            {
+              "label": "Quiz U6",
+              "tab": "quiz",
+              "unit": 6
+            },
+            {
+              "label": "Quiz U7",
+              "tab": "quiz",
+              "unit": 7
+            },
+            {
+              "label": "Quiz U8",
+              "tab": "quiz",
+              "unit": 8
+            }
+          ]
+        },
+        {
+          "id": "c2_t3",
+          "text": "Làm 2 bài Reading trọng tâm U5 (Teens Anonymous) & U8 (How Honest?)",
+          "actions": [
+            {
+              "label": "Reading U5",
+              "tab": "reading",
+              "passageId": "r5"
+            },
+            {
+              "label": "Reading U8",
+              "tab": "reading",
+              "passageId": "r8"
+            }
+          ]
+        },
+        {
+          "id": "c2_t4",
+          "text": "Viết 1 bài Writing Formal Letter (U5) hoặc Honesty (U8) & đối chiếu bài mẫu",
+          "actions": [
+            {
+              "label": "Writing U5",
+              "tab": "writing",
+              "unit": 5,
+              "topicId": "w5_2"
+            },
+            {
+              "label": "Writing U8",
+              "tab": "writing",
+              "unit": 8,
+              "topicId": "w8_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "shortLabel": "Cấp tốc 3",
+      "subLabel": "U9–10 & Thi thật",
+      "duration": "~2.5 giờ",
+      "unit": 9,
+      "title": "Ngày 3 (Tổng duyệt): Chốt U9–10, Cheatsheet & Thi thử 45 phút",
+      "focus": "Passive Voice & Nội động từ (U9) • Purpose & as...as (U10) • Cheatsheet 12 bẫy • Đề thi độc quyền 45p",
+      "tasks": [
+        {
+          "id": "c3_t1",
+          "text": "Quét nhanh Sổ tay Unit 9, Unit 10 & Cheatsheet Tổng kết 1 trang",
+          "actions": [
+            {
+              "label": "U9",
+              "tab": "theory",
+              "unit": 9,
+              "mode": "unit"
+            },
+            {
+              "label": "U10",
+              "tab": "theory",
+              "unit": 10,
+              "mode": "unit"
+            },
+            {
+              "label": "Cheatsheet 12 bẫy",
+              "tab": "theory",
+              "mode": "cheatsheet"
+            }
+          ]
+        },
+        {
+          "id": "c3_t2",
+          "text": "Làm Quiz U9, U10 & ôn lại toàn bộ các câu đã làm sai trong ngân hàng",
+          "actions": [
+            {
+              "label": "Quiz U9",
+              "tab": "quiz",
+              "unit": 9
+            },
+            {
+              "label": "Quiz U10",
+              "tab": "quiz",
+              "unit": 10
+            },
+            {
+              "label": "Ôn câu sai",
+              "tab": "quiz",
+              "filterWrong": true
+            }
+          ]
+        },
+        {
+          "id": "c3_t3",
+          "text": "Viết 1 bài Writing U10 (Upsides & Downsides of the Internet) & tự chấm Rubric",
+          "actions": [
+            {
+              "label": "Writing U10",
+              "tab": "writing",
+              "unit": 10,
+              "topicId": "w10_1"
+            }
+          ]
+        },
+        {
+          "id": "c3_t4",
+          "text": "Thi thử 45 phút Đề Độc Quyền (30 câu VG mới + 2 Reading mới) — kiểm tra điểm thực tế",
+          "actions": [
+            {
+              "label": "Vào Phòng Thi Ảo",
+              "tab": "exam"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "UNIT_SUMMARY": [
+    {
+      "unit": 1,
+      "code": "Unit 1",
+      "title": "Making New Friends",
+      "subtitle": "Gerunds & Infinitives • Quy tắc thêm -ing • Chức năng trong câu • V-ing sau giới từ • Parallel Structure",
+      "firstGrammarHeading": "1. Bản chất & Chức năng Gerund (V-ing) vs. Infinitive (to-V)",
+      "quizIds": [
+        "q1_1",
+        "q1_2",
+        "q1_3",
+        "q1_4",
+        "q1_5",
+        "q1_6",
+        "q1_7",
+        "q1_8",
+        "q1_9",
+        "q1_10",
+        "q1_11",
+        "q1_12",
+        "q1_13",
+        "q1_14",
+        "q1_15",
+        "q1_16",
+        "q1_17",
+        "q1_18",
+        "q1_19",
+        "q1_20",
+        "q1_21",
+        "q1_22",
+        "q1_23",
+        "q1_24",
+        "q1_25",
+        "q1_26",
+        "q1_27",
+        "q1_28",
+        "q1_29",
+        "q1_30",
+        "q1_31",
+        "q1_32",
+        "q1_33",
+        "q1_34",
+        "q1_35",
+        "q1_36",
+        "q1_37",
+        "q1_38",
+        "q1_39",
+        "q1_40",
+        "q1_41",
+        "q1_42",
+        "q1_43",
+        "q1_44",
+        "q1_45",
+        "q1_46",
+        "q1_47",
+        "q1_48",
+        "q1_49",
+        "q1_50"
+      ],
+      "vocabIds": [
+        "v1_1",
+        "v1_2",
+        "v1_3",
+        "v1_4",
+        "v1_5",
+        "v1_6",
+        "v1_7",
+        "v1_8",
+        "v1_9",
+        "v1_10",
+        "v1_11",
+        "v1_12",
+        "v1_13",
+        "v1_14",
+        "v1_15",
+        "v1_16",
+        "v1_17",
+        "v1_18",
+        "v1_19",
+        "v1_20",
+        "v1_21",
+        "v1_22",
+        "v1_23",
+        "v1_24",
+        "v1_25",
+        "v1_26",
+        "v1_27"
+      ],
+      "vocabPreview": "angry about, excited about",
+      "readingId": "r1",
+      "readingTitle": "Does Birth Order Determine Personality?",
+      "readingQIds": [
+        "r1_q1",
+        "r1_q2",
+        "r1_q3",
+        "r1_q4"
+      ],
+      "firstWritingTopicId": "w1_1"
+    },
+    {
+      "unit": 2,
+      "code": "Unit 2",
+      "title": "Sharing Life Experiences",
+      "subtitle": "Simple Past vs. Present Perfect • Lỗi sai trạng từ bất định • Tính từ -ed / -ing • Tránh Run-on Sentences",
+      "firstGrammarHeading": "1. So sánh Quá khứ đơn vs. Hiện tại hoàn thành",
+      "quizIds": [
+        "q2_1",
+        "q2_2",
+        "q2_3",
+        "q2_4",
+        "q2_5",
+        "q2_6",
+        "q2_7",
+        "q2_8",
+        "q2_9",
+        "q2_10",
+        "q2_11",
+        "q2_12",
+        "q2_13",
+        "q2_14",
+        "q2_15",
+        "q2_16",
+        "q2_17",
+        "q2_18",
+        "q2_19",
+        "q2_20",
+        "q2_21",
+        "q2_22",
+        "q2_23",
+        "q2_24",
+        "q2_25",
+        "q2_26",
+        "q2_27",
+        "q2_28",
+        "q2_29",
+        "q2_30",
+        "q2_31",
+        "q2_32",
+        "q2_33",
+        "q2_34",
+        "q2_35",
+        "q2_36",
+        "q2_37",
+        "q2_38",
+        "q2_39",
+        "q2_40",
+        "q2_41",
+        "q2_42",
+        "q2_43",
+        "q2_44",
+        "q2_45",
+        "q2_46",
+        "q2_47",
+        "q2_48",
+        "q2_49",
+        "q2_50"
+      ],
+      "vocabIds": [
+        "v2_1",
+        "v2_2",
+        "v2_3",
+        "v2_4",
+        "v2_5",
+        "v2_6",
+        "v2_7",
+        "v2_8",
+        "v2_9",
+        "v2_10",
+        "v2_11",
+        "v2_12",
+        "v2_13",
+        "v2_14",
+        "v2_15",
+        "v2_16",
+        "v2_17",
+        "v2_18",
+        "v2_19",
+        "v2_20",
+        "v2_21",
+        "v2_22",
+        "v2_23",
+        "v2_24"
+      ],
+      "vocabPreview": "bow, shake hands",
+      "readingId": "r2",
+      "readingTitle": "The Ways We Greet Each Other: It's a Lot More Than 'Hello!'",
+      "readingQIds": [
+        "r2_q1",
+        "r2_q2",
+        "r2_q3",
+        "r2_q4"
+      ],
+      "firstWritingTopicId": "w2_1"
+    },
+    {
+      "unit": 3,
+      "code": "Unit 3",
+      "title": "Talking about Movies",
+      "subtitle": "Present Perfect (for/since & câu hỏi Wh-) • Would rather vs. Would like • Paragraphs & Topic Sentences",
+      "firstGrammarHeading": "1. Hiện tại hoàn thành với for/since & Câu hỏi thông tin",
+      "quizIds": [
+        "q3_1",
+        "q3_2",
+        "q3_3",
+        "q3_4",
+        "q3_5",
+        "q3_6",
+        "q3_7",
+        "q3_8",
+        "q3_9",
+        "q3_10",
+        "q3_11",
+        "q3_12",
+        "q3_13",
+        "q3_14",
+        "q3_15",
+        "q3_16",
+        "q3_17",
+        "q3_18",
+        "q3_19",
+        "q3_20",
+        "q3_21",
+        "q3_22",
+        "q3_23",
+        "q3_24",
+        "q3_25",
+        "q3_26",
+        "q3_27",
+        "q3_28",
+        "q3_29",
+        "q3_30",
+        "q3_31",
+        "q3_32",
+        "q3_33",
+        "q3_34",
+        "q3_35",
+        "q3_36",
+        "q3_37",
+        "q3_38",
+        "q3_39",
+        "q3_40",
+        "q3_41",
+        "q3_42",
+        "q3_43",
+        "q3_44",
+        "q3_45",
+        "q3_46",
+        "q3_47",
+        "q3_48",
+        "q3_49",
+        "q3_50"
+      ],
+      "vocabIds": [
+        "v3_1",
+        "v3_2",
+        "v3_3",
+        "v3_4",
+        "v3_5",
+        "v3_6",
+        "v3_7",
+        "v3_8",
+        "v3_9",
+        "v3_10",
+        "v3_11",
+        "v3_12",
+        "v3_13",
+        "v3_14",
+        "v3_15",
+        "v3_16",
+        "v3_17",
+        "v3_18",
+        "v3_19",
+        "v3_20",
+        "v3_21",
+        "v3_22",
+        "v3_23",
+        "v3_24",
+        "v3_25",
+        "v3_26"
+      ],
+      "vocabPreview": "action film, comedy",
+      "readingId": "r3",
+      "readingTitle": "What Is It About Our Favorite Movies?",
+      "readingQIds": [
+        "r3_q1",
+        "r3_q2",
+        "r3_q3",
+        "r3_q4"
+      ],
+      "firstWritingTopicId": "w3_1"
+    },
+    {
+      "unit": 4,
+      "code": "Unit 4",
+      "title": "Away from Home (Staying in Hotels)",
+      "subtitle": "Tương lai Will vs. Be going to • Can/Should/Have to tương lai • Câu điều kiện Hiện tại & Tương lai • Tránh Fragment",
+      "firstGrammarHeading": "1. Tương lai với Will, Be going to & Can / Should / Have to",
+      "quizIds": [
+        "q4_1",
+        "q4_2",
+        "q4_3",
+        "q4_4",
+        "q4_5",
+        "q4_6",
+        "q4_7",
+        "q4_8",
+        "q4_9",
+        "q4_10",
+        "q4_11",
+        "q4_12",
+        "q4_13",
+        "q4_14",
+        "q4_15",
+        "q4_16",
+        "q4_17",
+        "q4_18",
+        "q4_19",
+        "q4_20",
+        "q4_21",
+        "q4_22",
+        "q4_23",
+        "q4_24",
+        "q4_25",
+        "q4_26",
+        "q4_27",
+        "q4_28",
+        "q4_29",
+        "q4_30",
+        "q4_31",
+        "q4_32",
+        "q4_33",
+        "q4_34",
+        "q4_35",
+        "q4_36",
+        "q4_37",
+        "q4_38",
+        "q4_39",
+        "q4_40",
+        "q4_41",
+        "q4_42",
+        "q4_43",
+        "q4_44",
+        "q4_45",
+        "q4_46",
+        "q4_47",
+        "q4_48",
+        "q4_49",
+        "q4_50"
+      ],
+      "vocabIds": [
+        "v4_1",
+        "v4_2",
+        "v4_3",
+        "v4_4",
+        "v4_5",
+        "v4_6",
+        "v4_7",
+        "v4_8",
+        "v4_9",
+        "v4_10",
+        "v4_11",
+        "v4_12",
+        "v4_13",
+        "v4_14",
+        "v4_15",
+        "v4_16",
+        "v4_17",
+        "v4_18",
+        "v4_19",
+        "v4_20",
+        "v4_21",
+        "v4_22",
+        "v4_23",
+        "v4_24",
+        "v4_25",
+        "v4_26"
+      ],
+      "vocabPreview": "suite, youth hostel",
+      "readingId": "r4",
+      "readingTitle": "MyHouse = YourHotel: Short-Term Vacation Rental Reviews",
+      "readingQIds": [
+        "r4_q1",
+        "r4_q2",
+        "r4_q3",
+        "r4_q4"
+      ],
+      "firstWritingTopicId": "w4_1"
+    },
+    {
+      "unit": 5,
+      "code": "Unit 5",
+      "title": "Looking Good",
+      "subtitle": "Lượng từ (some/any/many/much/too/enough/fewer/less) • Đại từ bất định • Formal Letter • Teens Anonymous",
+      "firstGrammarHeading": "1. Hệ thống Lượng từ & Danh từ Đếm được / Không đếm được",
+      "quizIds": [
+        "q5_1",
+        "q5_2",
+        "q5_3",
+        "q5_4",
+        "q5_5",
+        "q5_6",
+        "q5_7",
+        "q5_8",
+        "q5_9",
+        "q5_10",
+        "q5_11",
+        "q5_12",
+        "q5_13",
+        "q5_14",
+        "q5_15",
+        "q5_16",
+        "q5_17",
+        "q5_18",
+        "q5_19",
+        "q5_20",
+        "q5_21",
+        "q5_22",
+        "q5_23",
+        "q5_24",
+        "q5_25",
+        "q5_26",
+        "q5_27",
+        "q5_28",
+        "q5_29",
+        "q5_30",
+        "q5_31",
+        "q5_32",
+        "q5_33",
+        "q5_34",
+        "q5_35",
+        "q5_36",
+        "q5_37",
+        "q5_38",
+        "q5_39",
+        "q5_40",
+        "q5_41",
+        "q5_42",
+        "q5_43",
+        "q5_44",
+        "q5_45",
+        "q5_46",
+        "q5_47",
+        "q5_48",
+        "q5_49",
+        "q5_50"
+      ],
+      "vocabIds": [
+        "v5_1",
+        "v5_2",
+        "v5_3",
+        "v5_4",
+        "v5_5",
+        "v5_6",
+        "v5_7",
+        "v5_8",
+        "v5_9",
+        "v5_10",
+        "v5_11",
+        "v5_12",
+        "v5_13",
+        "v5_14",
+        "v5_15",
+        "v5_16",
+        "v5_17",
+        "v5_18",
+        "v5_19",
+        "v5_20",
+        "v5_21",
+        "v5_22",
+        "v5_23",
+        "v5_24",
+        "v5_25",
+        "v5_26",
+        "v5_27",
+        "v5_28",
+        "v5_29",
+        "v5_30",
+        "v5_31",
+        "v5_32",
+        "v5_33",
+        "v5_34"
+      ],
+      "vocabPreview": "comb, dental floss",
+      "readingId": "r5",
+      "readingTitle": "Teens Anonymous: Outer Beauty vs. Inner Beauty",
+      "readingQIds": [
+        "r5_q1",
+        "r5_q2",
+        "r5_q3",
+        "r5_q4"
+      ],
+      "firstWritingTopicId": "w5_1"
+    },
+    {
+      "unit": 6,
+      "code": "Unit 6",
+      "title": "Eating Well",
+      "subtitle": "Negative Yes/No Questions • Used to / Be & Get used to / Would • Subordinating Conjunctions • The Ideal Diet?",
+      "firstGrammarHeading": "1. Câu hỏi Yes/No phủ định (Negative Yes/No Questions & Short Answers)",
+      "quizIds": [
+        "q6_1",
+        "q6_2",
+        "q6_3",
+        "q6_4",
+        "q6_5",
+        "q6_6",
+        "q6_7",
+        "q6_8",
+        "q6_9",
+        "q6_10",
+        "q6_11",
+        "q6_12",
+        "q6_13",
+        "q6_14",
+        "q6_15",
+        "q6_16",
+        "q6_17",
+        "q6_18",
+        "q6_19",
+        "q6_20",
+        "q6_21",
+        "q6_22",
+        "q6_23",
+        "q6_24",
+        "q6_25",
+        "q6_26",
+        "q6_27",
+        "q6_28",
+        "q6_29",
+        "q6_30",
+        "q6_31",
+        "q6_32",
+        "q6_33",
+        "q6_34",
+        "q6_35",
+        "q6_36",
+        "q6_37",
+        "q6_38",
+        "q6_39",
+        "q6_40",
+        "q6_41",
+        "q6_42",
+        "q6_43",
+        "q6_44",
+        "q6_45",
+        "q6_46",
+        "q6_47",
+        "q6_48",
+        "q6_49",
+        "q6_50"
+      ],
+      "vocabIds": [
+        "v6_1",
+        "v6_2",
+        "v6_3",
+        "v6_4",
+        "v6_5",
+        "v6_6",
+        "v6_7",
+        "v6_8",
+        "v6_9",
+        "v6_10",
+        "v6_11",
+        "v6_12",
+        "v6_13",
+        "v6_14",
+        "v6_15",
+        "v6_16",
+        "v6_17",
+        "v6_18",
+        "v6_19",
+        "v6_20",
+        "v6_21",
+        "v6_22",
+        "v6_23",
+        "v6_24",
+        "v6_25",
+        "v6_26",
+        "v6_27"
+      ],
+      "vocabPreview": "whole grains, poultry",
+      "readingId": "r6",
+      "readingTitle": "The Ideal Diet? Hard for the Average Person to Judge",
+      "readingQIds": [
+        "r6_q1",
+        "r6_q2",
+        "r6_q3",
+        "r6_q4"
+      ],
+      "firstWritingTopicId": "w6_1"
+    },
+    {
+      "unit": 7,
+      "code": "Unit 7",
+      "title": "Driving Around",
+      "subtitle": "Present Perfect Continuous • Past Continuous (when/while) • Separable Phrasal Verbs • Connectors (and/furthermore/therefore)",
+      "firstGrammarHeading": "1. Hiện tại hoàn thành tiếp diễn & Câu hỏi",
+      "quizIds": [
+        "q7_1",
+        "q7_2",
+        "q7_3",
+        "q7_4",
+        "q7_5",
+        "q7_6",
+        "q7_7",
+        "q7_8",
+        "q7_9",
+        "q7_10",
+        "q7_11",
+        "q7_12",
+        "q7_13",
+        "q7_14",
+        "q7_15",
+        "q7_16",
+        "q7_17",
+        "q7_18",
+        "q7_19",
+        "q7_20",
+        "q7_21",
+        "q7_22",
+        "q7_23",
+        "q7_24",
+        "q7_25",
+        "q7_26",
+        "q7_27",
+        "q7_28",
+        "q7_29",
+        "q7_30",
+        "q7_31",
+        "q7_32",
+        "q7_33",
+        "q7_34",
+        "q7_35",
+        "q7_36",
+        "q7_37",
+        "q7_38",
+        "q7_39",
+        "q7_40",
+        "q7_41",
+        "q7_42",
+        "q7_43",
+        "q7_44",
+        "q7_45",
+        "q7_46",
+        "q7_47",
+        "q7_48",
+        "q7_49",
+        "q7_50"
+      ],
+      "vocabIds": [
+        "v7_1",
+        "v7_2",
+        "v7_3",
+        "v7_4",
+        "v7_5",
+        "v7_6",
+        "v7_7",
+        "v7_8",
+        "v7_9",
+        "v7_10",
+        "v7_11",
+        "v7_12",
+        "v7_13",
+        "v7_14",
+        "v7_15",
+        "v7_16",
+        "v7_17",
+        "v7_18",
+        "v7_19",
+        "v7_20",
+        "v7_21",
+        "v7_22",
+        "v7_23",
+        "v7_24",
+        "v7_25",
+        "v7_26",
+        "v7_27"
+      ],
+      "vocabPreview": "convertible, tailgate",
+      "readingId": "r7",
+      "readingTitle": "A Father's Letter to His Teenaged Daughter",
+      "readingQIds": [
+        "r7_q1",
+        "r7_q2",
+        "r7_q3",
+        "r7_q4"
+      ],
+      "firstWritingTopicId": "w7_1"
+    },
+    {
+      "unit": 8,
+      "code": "Unit 8",
+      "title": "Doing the Right Thing",
+      "subtitle": "Whose/Which • Đại từ & Sở hữu cách • Điều kiện Loại 2 • Modals đạo đức • Conflicting Ideas",
+      "firstGrammarHeading": "1. Whose, Which, Sở hữu cách & Bảng tổng hợp Đại từ",
+      "quizIds": [
+        "q8_1",
+        "q8_2",
+        "q8_3",
+        "q8_4",
+        "q8_5",
+        "q8_6",
+        "q8_7",
+        "q8_8",
+        "q8_9",
+        "q8_10",
+        "q8_11",
+        "q8_12",
+        "q8_13",
+        "q8_14",
+        "q8_15",
+        "q8_16",
+        "q8_17",
+        "q8_18",
+        "q8_19",
+        "q8_20",
+        "q8_21",
+        "q8_22",
+        "q8_23",
+        "q8_24",
+        "q8_25",
+        "q8_26",
+        "q8_27",
+        "q8_28",
+        "q8_29",
+        "q8_30",
+        "q8_31",
+        "q8_32",
+        "q8_33",
+        "q8_34",
+        "q8_35",
+        "q8_36",
+        "q8_37",
+        "q8_38",
+        "q8_39",
+        "q8_40",
+        "q8_41",
+        "q8_42",
+        "q8_43",
+        "q8_44",
+        "q8_45",
+        "q8_46",
+        "q8_47",
+        "q8_48",
+        "q8_49",
+        "q8_50"
+      ],
+      "vocabIds": [
+        "v8_1",
+        "v8_2",
+        "v8_3",
+        "v8_4",
+        "v8_5",
+        "v8_6",
+        "v8_7",
+        "v8_8",
+        "v8_9",
+        "v8_10",
+        "v8_11",
+        "v8_12",
+        "v8_13",
+        "v8_14",
+        "v8_15",
+        "v8_16",
+        "v8_17",
+        "v8_18",
+        "v8_19",
+        "v8_20",
+        "v8_21",
+        "v8_22",
+        "v8_23",
+        "v8_24",
+        "v8_25"
+      ],
+      "vocabPreview": "undercharge, overcharge",
+      "readingId": "r8",
+      "readingTitle": "How Honest Is the Average Person?",
+      "readingQIds": [
+        "r8_q1",
+        "r8_q2",
+        "r8_q3",
+        "r8_q4"
+      ],
+      "firstWritingTopicId": "w8_1"
+    },
+    {
+      "unit": 9,
+      "code": "Unit 9",
+      "title": "Enjoying the Arts",
+      "subtitle": "Bị động mọi thì • Nội động từ vs. Ngoại động từ • Cụm phân từ bị động • Supporting Details • Bảo tàng",
+      "firstGrammarHeading": "1. Ngoại động từ vs. Nội động từ (Transitive vs. Intransitive — Ngữ pháp mở rộng)",
+      "quizIds": [
+        "q9_1",
+        "q9_2",
+        "q9_3",
+        "q9_4",
+        "q9_5",
+        "q9_6",
+        "q9_7",
+        "q9_8",
+        "q9_9",
+        "q9_10",
+        "q9_11",
+        "q9_12",
+        "q9_13",
+        "q9_14",
+        "q9_15",
+        "q9_16",
+        "q9_17",
+        "q9_18",
+        "q9_19",
+        "q9_20",
+        "q9_21",
+        "q9_22",
+        "q9_23",
+        "q9_24",
+        "q9_25",
+        "q9_26",
+        "q9_27",
+        "q9_28",
+        "q9_29",
+        "q9_30",
+        "q9_31",
+        "q9_32",
+        "q9_33",
+        "q9_34",
+        "q9_35",
+        "q9_36",
+        "q9_37",
+        "q9_38",
+        "q9_39",
+        "q9_40",
+        "q9_41",
+        "q9_42",
+        "q9_43",
+        "q9_44",
+        "q9_45",
+        "q9_46",
+        "q9_47",
+        "q9_48",
+        "q9_49",
+        "q9_50"
+      ],
+      "vocabIds": [
+        "v9_1",
+        "v9_2",
+        "v9_3",
+        "v9_4",
+        "v9_5",
+        "v9_6",
+        "v9_7",
+        "v9_8",
+        "v9_9",
+        "v9_10",
+        "v9_11",
+        "v9_12",
+        "v9_13",
+        "v9_14",
+        "v9_15",
+        "v9_16",
+        "v9_17",
+        "v9_18",
+        "v9_19",
+        "v9_20",
+        "v9_21",
+        "v9_22",
+        "v9_23",
+        "v9_24",
+        "v9_25",
+        "v9_26",
+        "v9_27",
+        "v9_28"
+      ],
+      "vocabPreview": "sculpture, pottery",
+      "readingId": "r9",
+      "readingTitle": "To Educate, Move, and Inspire: The Louvre & MOBA",
+      "readingQIds": [
+        "r9_q1",
+        "r9_q2",
+        "r9_q3",
+        "r9_q4"
+      ],
+      "firstWritingTopicId": "w9_1"
+    },
+    {
+      "unit": 10,
+      "code": "Unit 10",
+      "title": "Technology",
+      "subtitle": "Infinitive of Purpose (to / in order to / for) • So sánh as...as & Trạng từ • Organizing Ideas • Downsides of Internet",
+      "firstGrammarHeading": "1. Diễn đạt mục đích: to-V, in order to & for",
+      "quizIds": [
+        "q10_1",
+        "q10_2",
+        "q10_3",
+        "q10_4",
+        "q10_5",
+        "q10_6",
+        "q10_7",
+        "q10_8",
+        "q10_9",
+        "q10_10",
+        "q10_11",
+        "q10_12",
+        "q10_13",
+        "q10_14",
+        "q10_15",
+        "q10_16",
+        "q10_17",
+        "q10_18",
+        "q10_19",
+        "q10_20",
+        "q10_21",
+        "q10_22",
+        "q10_23",
+        "q10_24",
+        "q10_25",
+        "q10_26",
+        "q10_27",
+        "q10_28",
+        "q10_29",
+        "q10_30",
+        "q10_31",
+        "q10_32",
+        "q10_33",
+        "q10_34",
+        "q10_35",
+        "q10_36",
+        "q10_37",
+        "q10_38",
+        "q10_39",
+        "q10_40",
+        "q10_41",
+        "q10_42",
+        "q10_43",
+        "q10_44",
+        "q10_45",
+        "q10_46",
+        "q10_47",
+        "q10_48",
+        "q10_49",
+        "q10_50"
+      ],
+      "vocabIds": [
+        "v10_1",
+        "v10_2",
+        "v10_3",
+        "v10_4",
+        "v10_5",
+        "v10_6",
+        "v10_7",
+        "v10_8",
+        "v10_9",
+        "v10_10",
+        "v10_11",
+        "v10_12",
+        "v10_13",
+        "v10_14",
+        "v10_15",
+        "v10_16",
+        "v10_17",
+        "v10_18",
+        "v10_19",
+        "v10_20",
+        "v10_21",
+        "v10_22",
+        "v10_23",
+        "v10_24",
+        "v10_25",
+        "v10_26",
+        "v10_27",
+        "v10_28"
+      ],
+      "vocabPreview": "freeze, crash",
+      "readingId": "r10",
+      "readingTitle": "The Downsides of the Internet",
+      "readingQIds": [
+        "r10_q1",
+        "r10_q2",
+        "r10_q3",
+        "r10_q4"
+      ],
+      "firstWritingTopicId": "w10_1"
+    }
+  ],
+  "TOTAL_READING_QUESTIONS": 40
+}

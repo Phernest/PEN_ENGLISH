@@ -1,0 +1,1227 @@
+[
+  {
+    "unit": 1,
+    "code": "Unit 1",
+    "title": "Making New Friends",
+    "subtitle": "Tư duy gốc V-ing vs. to-V • 4 động từ đổi nghĩa • Giới từ + V-ing • Bảng tra cứu & ngoại lệ ★ • Parallel Structure",
+    "quickFormulas": [
+      "Giới từ (in, on, at, about, of, to, instead of, What/How about...) + V-ing",
+      "Phủ định: not / never + V-ing | not / never + to-V",
+      "Parallel Structure: cùng dạng ngữ pháp khi liệt kê (V-ing / V-ing / V-ing)"
+    ],
+    "traps": [
+      "Bẫy look forward to & object to: chữ 'to' là giới từ → BẮT BUỘC V-ing (✓ look forward to seeing / object to working | ✗ look forward to see).",
+      "Phủ định của Infinitive đặt 'not' TRƯỚC 'to' (✓ reminded us not to be late | ✗ to not be / don't be).",
+      "Phân biệt nhóm đổi nghĩa: remember/forget + to-V (phải làm) vs. V-ing (đã làm); stop + to-V (dừng để làm việc khác) vs. V-ing (bỏ hẳn).",
+      "Giới từ cố định: bored WITH, afraid OF, sick and tired OF, angry/upset/excited/crazy/sad/happy ABOUT, apologize FOR, believe IN, insist ON.",
+      "Bẫy gấp đôi phụ âm khi thêm -ing: chỉ gấp đôi khi kết thúc C-V-C có trọng âm rơi âm cuối (✓ beginning, sitting | ✗ knowing, mixing, playing, ordering)."
+    ],
+    "grammar": [
+      {
+        "stepTag": "Bước 2 • Áp dụng ngay",
+        "heading": "1. Áp dụng Tư duy gốc vào 4 động từ đổi nghĩa (remember, forget, stop, try)",
+        "formula": "to-V = Mũi tên → Tương lai / Mục đích (chưa làm)  |  V-ing = Thực tế / Ký ức / Thói quen (đã hoặc đang làm)",
+        "points": [
+          "Khi nắm trục <strong>Thực tế (V-ing) ↔ Tương lai/Mục đích (to-V)</strong> ở Bước 1, 4 động từ kinh điển hay ra thi nhất trở nên hoàn toàn logic, không cần học vẹt:"
+        ],
+        "table": {
+          "headers": [
+            "Động từ",
+            "+ to-V (Hướng tới tương lai / Mục đích)",
+            "+ V-ing (Thực tế đã / đang trải nghiệm)"
+          ],
+          "rows": [
+            [
+              "remember",
+              "<strong>Nhớ việc PHẢI làm</strong> (chưa làm, sắp làm)<br><em>Remember <span class='hl-yellow'>to lock</span> the door before leaving.</em>",
+              "<strong>Nhớ ký ức ĐÃ làm</strong> (nhìn lại quá khứ)<br><em>I remember <span class='hl-green'>locking</span> the door this morning.</em>"
+            ],
+            [
+              "forget",
+              "<strong>Quên việc PHẢI làm</strong> (nhiệm vụ chưa làm)<br><em>Don't forget <span class='hl-yellow'>to call</span> your mom tonight.</em>",
+              "<strong>Quên kỷ niệm ĐÃ từng làm</strong> (thường dùng với <em>never</em>)<br><em>I'll never forget <span class='hl-green'>meeting</span> my best friend.</em>"
+            ],
+            [
+              "stop",
+              "<strong>Dừng việc đang làm ĐỂ làm việc khác</strong> (<code>to</code> = để)<br><em>He stopped <span class='hl-yellow'>to buy</span> a cup of coffee.</em>",
+              "<strong>Dừng hẳn / bỏ hẳn</strong> một thói quen đang diễn ra<br><em>He stopped <span class='hl-green'>smoking</span> two years ago.</em>"
+            ],
+            [
+              "try",
+              "<strong>Cố gắng</strong> hướng tới một mục tiêu khó<br><em>Try <span class='hl-yellow'>to lift</span> this heavy box!</em>",
+              "<strong>Thử trải nghiệm</strong> một phương án xem sao<br><em>Try <span class='hl-green'>adding</span> a little more salt to the soup.</em>"
+            ]
+          ]
+        }
+      },
+      {
+        "stepTag": "Bước 2 • Mở rộng cần nắm",
+        "heading": "2. Sau Giới từ (V-ing), Phủ định & Chức năng trong câu",
+        "formula": "Verb/Adj + Prep + V-ing  |  Phủ định: NOT / NEVER + V-ing  |  NOT / NEVER + to-V",
+        "points": [
+          "<strong>Verb + Prep + V-ing:</strong> believe in, apologize for, complain about, dream of/about, insist on, <span class='hl-yellow'>look forward to</span>, <span class='hl-yellow'>object to</span>, talk about, think about, worry about.",
+          "<strong>Be + Adj + Prep + V-ing:</strong> afraid of, angry/sad/happy/unhappy/upset/excited/crazy about, bored with, good/bad at, interested in, <span class='hl-yellow'>sick and tired of</span>.",
+          "<strong>Cụm gợi ý & đối lập:</strong> <em>What/How about <span class='hl-green'>going</span> to a movie instead of <span class='hl-green'>staying</span> home?</em> / <em>He left without <span class='hl-green'>saying</span> goodbye.</em>",
+          "<strong>Dạng Phủ định (đặt NOT / NEVER ngay trước):</strong> <em>They complained about <span class='hl-green'>not having</span> time.</em> • <em>He told me <span class='hl-green'>not to be</span> late.</em> (✗ <em>to not be</em>).",
+          "<strong>Chức năng linh hoạt trong câu:</strong> Làm <strong>Chủ ngữ</strong> (<em><span class='hl-yellow'>Baking</span> is fun / <span class='hl-yellow'>To bake well</span> is a talent</em>), <strong>Bổ ngữ sau 'be'</strong> (<em>My hobby is <span class='hl-yellow'>baking</span></em>), và <strong>Tân ngữ</strong> (<em>I enjoy <span class='hl-yellow'>baking</span> / I want <span class='hl-yellow'>to bake</span></em>)."
+        ],
+        "spellingNote": {
+          "title": "Quy tắc chính tả thêm đuôi -ing (tách gọn để tra nhanh)",
+          "rules": [
+            "<strong>Bỏ '-e' câm cuối từ:</strong> have → <em>having</em>, make → <em>making</em>.",
+            "<strong>1 âm tiết kết thúc C–V–C (phụ–nguyên–phụ):</strong> Gấp đôi phụ âm cuối (sit → <em>sitting</em>), <strong>TRỪ</strong> đuôi <code>-w, -x, -y</code> (know → <em>knowing</em>, mix → <em>mixing</em>, play → <em>playing</em>).",
+            "<strong>≥ 2 âm tiết C–V–C:</strong> Chỉ gấp đôi khi trọng âm rơi vào âm cuối (beGIN → <em>beginning</em> ≠ ORder → <em>ordering</em>)."
+          ]
+        }
+      },
+      {
+        "stepTag": "Bước 3 • Tra cứu nhanh",
+        "heading": "3. Bảng động từ tra cứu nhanh (đánh dấu ★ 3 ngoại lệ hay ra thi)",
+        "formula": "Đa số tự suy được từ Bước 1  |  Chỉ cần lưu ý thêm 3 ngoại lệ ★ suggest • ★ consider • ★ postpone (+ V-ing)",
+        "points": [
+          "Dùng bảng này để <strong>đối chiếu nhanh</strong> khi luyện bài tập thay vì cố học thuộc máy móc từ trên xuống dưới:"
+        ],
+        "table": {
+          "headers": [
+            "Nhóm động từ",
+            "Động từ tiêu biểu",
+            "Ví dụ minh họa"
+          ],
+          "rows": [
+            [
+              "Chỉ đi với V-ing",
+              "enjoy, avoid, finish, mind, practice, keep, quit, deny, feel like, can't stand, discuss + <strong>★ suggest, ★ consider, ★ postpone</strong>",
+              "She avoids <em>eating</em> fast food. / I <strong>★ suggest</strong> <em>going</em> early. / Would you mind <em>opening</em> the window?"
+            ],
+            [
+              "Chỉ đi với to-V",
+              "decide, plan, want, hope, expect, agree, refuse, promise, offer, learn, need, seem, manage, afford, would like",
+              "They decided <em>to move</em>. / He promised <em>to help</em> me. / She refused <em>to give up</em>."
+            ],
+            [
+              "Cả 2 (nghĩa KHÔNG đổi)",
+              "like, love, hate, prefer, start, begin, continue",
+              "It started <em>raining</em> = It started <em>to rain</em>."
+            ]
+          ]
+        }
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Làm rõ yêu cầu (<em>Well, for example...</em>) • Câu giờ suy nghĩ (<em>Let me think...</em>) • Nảy ra ý (<em>Oh, yeah!</em>) • Trùng hợp sở thích (<em>What a coincidence!</em>) • Hỏi thăm khi bạn buồn (<em>What's up?</em>) • Xác nhận muốn giúp (<em>Are you sure?</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Leadership):</strong> Ghi nhận đóng góp của người khác (<em>That's a great point. / Good idea!</em>)."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Reduction of 'to':</strong> Trong câu nói tự nhiên, 'to' sau want to, decide to, try to, agree to, like to, hate to đọc lướt nhẹ thành <code>/tə/</code>."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Parallel Structure:</strong> Mọi thành phần liệt kê phải cùng dạng ngữ pháp. Với chuỗi to-V: lặp 'to' ở mọi động từ (✓ <em>to sing, to dance, and to play</em>) HOẶC chỉ đặt ở động từ đầu (✓ <em>to sing, dance, and play</em> — ✗ <em>to sing, dance, and to play</em>). Có ≥ 3 mục dùng dấu phẩy ngăn cách."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "Vì sao dùng V-ing, khi nào dùng to-V?",
+      "subtitle": "Mẹo hình dung nhanh theo trục thời gian (Thực tế vs. Tương lai) giúp bạn dễ suy luận phần lớn động từ — NHƯNG hãy đọc ngay khung cảnh báo ngoại lệ ★ bên cạnh (suggest, avoid, consider, postpone, risk, anticipate...) để không dính bẫy thi!",
+      "columns": [
+        "Tiêu chí",
+        "Gerund (V-ing)",
+        "Infinitive (to-V)"
+      ],
+      "rows": [
+        {
+          "label": "Bản chất tư duy",
+          "left": "<strong>Thực tế — Đã / Đang xảy ra — Trải nghiệm</strong> (hoặc hành động coi như 1 khái niệm/danh từ)",
+          "right": "<strong>Mục đích — Ý định — Chưa xảy ra (Tương lai)</strong>"
+        },
+        {
+          "label": "Mẹo hình dung",
+          "left": "Xem hành động như một <strong>sự việc / hoạt động có thật</strong> (giống Danh từ)",
+          "right": "Chữ <code>to</code> giống <strong>mũi tên →</strong>, chỉ về một đích đến phía trước"
+        },
+        {
+          "label": "Động từ tiêu biểu",
+          "left": "<code>enjoy</code> (đang làm mới tận hưởng), <code>finish / quit</code> (đang làm rồi dừng), <code>deny</code> (chối việc đã làm), <code>practice</code> (luyện kỹ năng). <strong>⚠ Chú ý nhóm ngoại lệ tương lai nhưng vẫn dùng V-ing:</strong> <code>★ suggest</code>, <code>★ avoid</code>, <code>★ consider</code>, <code>★ postpone</code>, <code>★ risk</code>, <code>★ anticipate</code>.",
+          "right": "<code>want / hope / expect</code> (muốn/hy vọng điều chưa tới), <code>plan / decide</code> (lên kế hoạch cho việc sắp làm), <code>promise / offer / refuse / agree</code> (hứa/đề nghị/từ chối việc sẽ làm)"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao sau Giới từ BẮT BUỘC dùng V-ing (mà không dùng to-V)?",
+        "points": [
+          "Trong tiếng Anh, sau giới từ (<code>in, on, at, about, of, without...</code>) bắt buộc phải là một <strong>Danh từ</strong> (ví dụ: <em>interested in <strong>music</strong></em>, <em>afraid of <strong>spiders</strong></em>).",
+          "Khi muốn đặt một <em>hành động</em> vào vị trí đó, bạn phải <strong>\"danh từ hóa\"</strong> động từ → mà <strong>Gerund (V-ing)</strong> chính là dạng danh từ của động từ (<em>interested in <strong>listening</strong> to music</em>).",
+          "Do đó trong <code>look forward to</code> hay <code>object to</code>, chữ <code>to</code> là <strong>giới từ</strong> (thay được bằng danh từ: <em>look forward to <strong>the trip</strong></em>) → bắt buộc đi với <code>V-ing</code> (<em>look forward to <strong>seeing</strong> you</em>)."
+        ]
+      },
+      "exceptions": {
+        "title": "Cảnh báo ngoại lệ ★ CỰC HAY RA THI (không áp dụng máy móc mẹo trục thời gian!)",
+        "text": "Rất nhiều động từ phổ biến chỉ hành động <strong>chưa xảy ra / hướng tới tương lai</strong> nhưng BẮT BUỘC đi với <code>V-ing</code>: <strong>★ suggest</strong> (gợi ý), <strong>★ avoid</strong> (tránh), <strong>★ consider</strong> (cân nhắc), <strong>★ postpone</strong> (trì hoãn), <strong>★ risk</strong> (liều lĩnh), <strong>★ anticipate</strong> (lường trước), <strong>★ mind</strong> (phiền). Lý do: tiếng Anh coi hành động phía sau chúng như một <strong>khái niệm / danh từ</strong> (<em>suggest an idea → suggest going</em>)."
+      }
+    }
+  },
+  {
+    "unit": 2,
+    "code": "Unit 2",
+    "title": "Sharing Life Experiences",
+    "subtitle": "Simple Past vs. Present Perfect • Lỗi sai trạng từ bất định • Tính từ -ed / -ing • Tránh Run-on Sentences",
+    "quickFormulas": [
+      "Simple Past: S + V2/ed (mốc quá khứ xác định, đã chấm dứt)",
+      "Present Perfect: S + have/has + V3/ed (trải nghiệm / không rõ thời điểm)",
+      "-ing (nguyên nhân GÂY cảm giác) ↔ -ed (kết quả CẢM THẤY)"
+    ],
+    "traps": [
+      "Trả lời ngắn khẳng định KHÔNG được viết tắt: ✓ Yes, I have. / Yes, she has. | ✗ Yes, I've. / Yes, she's.",
+      "Bẫy 'before / ever / already / yet / never' : ✓ I've been there BEFORE (✗ I've ever been there / I've been there yet) • ✗ I haven't NEVER tried (phủ định kép → ✓ I've never tried / I haven't ever tried).",
+      "Không dùng 'ever' cùng 'yet / already' (✗ Have you ever been there yet?) và KHÔNG đặt before / already / ever / yet ở đầu câu (✗ Already she has seen...).",
+      "have been to (đã đi và đã về — trải nghiệm) ≠ have gone to (đã đi và hiện vẫn ở đó, chưa về).",
+      "Lỗi Run-on & Comma Splice: KHÔNG ghép 2 mệnh đề độc lập không có dấu chấm hoặc chỉ dùng dấu phẩy (✗ A new teacher arrived today, he is from Miami. → ✓ ...today. He is... hoặc ..., and he is...)."
+    ],
+    "grammar": [
+      {
+        "heading": "1. So sánh Quá khứ đơn vs. Hiện tại hoàn thành",
+        "formula": "Mốc thời gian XÁC ĐỊNH → Simple Past  |  Trải nghiệm / Thời điểm KHÔNG xác định → Present Perfect",
+        "points": [
+          "Hỏi trải nghiệm dùng Hiện tại hoàn thành (<em>Have you ever been to Japan?</em>), kể chi tiết thời điểm chuyển sang Quá khứ đơn (<em>Yes, I have. I went there two years ago.</em>).",
+          "Simple Past nhấn mạnh hành động đã kết thúc hoàn toàn: <em>We were students then</em> (bây giờ không còn là sinh viên)."
+        ],
+        "table": {
+          "headers": [
+            "Tiêu chí",
+            "Quá khứ đơn (Simple Past)",
+            "Hiện tại hoàn thành (Present Perfect)"
+          ],
+          "rows": [
+            [
+              "Công thức (+)",
+              "S + V2/ed (was / were)",
+              "S + have / has + V3/ed"
+            ],
+            [
+              "Công thức (- / ?)",
+              "didn't + V-bare / Did + S + V-bare?",
+              "haven't/hasn't + V3 / Have/Has + S + V3?"
+            ],
+            [
+              "Cách dùng",
+              "Xảy ra & chấm dứt tại mốc xác định trong quá khứ",
+              "Trải nghiệm sống; hành động kéo dài đến hiện tại; vừa xảy ra"
+            ],
+            [
+              "Dấu hiệu",
+              "yesterday, last..., ...ago, in 2018, this morning, when I was a child",
+              "ever, never, before, already, yet, just, recently, so far, since, for"
+            ],
+            [
+              "Ví dụ đối chiếu",
+              "I visited Da Nang last summer.",
+              "I have visited Da Nang three times."
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "2. Vị trí & Lỗi sai thường gặp với trạng từ bất định",
+        "formula": "already / never / ever → đặt TRƯỚC V3  |  before / yet → đặt CUỐI câu",
+        "points": [
+          "<strong>before:</strong> Dùng trong câu khẳng định/hỏi/phủ định (cuối câu). Có thể ghép <code>ever ... before</code>: <em>Have you ever been there before?</em>",
+          "<strong>already:</strong> Chỉ dùng trong câu khẳng định (và câu hỏi ngạc nhiên), đứng giữa <code>have/has</code> và <code>V3</code> (✗ <em>I haven't already been there</em>).",
+          "<strong>never vs. ever:</strong> Không dùng <code>never</code> với động từ phủ định → <em>I've never tried squid</em> = <em>I haven't ever tried squid</em>.",
+          "<strong>yet:</strong> Chỉ dùng trong câu phủ định & nghi vấn, đứng cuối câu (✗ <em>Yet I haven't been there</em>)."
+        ]
+      },
+      {
+        "heading": "3. Tính từ Phân từ (-ing vs. -ed)",
+        "formula": "Đuôi -ing = Nguyên nhân GÂY cảm giác  |  Đuôi -ed = Cảm xúc BỊ TÁC ĐỘNG của con người",
+        "points": [
+          "The hike was <span class='hl-yellow'>tiring</span> → Zack is <span class='hl-green'>tired</span>. | The weather was <span class='hl-yellow'>depressing</span> → Gina was <span class='hl-green'>depressed</span>.",
+          "The dessert was <span class='hl-yellow'>disappointing</span> → She was <span class='hl-green'>disappointed</span>. | The directions were <span class='hl-yellow'>confusing</span> → They were <span class='hl-green'>confused</span>.",
+          "Đầy đủ các cặp trong sách: tiring/tired, depressing/depressed, disappointing/disappointed, surprising/surprised, terrifying/terrified, embarrassing/embarrassed, confusing/confused, amazing/amazed, relaxing/relaxed, boring/bored, exciting/excited, interesting/interested."
+        ]
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Gặp lại bạn cũ (<em>It's been a long time! / Nice to see you again!</em>) • Hỏi thăm tình hình (<em>So what have you been up to?</em>) • Chào tạm biệt lịch sự (<em>Listen, I've got to go.</em>) • Đồng tình mạnh (<em>Absolutely!</em>) • Hỏi tế nhị (<em>I hope you don't mind my asking, but...</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Empathy):</strong> Thể hiện sự quan tâm khi người khác kể chuyện (<em>Really? Tell me more! / That sounds amazing!</em>)."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Present Perfect Reduction:</strong> Âm <code>have</code> đọc rút gọn thành <code>/v/</code> (<em>I've been</em>); còn <code>has</code> rút gọn thành <code>/z/</code> (<em>She's visited</em>), <code>/s/</code> sau âm vô thanh (<em>Pat's gone, It's rained</em>), hoặc <code>/əz/</code> sau âm xuýt."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Avoiding Run-on Sentences:</strong> Sửa câu chạy dài bằng 2 cách: (a) tách bằng dấu chấm (<code>.</code>) thành 2 câu, hoặc (b) nối bằng liên từ đẳng lập (<code>and / but</code>). Tuyệt đối không nối 2 mệnh đề độc lập chỉ bằng dấu phẩy (Comma Splice)."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "Quá khứ đơn vs. Hiện tại hoàn thành: Đã đóng khung hay còn nối tới hôm nay?",
+      "subtitle": "Đừng chỉ dò từ khóa — hãy nhìn xem hành động đã \"khép sổ\" ở một mốc quá khứ hay vẫn còn sợi dây trải nghiệm kéo tới hiện tại.",
+      "columns": [
+        "Tiêu chí",
+        "Quá khứ đơn (Simple Past)",
+        "Hiện tại hoàn thành (Present Perfect)"
+      ],
+      "rows": [
+        {
+          "label": "Bản chất tư duy",
+          "left": "<strong>Đã xảy ra & khép sổ</strong> tại một mốc thời gian xác định trong quá khứ",
+          "right": "<strong>Trải nghiệm sống / Kết quả</strong> còn nối dài tới hiện tại (không cần mốc cụ thể)"
+        },
+        {
+          "label": "Mẹo hình dung",
+          "left": "Chấm một điểm <strong>[●]</strong> cố định trên lịch cũ (<em>last year, yesterday, in 2022</em>)",
+          "right": "Sợi dây <strong>[●———→ Hôm nay]</strong> tính từ quá khứ đến ngay giây phút đang nói"
+        },
+        {
+          "label": "Tự suy ra câu",
+          "left": "Kể chi tiết khi nào / ở đâu: <em>I <strong>went</strong> to Japan two years ago.</em>",
+          "right": "Hỏi/kể trải nghiệm (mấy lần, từng chưa): <em>I <strong>have been</strong> to Japan twice.</em>"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao đuôi -ing là nguyên nhân, còn đuôi -ed là cảm xúc?",
+        "points": [
+          "Đuôi <code>-ing</code> mang tính <strong>chủ động phát ra tác động</strong> (<em>The hike was <strong>tiring</strong></em> = chuyến leo núi gây ra sự mệt mỏi).",
+          "Đuôi <code>-ed</code> mang tính <strong>bị tác động / tiếp nhận cảm xúc</strong> (<em>Zack was <strong>tired</strong></em> = Zack nhận lấy cảm giác mệt đó). Vì vậy chỉ người/sinh vật có cảm xúc mới dùng <code>-ed</code> cho trạng thái tinh thần."
+        ]
+      },
+      "exceptions": {
+        "title": "Ngoại lệ ★ hay ra thi (tránh bẫy mất điểm oan)",
+        "text": "<strong>★ Yes, I have.</strong> (tuyệt đối KHÔNG viết tắt ✗ <em>Yes, I've.</em>) • <strong>★ have been to</strong> (đã đi và đã về — trải nghiệm) ≠ <strong>have gone to</strong> (đã đi và hiện vẫn ở đó) • Cấm phủ định kép ✗ <em>haven't never</em>."
+      }
+    }
+  },
+  {
+    "unit": 3,
+    "code": "Unit 3",
+    "title": "Talking about Movies",
+    "subtitle": "Present Perfect (for/since & câu hỏi Wh-) • Would rather vs. Would like • Paragraphs & Topic Sentences",
+    "quickFormulas": [
+      "have/has + V3 + for (khoảng thời gian) / since (mốc thời gian / S + V2)",
+      "would rather ('d rather) + V-bare | Phủ định: 'd rather NOT + V-bare",
+      "would like ('d like) + TO-V ≠ would rather + V-bare"
+    ],
+    "traps": [
+      "Bẫy would rather vs. would like : ✓ I'd rather WATCH (✗ to watch) ↔ ✓ I'd like TO WATCH (✗ watch).",
+      "Phủ định đặt 'not' ngay sau 'rather': ✓ I'd rather not see a horror film | ✗ I wouldn't rather see / Do they rather...",
+      "Câu hỏi Wh- với 'Who' làm chủ ngữ KHÔNG đảo ngữ: ✓ Who has won the most Oscars? (≠ Who have they given awards to?).",
+      "Mệnh đề sau 'since' chia Quá khứ đơn (since I was eight years old), mệnh đề chính chia Hiện tại hoàn thành."
+    ],
+    "grammar": [
+      {
+        "heading": "1. Hiện tại hoàn thành với for/since & Câu hỏi thông tin",
+        "formula": "Wh- + have/has + S + V3/ed?  |  Who (chủ ngữ) + has + V3/ed? (không đảo ngữ)",
+        "points": [
+          "Động từ thường dùng với <code>for / since</code>: nhóm <strong>stative verbs (động từ trạng thái)</strong> (be, know, need, like, dislike, love, have, see, want) và <code>work, live, study, teach</code>.",
+          "Ví dụ câu hỏi: <em>How many Almodóvar films <span class='hl-yellow'>have you seen</span>?</em> / <em><span class='hl-green'>Who has received</span> the most Oscar awards?</em>",
+          "Khác nhau: <code>for</code> + khoảng thời gian (<em>for two weeks, for a long time</em>) ↔ <code>since</code> + mốc thời gian (<em>since 2015, since I was eight</em>)."
+        ]
+      },
+      {
+        "heading": "2. Bảng phân biệt cách diễn đạt sở thích & ưu tiên",
+        "formula": "like/want + N  |  would like + N / to-V  |  would rather + V-bare (than + V-bare)",
+        "points": [
+          "So sánh 2 lựa chọn: <em>I'd rather <span class='hl-green'>stream</span> a movie <span class='hl-yellow'>than</span> <span class='hl-green'>watch</span> TV.</em>",
+          "Câu hỏi với would rather: <em><span class='hl-yellow'>Would</span> you <span class='hl-yellow'>rather</span> see an action film or a drama?</em> (KHÔNG dùng Do/Does)."
+        ],
+        "table": {
+          "headers": [
+            "Cấu trúc",
+            "Công thức chuẩn",
+            "Chức năng & Ví dụ"
+          ],
+          "rows": [
+            [
+              "like / want",
+              "S + like/want + N (hoặc to-V)",
+              "Sở thích, mong muốn chung (They like comedies. She wants a ticket.)"
+            ],
+            [
+              "would like ('d like)",
+              "S + would like + N / TO-V",
+              "Đề nghị / yêu cầu lịch sự (I'd like to stream a movie. ✗ would like stream)"
+            ],
+            [
+              "would rather ('d rather)",
+              "S + would rather + V-bare",
+              "Ưu tiên chọn hành động (We'd rather get tickets for the late show. ✗ to get)"
+            ],
+            [
+              "would rather not",
+              "S + would rather NOT + V-bare",
+              "Phủ định ưu tiên (I'd rather not see a horror film.)"
+            ]
+          ]
+        }
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Xin lỗi & lý do đến muộn (<em>Sorry I'm late. I overslept / got stuck in traffic / missed the bus</em>) • Mời trả tiền (<em>The tickets are on me / My treat</em>) • Từ chối lịch sự (<em>That's really not necessary</em>) • Khăng khăng (<em>I insist!</em>) • Đồng ý kế hoạch (<em>That works for me</em>) • Phản đối nhẹ nhàng (<em>No offense, but...</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Communication):</strong> Đề nghị người nghe giải thích rõ thêm (<em>Could you elaborate on that? / What do you mean?</em>)."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Reduction of /h/:</strong> Trong giao tiếp tự nhiên, âm <code>/h/</code> ở các đại từ/trợ động từ không nhấn (<em>him, her, has, have</em>) thường được đọc lướt."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Paragraphs & Topic Sentences:</strong> Mỗi đoạn văn gồm 1 chủ đề, mở đầu bằng <strong>Topic Sentence</strong> tóm tắt ý chính (các câu sau cung cấp dẫn chứng/chi tiết hỗ trợ) và thụt lề đầu dòng (indent) khi sang đoạn mới."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "For vs. Since & Would like vs. Would rather",
+      "subtitle": "Nhớ đúng hình ảnh \"đo độ dài vs. cắm mốc\" và \"lịch sự muốn vs. cân đo lựa chọn\" là xử đẹp toàn bộ ngữ pháp Unit 3.",
+      "columns": [
+        "Tiêu chí",
+        "For / Would like",
+        "Since / Would rather"
+      ],
+      "rows": [
+        {
+          "label": "For vs. Since",
+          "left": "<code>FOR</code> + <strong>Khoảng thời gian</strong> (đo độ dài sợi dây: <em>for 5 years, for two weeks</em>)",
+          "right": "<code>SINCE</code> + <strong>Mốc bắt đầu</strong> (cắm chiếc đinh khởi điểm: <em>since 2018, since I was eight</em>)"
+        },
+        {
+          "label": "Sở thích & Ưu tiên",
+          "left": "<code>would like + TO-V</code>: <strong>Đề nghị / Mong muốn lịch sự</strong> (giống <em>want to</em>)",
+          "right": "<code>would rather + V-bare</code>: <strong>Ưu tiên chọn A hơn B</strong> (bản chất là trợ động từ khuyết thiếu → không có <code>to</code>)"
+        },
+        {
+          "label": "Tự suy ra câu",
+          "left": "<em>I'd like <strong>to stream</strong> a comedy tonight.</em>",
+          "right": "<em>I'd rather <strong>stay</strong> home than go out. / I'd rather <strong>not see</strong> horror.</em>"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao câu hỏi 'Who has won...' không đảo ngữ như 'What have you seen...'?",
+        "points": [
+          "Khi <code>Who</code> đóng vai <strong>Chủ ngữ</strong> (người thực hiện hành động), câu giữ nguyên trật tự xuôi <code>Who + has + V3</code> (<em>Who has won the most Oscars?</em>).",
+          "Chỉ khi <code>Who / What / How many</code> hỏi về <strong>Tân ngữ</strong> thì mới đảo <code>have/has</code> lên trước chủ ngữ (<em>How many films have you seen?</em>)."
+        ]
+      },
+      "exceptions": {
+        "title": "Ngoại lệ ★ hay ra thi ở Unit 3",
+        "text": "Phủ định đặt <code>not</code> ngay sau <code>rather</code> (✓ <strong>★ I'd rather not see</strong> | ✗ <em>I wouldn't rather see</em>) • Mệnh đề sau <code>since</code> luôn chia <strong>Quá khứ đơn</strong> (<em>since I was eight</em>)."
+      }
+    }
+  },
+  {
+    "unit": 4,
+    "code": "Unit 4",
+    "title": "Away from Home (Staying in Hotels)",
+    "subtitle": "Tương lai Will vs. Be going to • Can/Should/Have to tương lai • Câu điều kiện Hiện tại & Tương lai • Tránh Fragment",
+    "quickFormulas": [
+      "Will (bộc phát/sẵn lòng/dự đoán) ↔ Be going to (kế hoạch đã định)",
+      "Không ghép 2 modal: ✓ won't be able to (✗ won't can) • Nghĩa vụ: will have to + V",
+      "Real Conditional: Factual (If + V1, V1) | Future (If + V1, will/be going to + V)"
+    ],
+    "traps": [
+      "TUYỆT ĐỐI KHÔNG dùng 'will' hay 'be going to' trong mệnh đề If: ✓ If you check your voicemail, you'll hear it | ✗ If you will check / If you're going to check.",
+      "KHÔNG ghép 2 động từ khuyết thiếu: ✓ I won't be able to come | ✗ I won't can come.",
+      "Câu trả lời ngắn khẳng định với 'will' KHÔNG viết tắt: ✓ Yes, I will. | ✗ Yes, I'll.",
+      "Không dùng phủ định sau Unless (✓ Unless you hurry = If you don't hurry) và nhớ dấu phẩy khi mệnh đề If/Because đứng đầu câu.",
+      "Lỗi Sentence Fragment (Writing Handbook): Không tách mệnh đề 'Because... / Since...' thành câu đứng riêng (✗ I stayed in a hotel. Because it was near the beach.).",
+      "Phát âm 'suite' là /swiːt/ (đồng âm sweet), KHÔNG đọc /suːt/."
+    ],
+    "grammar": [
+      {
+        "heading": "1. Tương lai với Will, Be going to & Can / Should / Have to",
+        "formula": "Kế hoạch đã có → be going to  |  Quyết định ngay lúc nói / Sẵn lòng → will  |  Tương lai khả năng → won't be able to",
+        "points": [
+          "<strong>Dự đoán:</strong> Cả <code>will</code> và <code>be going to</code> đều dùng được (<em>It'll rain tomorrow = It's going to rain tomorrow</em>); khi có bằng chứng rõ ở hiện tại ưu tiên <code>be going to</code>.",
+          "<strong>Sẵn lòng (Willingness):</strong> Dùng <code>will / won't</code> (<em>I'll pay for the airport shuttle, but I won't pay for the Wi-Fi.</em>).",
+          "<strong>Cách diễn đạt tương lai khác:</strong> Present Continuous cho lịch hẹn (<em>They're meeting at noon</em>); Simple Present cho lịch trình cố định (<em>Our flight leaves in an hour</em>).",
+          "<strong>Nghĩa vụ & Khả năng tương lai:</strong> <code>will / won't have to + V</code> (<em>I'll have to leave at 11:00</em>); <code>can</code> dùng độc lập cho khả năng tương lai; <code>should</code> dùng độc lập cho lời khuyên; khi cần <code>will</code> + khả năng đổi thành <code>will / won't be able to</code>."
+        ]
+      },
+      {
+        "heading": "2. Câu điều kiện có thực: Hiện tại (Type 0) & Tương lai (Type 1)",
+        "formula": "Sự thật (Present Real): If/When + S + V1, S + V1  |  Tương lai (Future Real): If + S + V1, S + will/be going to + V",
+        "points": [
+          "<strong>Present Real Conditional (sự thật hiển nhiên/khoa học):</strong> <em>If (When/Whenever) you heat water to 100°C, it boils.</em> / <em>If you reserve a suite, you get a living room.</em>",
+          "<strong>Future Real Conditional (điều kiện tương lai):</strong> <em>If the business center is open, I'll print the programs.</em>",
+          "<strong>Unless = If ... not:</strong> <em>Unless you hurry, you will miss the shuttle bus.</em>"
+        ]
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Làm dịu tin không vui (<em>I'm sorry...</em>) • Hỏi cần thêm gì không (<em>Is that all?</em>) • Khi trao đồ (<em>Here you go.</em>) • Chuyển sang ý mới (<em>By the way,...</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Decision-making):</strong> Đưa ra góc nhìn mới hoặc thông tin đối lập khi chọn chỗ ở."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Contractions with 'will':</strong> <code>I'll /aɪl/, you'll /juːl/, he'll /hiːl/, she'll /ʃiːl/, we'll /wiːl/, they'll /ðeɪl/</code> (luôn dùng dạng đầy đủ trong câu trả lời ngắn khẳng định: <em>Yes, I will.</em>)."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Avoiding Sentence Fragments with because / since:</strong> Mệnh đề bắt đầu bằng <code>because / since</code> là mệnh đề phụ thuộc, KHÔNG thể đứng một mình. Phải nối vào mệnh đề chính (dùng dấu phẩy nếu đứng đầu câu)."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "Will vs. Be going to & Bản chất Câu điều kiện có thực",
+      "subtitle": "Phân biệt tương lai nằm ở thời điểm ra quyết định: \"vừa nảy ra ngay lúc nói\" hay \"đã lên kế hoạch từ trước\".",
+      "columns": [
+        "Tiêu chí",
+        "Will ('ll + V-bare)",
+        "Be going to (+ V-bare)"
+      ],
+      "rows": [
+        {
+          "label": "Bản chất tư duy",
+          "left": "<strong>Quyết định tức thì / Sẵn lòng</strong> ngay khoảnh khắc đang nói",
+          "right": "<strong>Kế hoạch đã chuẩn bị trước</strong> hoặc dự đoán có bằng chứng rõ rệt trước mắt"
+        },
+        {
+          "label": "Mẹo hình dung",
+          "left": "Phản xạ ngay lập tức: \"Để tôi gọi lễ tân giúp bạn ngay!\" (<em>I'll call right away</em>)",
+          "right": "Đã ghi vào lịch trình từ hôm qua: \"Chúng tôi định ở resort.\" (<em>We're going to stay...</em>)"
+        },
+        {
+          "label": "Điều kiện có thực",
+          "left": "<strong>Type 0 (Sự thật):</strong> <code>If/When + V1, V1</code> (luôn luôn đúng)",
+          "right": "<strong>Type 1 (Tương lai):</strong> <code>If + V1, will/be going to + V</code> (có thể xảy ra)"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao mệnh đề 'If' TUYỆT ĐỐI KHÔNG dùng 'will / be going to'?",
+        "points": [
+          "Trong tư duy tiếng Anh, mệnh đề <code>If</code> đóng vai trò <strong>đặt ra điều kiện nền giả sử đã có mặt</strong> (nên chia Hiện tại đơn <code>V1</code>), còn mệnh đề chính mới nêu <strong>kết quả tương lai</strong> (<code>will</code>).",
+          "Ví dụ: ✓ <em>If you <strong>check</strong> your voicemail, you'll hear it.</em> (✗ <em>If you will check...</em>)."
+        ]
+      },
+      "exceptions": {
+        "title": "Ngoại lệ ★ hay ra thi ở Unit 4",
+        "text": "<strong>★ Cấm ghép 2 modal:</strong> dùng <code>won't be able to</code> (✗ <em>won't can</em>) • <strong>★ Trả lời ngắn:</strong> ✓ <em>Yes, I will.</em> (✗ <em>Yes, I'll.</em>) • <strong>★ Cấm tách Fragment:</strong> mệnh đề <code>because / since</code> không bao giờ đứng lẻ 1 mình."
+      }
+    }
+  },
+  {
+    "unit": 5,
+    "code": "Unit 5",
+    "title": "Looking Good",
+    "subtitle": "Lượng từ (some/any/many/much/too/enough/fewer/less) • Đại từ bất định • Formal Letter • Teens Anonymous",
+    "quickFormulas": [
+      "Đếm được: many / too many / fewer | Không đếm được: much / too much / less | Cả 2: some, any, a lot of, enough",
+      "Đại từ bất định: LUÔN chia động từ SỐ ÍT + Tính từ đứng SAU (something nice)",
+      "Cấm phủ định kép: didn't see ANYONE (= saw NO ONE) | isn't ANYTHING (= is NOTHING)"
+    ],
+    "traps": [
+      "BẪY PHỦ ĐỊNH KÉP với No-/Nothing: ✓ I didn't speak to anyone / There's nothing to watch | ✗ didn't speak to no one / isn't nothing.",
+      "Chia động từ SỐ ÍT cho mọi đại từ bất định: ✓ Everyone IS here. / Nothing WAS missing.",
+      "Vị trí tính từ: đứng SAU đại từ bất định (✓ something nice, anything interesting | ✗ nice something).",
+      "Phân biệt Salon: Khách hàng dùng GET (get a haircut/manicure/pedicure), nhân viên dùng GIVE (give a massage/manicure).",
+      "Đơn vị đong đếm (Containers): a BAR of soap • a TUBE of toothpaste/lipstick/sunscreen • a BOTTLE of shampoo/aftershave/deodorant • a CAN of hairspray/shaving cream."
+    ],
+    "grammar": [
+      {
+        "heading": "1. Hệ thống Lượng từ & Danh từ Đếm được / Không đếm được",
+        "formula": "Tools (dụng cụ) = Đếm được (comb, brush, razor, nail clipper)  |  Products (kem/lỏng) = Không đếm được (soap, shampoo, toothpaste, lotion)",
+        "points": [
+          "<strong>too many / too much:</strong> dư thừa quá mức (<em>too many choices / too much sugar</em>).",
+          "<strong>enough / not enough:</strong> đủ / không đủ — dùng cho CẢ 2 loại danh từ, đứng TRƯỚC danh từ (<em>enough towels / enough sunscreen</em>).",
+          "<strong>fewer vs. less:</strong> so sánh ít hơn (<em>fewer brands of nail polish</em> ↔ <em>less makeup / less sugar</em>)."
+        ],
+        "table": {
+          "headers": [
+            "Lượng từ",
+            "Danh từ đi kèm",
+            "Cách dùng & Ví dụ"
+          ],
+          "rows": [
+            [
+              "some",
+              "Đếm được số nhiều & Không đếm được",
+              "Khẳng định & câu hỏi lời mời/yêu cầu (Would you like some sunscreen?)"
+            ],
+            [
+              "any",
+              "Đếm được số nhiều & Không đếm được",
+              "Phủ định & câu hỏi (I don't want any sunscreen / any nail files.)"
+            ],
+            [
+              "a lot of / lots of",
+              "Cả 2 loại danh từ",
+              "Dùng được trong khẳng định, phủ định và câu hỏi"
+            ],
+            [
+              "many / much",
+              "many (+ đếm được) / much (+ không đếm được)",
+              "Chủ yếu trong câu phủ định & câu hỏi (doesn't have much toothpaste)"
+            ],
+            [
+              "too many / too much / enough",
+              "too many (C) • too much (U) • enough (C & U)",
+              "Quá nhiều / Vừa đủ (too many customers / too much time / enough soap)"
+            ],
+            [
+              "fewer / less",
+              "fewer (+ đếm được) / less (+ không đếm được)",
+              "So sánh ít hơn (fewer amenities / less free time)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "2. Bảng Đại từ bất định (Indefinite Pronouns — Người, Vật & Nơi chốn)",
+        "formula": "Someone / Everyone / Nothing + V(số ít)  |  Indefinite Pronoun + Adj (something interesting)",
+        "points": [
+          "Khẳng định dùng <code>some- / no- / every-</code>; Phủ định BẮT BUỘC dùng <code>any-</code> (<em>There isn't anything = There's nothing</em>)."
+        ],
+        "table": {
+          "headers": [
+            "Nhóm",
+            "Khẳng định (Some-)",
+            "Phủ định / Hỏi (Any-)",
+            "Phủ định tuyệt đối (No-)",
+            "Toàn bộ (Every-)"
+          ],
+          "rows": [
+            [
+              "Chỉ người",
+              "someone / somebody",
+              "anyone / anybody",
+              "no one / nobody",
+              "everyone / everybody"
+            ],
+            [
+              "Chỉ vật",
+              "something",
+              "anything",
+              "nothing",
+              "everything"
+            ],
+            [
+              "Nơi chốn",
+              "somewhere",
+              "anywhere",
+              "nowhere",
+              "everywhere"
+            ]
+          ]
+        }
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Gọi nhân viên bán hàng (<em>Excuse me</em>) • Chia sẻ sự bất tiện (<em>Oh, I'm sorry</em>) • Sẵn lòng giúp (<em>No problem</em>) • Cảm kích (<em>I appreciate it</em>) • Đề xuất giờ hẹn (<em>..., if possible</em>) • Nhờ chờ kiểm tra (<em>Let me check</em>) • Từ chối giờ gợi ý (<em>That won't work</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Collaboration):</strong> Phản hồi khi được hỏi ý kiến đóng góp (<em>Personally,... / In my experience,... / In my view,...</em>)."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Unstressed Vowels (/ə/):</strong> Nguyên âm ở âm tiết không nhấn thường đọc nhẹ thành schwa <code>/ə/</code>: <em>m<strong>a</strong>ssage /məˈsɑːʒ/ (US), faci<strong>a</strong>l /ˈfeɪ.ʃəl/, deod<strong>o</strong>r<strong>a</strong>nt /diˈoʊ.dər.ənt/</em>."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Formal Letter (6 yếu tố):</strong> (1) Thông tin liên hệ người gửi → (2) Ngày tháng → (3) Tên/chức vụ/địa chỉ người nhận → (4) Lời chào (<em>Dear Mr. Clark:</em> / <em>Dear Sir / Madam:</em> / <em>To whom it may concern:</em> — dùng dấu hai chấm <code>:</code> trong thư trang trọng!) → (5) Nội dung → (6) Kết thư (<em>Sincerely, / Best regards, / Cordially,</em>) + Chữ ký tay trên Họ tên đầy đủ."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "Đếm được vs. Không đếm được & Tư duy Đại từ bất định",
+      "subtitle": "Trong chủ đề Chăm sóc cá nhân (Unit 5), chỉ cần tách \"Dụng cụ cầm từng cái\" và \"Chất lỏng/kem\" là chia đúng 100% lượng từ.",
+      "columns": [
+        "Tiêu chí",
+        "Danh từ Đếm được số nhiều (C)",
+        "Danh từ Không đếm được (U)"
+      ],
+      "rows": [
+        {
+          "label": "Bản chất tư duy",
+          "left": "<strong>Dụng cụ tách rời từng món</strong> đếm 1–2–3 được (<em>comb, brush, razor, nail clipper</em>)",
+          "right": "<strong>Chất lỏng, kem, bột, khái niệm</strong> không đếm từng cái (<em>soap, shampoo, toothpaste, lotion</em>)"
+        },
+        {
+          "label": "Lượng từ đi kèm",
+          "left": "<code>many / a few / too many / fewer</code>",
+          "right": "<code>much / a little / too much / less</code>"
+        },
+        {
+          "label": "Dùng chung cả 2",
+          "left": "<code>some</code> (khẳng định & lời mời) • <code>any</code> (phủ định & hỏi)",
+          "right": "<code>a lot of / lots of</code> • <code>enough</code> (đứng TRƯỚC danh từ: <em>enough soap</em>)"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao Đại từ bất định (everyone, something...) luôn chia SỐ ÍT và tính từ đứng SAU?",
+        "points": [
+          "Mọi đại từ kết thúc bằng <code>-one, -body, -thing</code> đều mang gốc <strong>số ít</strong> (<em>every + ONE = từng người một</em>) → động từ luôn chia số ít (<em>Everyone <strong>is</strong> here. Nothing <strong>was</strong> missing.</em>).",
+          "Bản thân từ đã chứa sẵn danh từ (<code>thing / one</code>) dính liền bên trong nên tính từ không thể chen vào giữa mà bắt buộc đứng <strong>SAU</strong> (✓ <em>something <strong>nice</strong></em> | ✗ <em>nice something</em>)."
+        ]
+      },
+      "exceptions": {
+        "title": "Ngoại lệ ★ hay ra thi ở Unit 5",
+        "text": "<strong>★ Cấm phủ định kép:</strong> ✓ <em>didn't see <strong>anyone</strong></em> = <em>saw <strong>no one</strong></em> (✗ <em>didn't see no one</em>) • <strong>★ Lời mời lịch sự dùng SOME trong câu hỏi:</strong> <em>Would you like <strong>some</strong> sunscreen?</em> • <strong>★ Salon:</strong> Khách <code>get</code>, thợ <code>give</code>."
+      }
+    }
+  },
+  {
+    "unit": 6,
+    "code": "Unit 6",
+    "title": "Eating Well",
+    "subtitle": "Negative Yes/No Questions • Used to / Be & Get used to / Would • Subordinating Conjunctions • The Ideal Diet?",
+    "quickFormulas": [
+      "used to + V-bare (thói quen cũ) | didn't use to + V-bare (BỎ -d)",
+      "be / get used to + N / V-ing (đã/đang quen với — LUÔN GIỮ -d)",
+      "would + V-bare (CHỈ dùng với động từ hành động lặp lại, KHÔNG dùng stative verbs)"
+    ],
+    "traps": [
+      "BẪY BỎ -d ở used to: ✓ didn't use to eat / Did you use to eat? | ✗ didn't used to. Ngược lại, be/get used to LUÔN GIỮ -d (✓ wasn't used to / Is she used to? | ✗ get use to).",
+      "BẪY would với động từ trạng thái (be, have, live, love, hate, like): ✓ I used to have a bicycle | ✗ I would have a bicycle / There would be.",
+      "Câu hỏi Yes/No phủ định: Trả lời Yes = sự việc ĐÚNG, No = sự việc SAI (giống hệt câu hỏi khẳng định).",
+      "Phát âm: 'used to' và 'use to' đều đọc giống nhau là /ˈjuːs.tə/ (âm /d/ câm)."
+    ],
+    "grammar": [
+      {
+        "heading": "1. Câu hỏi Yes/No phủ định (Negative Yes/No Questions & Short Answers)",
+        "formula": "Isn't / Aren't / Don't / Doesn't / Didn't / Hasn't + S + ...? → Trả lời theo SỰ THẬT",
+        "points": [
+          "<strong>1. Xác nhận thông tin nghĩ là đúng:</strong> <em><span class='hl-yellow'>Isn't</span> Ruby a big meat eater? — Yes, she is.</em>",
+          "<strong>2. Khuyến khích đồng tình:</strong> <em><span class='hl-yellow'>Don't</span> you love seafood? — Yes, I totally do.</em>",
+          "<strong>3. Bày tỏ sự ngạc nhiên:</strong> <em><span class='hl-yellow'>Hasn't</span> he tried the tofu? — No, it doesn't agree with him.</em>",
+          "<strong>Quy tắc trả lời ngắn :</strong> Giống hệt câu hỏi khẳng định — nếu Kate KHÔNG phải người ăn chay: <em>Isn't Kate a vegetarian? — <span class='hl-rose'>No, she isn't.</span></em>"
+        ]
+      },
+      {
+        "heading": "2. Phân biệt Used to vs. Be/Get used to vs. Would",
+        "formula": "Quá khứ không còn → used to + V  |  Quen hiện tại → be/get used to + N/V-ing  |  Lặp lại quá khứ → would + V (action only)",
+        "points": [
+          "Sau <span class='hl-sky'>be/get used to</span>, chữ 'to' là giới từ → theo sau là <strong>Danh từ hoặc V-ing</strong> (<em>get used to getting up at 6:00</em>)."
+        ],
+        "table": {
+          "headers": [
+            "Cấu trúc",
+            "Công thức",
+            "Ý nghĩa & Ví dụ"
+          ],
+          "rows": [
+            [
+              "used to",
+              "used to + V / didn't use to + V / Did S use to + V?",
+              "Thói quen hoặc trạng thái quá khứ nay không còn (She didn't use to eat meat.)"
+            ],
+            [
+              "be used to",
+              "be (not) used to + N / V-ing",
+              "Đã quen với hiện tại (He wasn't used to the cold weather.)"
+            ],
+            [
+              "get used to",
+              "get used to + N / V-ing",
+              "Trở nên quen dần với (She got used to driving on the left.)"
+            ],
+            [
+              "would",
+              "would + V-bare (CHỈ động từ hành động)",
+              "Hành động lặp lại trong quá khứ (We would go swimming in summer. ✗ would have/be/live)"
+            ]
+          ]
+        }
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Mời ăn tự nhiên (<em>Please help yourself.</em>) • Từ chối đồ ăn lịch sự (<em>Thanks, but I'll pass on... / Coffee doesn't agree with me. / I don't care for...</em>) • Trấn an người xin lỗi (<em>No worries / It's OK / Not a problem</em>) • Ngạc nhiên (<em>No way!</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Communication):</strong> Xin làm rõ hoặc nhắc lại khi chưa nghe rõ (<em>I'm sorry? / Sorry, what was that? / I didn't catch that.</em>)."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Sound Reduction:</strong> <code>use to / used to</code> đều đọc rút gọn thành <code>/ˈjuːs.tə/</code>."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Subordinating Conjunctions:</strong> Nối mệnh đề phụ thuộc với mệnh đề chính: Lý do (<code>because, since</code>), Điều kiện (<code>if, unless</code>), Tương phản (<code>although, even though, though</code>). Nếu mệnh đề phụ thuộc đứng đầu câu, đặt dấu phẩy sau nó."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "Used to vs. Be/Get used to vs. Would — Đừng để chữ 'used' đánh lừa!",
+      "subtitle": "Điểm mấu chốt nằm ở chữ \"to\": 1 bên là động từ nguyên mẫu (to-V), bên kia là giới từ \"quen với cái gì\" (to + N/V-ing).",
+      "columns": [
+        "Tiêu chí",
+        "used to + V-bare / would + V-bare",
+        "be / get used to + N / V-ing"
+      ],
+      "rows": [
+        {
+          "label": "Bản chất tư duy",
+          "left": "<strong>Chuyện quá khứ</strong> (trước đây từng làm/từng có, <strong>nay không còn nữa</strong>)",
+          "right": "<strong>Mức độ quen thuộc</strong> ở hiện tại (<code>be used to</code> = đã quen | <code>get used to</code> = đang quen dần)"
+        },
+        {
+          "label": "Mẹo hình dung",
+          "left": "<code>used</code> là <strong>động từ Quá khứ đơn</strong> → mượn <code>didn't / Did</code> phải trả về nguyên mẫu <code>use to</code>",
+          "right": "<code>used</code> là <strong>Tính từ (= quen)</strong>, <code>to</code> là <strong>Giới từ</strong> → luôn giữ <code>-d</code> và đi với <code>N / V-ing</code>"
+        },
+        {
+          "label": "Tự suy ra câu",
+          "left": "<em>She <strong>didn't use to eat</strong> meat. / We <strong>would swim</strong> every summer.</em>",
+          "right": "<em>She <strong>wasn't used to waking</strong> up early. / He <strong>got used to</strong> spicy food.</em>"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao trả lời Câu hỏi Phủ định (Don't you...? / Isn't she...?) chỉ nhìn vào SỰ THẬT?",
+        "points": [
+          "Tiếng Việt hay trả lời theo cảm xúc \"Ừ, đúng là tôi không thích\", nhưng tiếng Anh <strong>chỉ căn cứ vào sự thật khách quan</strong>:",
+          "Sự thật là <strong>CÓ</strong> → <code>Yes, I do / Yes, she is</code>. Sự thật là <strong>KHÔNG</strong> → <code>No, I don't / No, she isn't</code> (không phụ thuộc câu hỏi có chữ <em>not</em> hay không)."
+        ]
+      },
+      "exceptions": {
+        "title": "Ngoại lệ ★ hay ra thi ở Unit 6",
+        "text": "<strong>★ Would</strong> CHỈ dùng cho <em>động từ hành động lặp lại</em>, CẤM dùng cho động từ trạng thái (<code>be, have, live, love, hate</code>) → ✓ <em>used to live</em> (✗ <em>would live</em>) • <strong>★ used to / use to</strong> đều phát âm <code>/ˈjuːs.tə/</code>."
+      }
+    }
+  },
+  {
+    "unit": 7,
+    "code": "Unit 7",
+    "title": "Driving Around",
+    "subtitle": "Present Perfect Continuous • Past Continuous (when/while) • Separable Phrasal Verbs • Connectors (and/furthermore/therefore)",
+    "quickFormulas": [
+      "Present Perfect Continuous: have/has + been + V-ing (KHÔNG dùng stative verbs)",
+      "Past Continuous (was/were + V-ing) + WHEN + Past Simple (V2/ed) | WHILE + Past Cont.",
+      "Separable Phrasal Verb + Đại từ (it/them): BẮT BUỘC đặt giữa (drop it OFF)"
+    ],
+    "traps": [
+      "BẪY ĐẠI TỪ trong Phrasal Verbs: ✓ I'll drop it off / pick them up / fill it up | ✗ drop off it / pick up them. Trọng âm rơi vào tiểu từ khi tách (pick it UP, drop them OFF).",
+      "BẪY Stative Verbs ở Present Perfect Continuous: be, have, want, need, like, know, believe, love, hate → phải dùng Hiện tại hoàn thành đơn (✓ He has needed a car | ✗ has been needing).",
+      "Ngoại lệ: work, live, teach dùng cả Hiện tại hoàn thành đơn & tiếp diễn với for/since đều tương đương nghĩa.",
+      "Câu hỏi với Who làm chủ ngữ KHÔNG đảo ngữ: ✓ Who has been working with you? / Who was driving the minivan?"
+    ],
+    "grammar": [
+      {
+        "heading": "1. Hiện tại hoàn thành tiếp diễn & Câu hỏi",
+        "formula": "Khẳng định: S + have/has + been + V-ing  |  Hỏi: (Wh-) + have/has + S + been + V-ing?",
+        "points": [
+          "Nhấn mạnh quá trình liên tục từ quá khứ đến hiện tại: <em>She<span class='hl-yellow'>'s been looking</span> for a convertible for a month.</em>",
+          "Câu hỏi thông tin: <em>How long <span class='hl-yellow'>have you been studying</span> English?</em> / <em><span class='hl-green'>Who has been teaching</span> you to drive?</em> (Who chủ ngữ không đảo ngữ).",
+          "Động từ trạng thái (stative verbs) KHÔNG chia tiếp diễn: <em>I<span class='hl-green'>'ve been</span> in this car for three hours!</em>"
+        ]
+      },
+      {
+        "heading": "2. Quá khứ tiếp diễn (Past Continuous) kết hợp Quá khứ đơn (when / while)",
+        "formula": "Đang diễn ra (was/were + V-ing) + WHEN + Xen vào (V2/ed)  |  Song song: WHILE + was/were + V-ing, was/were + V-ing",
+        "points": [
+          "Hành động xen vào: <em>It <span class='hl-yellow'>was raining</span> hard when she <span class='hl-green'>sideswiped</span> the other car.</em> / <em>I met my friend while I was working.</em>",
+          "Hai hành động tiếp diễn song song: <em>While she <span class='hl-yellow'>was talking</span> on the phone, the music <span class='hl-yellow'>was playing</span>.</em>"
+        ]
+      },
+      {
+        "heading": "3. Cụm động từ tách được (Separable Phrasal Verbs) & Ôn tập Đại từ",
+        "formula": "Danh từ: drop off the car = drop the car off  |  Đại từ (it/them/one): BẮT BUỘC đặt GIỮA (drop it off)",
+        "points": [
+          "Bộ 5 cụm thuê xe chuẩn Connectivity 2: <strong>pick out</strong> (chọn xe), <strong>fill out</strong> (điền đơn), <strong>pick up</strong> (nhận xe/chìa khóa), <strong>fill up</strong> (đổ đầy xăng), <strong>drop off</strong> (trả xe)."
+        ]
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Bất ngờ (<em>No way!</em>) • Bực bội (<em>I've had it! / That settles it! / Enough is enough.</em>) • Mở đầu thông tin mới (<em>You know,...</em>) • Lo lắng chia sẻ (<em>I'm so sorry. / Are you OK?</em>) • Nhẹ nhõm (<em>Thank goodness! / What a relief!</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Critical Thinking):</strong> Mở rộng ủng hộ luận điểm (<em>And on top of that,... / And what's more,... / Not only that, but... / And besides,...</em>)."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Stress in Phrasal Verbs:</strong> Với danh từ sau: nhấn nhẹ bình thường (<em>pick up my CAR</em>); khi tách đại từ ở giữa, trọng âm rơi mạnh vào tiểu từ (<em>pick it <strong>UP</strong> / drop them <strong>OFF</strong></em>)."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Connecting Words & Sentences:</strong> Dùng <code>and</code> nối từ/mệnh đề (≥ 3 mục dùng dấu phẩy); dùng <code>In addition,</code> / <code>Furthermore,</code> (trang trọng hơn) để bổ sung ý; dùng <code>Therefore,</code> để nêu kết quả — luôn có dấu phẩy ngay sau chúng."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "Quá khứ tiếp diễn (Nền đang chạy) vs. Quá khứ đơn (Sự kiện cắt ngang)",
+      "subtitle": "Hình dung một cảnh phim: hành động dài làm phông nền dùng Tiếp diễn, hành động ngắn xen vào dùng Quá khứ đơn.",
+      "columns": [
+        "Tiêu chí",
+        "Thì Tiếp diễn (V-ing)",
+        "Thì Đơn (V2/ed hoặc HTHT Đơn)"
+      ],
+      "rows": [
+        {
+          "label": "Trong quá khứ (when/while)",
+          "left": "<strong>Phông nền đang diễn ra:</strong> <code>was/were + V-ing</code> (<em>It <strong>was raining</strong> hard...</em>)",
+          "right": "<strong>Hành động ngắn xen ngang:</strong> <code>WHEN + V2/ed</code> (<em>...when she <strong>sideswiped</strong> the car</em>)"
+        },
+        {
+          "label": "Đến hiện tại (for/since)",
+          "left": "<strong>HTHT Tiếp diễn:</strong> <code>have/has been + V-ing</code> nhấn mạnh quá trình liên tục chưa nghỉ",
+          "right": "<strong>HTHT Đơn:</strong> bắt buộc dùng cho <strong>động từ trạng thái</strong> (<em>has needed, have been</em>)"
+        },
+        {
+          "label": "Cụm động từ tách được",
+          "left": "<strong>Danh từ</strong> đứng giữa hay sau đều đúng (<em>drop off the car = drop the car off</em>)",
+          "right": "<strong>Đại từ (it/them)</strong> BẮT BUỘC đặt GIỮA (✓ <em>drop it OFF</em> | ✗ <em>drop off it</em>)"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao đại từ 'it / them' bắt buộc phải chen vào giữa Phrasal Verb?",
+        "points": [
+          "Trong nhịp điệu tiếng Anh, cuối cụm động từ cần mang <strong>trọng âm mạnh</strong>. Đại từ <code>it / them</code> là âm cực nhẹ, không chịu nổi trọng âm ở cuối cụm.",
+          "Vì vậy tiếng Anh đẩy <code>it / them</code> vào giữa để tiểu từ <code>UP / OFF / OUT</code> đứng cuối và nhận trọn trọng âm (<em>pick it <strong>UP</strong>, drop them <strong>OFF</strong></em>)."
+        ]
+      },
+      "exceptions": {
+        "title": "Ngoại lệ ★ hay ra thi ở Unit 7",
+        "text": "<strong>★ Stative verbs</strong> (<code>be, have, want, need, know, believe, love</code>) CẤM chia tiếp diễn (✓ <em>He has needed a car</em> | ✗ <em>has been needing</em>) • Riêng <code>work, live, teach</code> dùng cả Đơn & Tiếp diễn đều tương đương nghĩa."
+      }
+    }
+  },
+  {
+    "unit": 8,
+    "code": "Unit 8",
+    "title": "Doing the Right Thing",
+    "subtitle": "Whose/Which • Đại từ & Sở hữu cách • Điều kiện Loại 2 • Modals đạo đức • Conflicting Ideas",
+    "quickFormulas": [
+      "Đại từ sở hữu: mine, yours, his, hers, ours, theirs (KHÔNG danh từ sau, KHÔNG dấu ')",
+      "Điều kiện Loại 2: If + S + V2/ed (be → WERE), S + would ('d) + V-bare",
+      "don't have to (không cần thiết) ≠ must not (CẤM TUYỆT ĐỐI)"
+    ],
+    "traps": [
+      "3 Lỗi Đại từ sở hữu: ✓ Is this purse yours? (✗ your) • ✓ These gloves are mine (✗ mine gloves) • KHÔNG bao giờ có dấu nháy đơn (✗ your's / her's / their's).",
+      "BẪY Câu điều kiện Loại 2: KHÔNG dùng 'would' trong mệnh đề If (✓ If I knew | ✗ If I would know) và dùng WERE cho mọi ngôi (If I were you).",
+      "Phân biệt: don't have to = không cần thiết (tùy chọn) ≠ must not = cấm tuyệt đối (luật/quy định).",
+      "Sở hữu cách: số ít/tên riêng + 's (Mr. Jameson's), số nhiều đuôi -s chỉ thêm ' (the boys' clothes, the Whites' car), bất quy tắc + 's (the women's room), sở hữu chung + 's vào tên cuối (Rob and Claire's house)."
+    ],
+    "grammar": [
+      {
+        "heading": "1. Whose, Which, Sở hữu cách & Bảng tổng hợp Đại từ",
+        "formula": "Whose + N (hỏi của ai)  |  Which (chọn giữa ≥ 2 vật)  |  Demonstrative: this, that, these, those",
+        "points": [
+          "Sở hữu cách: <em>Mr. Jameson<span class='hl-green'>'s</span> briefcase • the boys<span class='hl-green'>'</span> clothes • the children<span class='hl-green'>'s</span> sweaters • Rob and Claire<span class='hl-green'>'s</span> house</em>."
+        ],
+        "table": {
+          "headers": [
+            "Subject Pronoun",
+            "Object Pronoun",
+            "Possessive Adjective (+ N)",
+            "Possessive Pronoun (đứng độc lập)"
+          ],
+          "rows": [
+            [
+              "I / you / we / they",
+              "me / you / us / them",
+              "my / your / our / their",
+              "mine / yours / ours / theirs"
+            ],
+            [
+              "he / she / it",
+              "him / her / it",
+              "his / her / its",
+              "his / hers / (hiếm dùng its)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "2. Câu điều kiện không có thật ở hiện tại (Unreal Conditional — Loại 2)",
+        "formula": "If + S + V2/ed (be → WERE), S + would ('d) / could + V-bare",
+        "points": [
+          "<em>If I <span class='hl-yellow'>were</span> you, I<span class='hl-green'>'d return</span> the watch.</em> / <em>What <span class='hl-green'>would you do</span> if a cashier <span class='hl-yellow'>undercharged</span> you?</em>"
+        ]
+      },
+      {
+        "heading": "3. Động từ khuyết thiếu diễn đạt Đạo đức & Nghĩa vụ",
+        "formula": "should / ought to < be supposed to < had better < have to / must",
+        "points": [
+          "Lưu ý: Trong tiếng Anh Mỹ, rất ít dùng <code>ought to</code> ở câu phủ định/nghi vấn → đổi sang <code>should / shouldn't</code>.",
+          "<code>have got to</code> dùng nhiều trong văn nói thân mật (<em>I've got to hurry</em>); <code>must</code> trang trọng dùng cho nội quy/luật."
+        ],
+        "table": {
+          "headers": [
+            "Cấu trúc",
+            "Mức độ / Ý nghĩa",
+            "Ví dụ chuẩn"
+          ],
+          "rows": [
+            [
+              "should / ought to + V",
+              "Khuyên nhủ, quan điểm đạo đức (ought to trang trọng hơn)",
+              "You should / ought to return the extra change."
+            ],
+            [
+              "had better ('d better) + V",
+              "Lời khuyên mạnh — có hậu quả xấu nếu không làm",
+              "You'd better tell the waiter, or he'll have to pay."
+            ],
+            [
+              "be supposed to + V",
+              "Được kỳ vọng theo lệ thường / quy tắc (nhẹ hơn must)",
+              "We're supposed to pay at the cashier."
+            ],
+            [
+              "have to / must + V",
+              "Bắt buộc không có lựa chọn khác",
+              "All students must take the final exam."
+            ],
+            [
+              "don't have to vs. must not",
+              "Không cần thiết ≠ Cấm tuyệt đối",
+              "You don't have to reserve. ≠ You must not steal."
+            ]
+          ]
+        }
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Gọi người lớn lịch sự (<em>Sir / Ma'am</em>) • Cảm ơn chân thành (<em>That's so nice of you.</em>) • Đáp lại (<em>Don't mention it / My pleasure / You're welcome</em>) • Báo có sự cố (<em>Uh-oh.</em>) • Đề nghị cùng kiểm tra (<em>Let me have a look.</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Self-management):</strong> Dành thời gian suy nghĩ trước khi trả lời câu hỏi khó (<em>That's a good question... / That's a tough one... / Let me think about that...</em>)."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Blending with 'would you':</strong> <code>would you</code> nối âm <code>/d/ + /j/ → /dʒ/</code> đọc thành <code>/ˈwʊdʒə/</code> (<em>What would you do?</em>)."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Introducing Conflicting Ideas:</strong> Dùng <code>On the one hand,... On the other hand,...</code> (nếu tách 2 đoạn, chỉ cần đặt <em>On the other hand,</em> đầu đoạn 2), cùng <code>even though, although, however</code> để nêu 2 mặt đối lập của vấn đề."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "Điều kiện Loại 2 (Giả định lùi thì) & Thang bậc Modals Đạo đức",
+      "subtitle": "Mỗi khi tiếng Anh muốn nói \"giả sử thôi, không có thật lúc này\", nó lùi 1 bậc thì sang Quá khứ để báo hiệu sự giả định.",
+      "columns": [
+        "Tiêu chí",
+        "Điều kiện Loại 2 (Không có thật hiện tại)",
+        "Thang Modals Đạo đức & Nghĩa vụ"
+      ],
+      "rows": [
+        {
+          "label": "Bản chất tư duy",
+          "left": "<strong>Lùi 1 thì</strong> để tạo khoảng cách với thực tại: <code>If + V2/ed (were)</code> → <code>would/could + V</code>",
+          "right": "Sắp xếp theo <strong>sức nặng nghĩa vụ</strong> từ lời khuyên nhẹ đến bắt buộc/cấm đoán"
+        },
+        {
+          "label": "Mẹo hình dung",
+          "left": "Dùng thì Quá khứ ở mệnh đề <code>If</code> nhưng nghĩa vẫn là <strong>hiện tại / tương lai giả định</strong>",
+          "right": "<code>should / ought to</code> (khuyên) &lt; <code>be supposed to</code> (lệ thường) &lt; <code>had better</code> (có hậu quả xấu) &lt; <code>must / have to</code> (bắt buộc)"
+        },
+        {
+          "label": "Tự suy ra câu",
+          "left": "<em>If I <strong>found</strong> a wallet, I <strong>would return</strong> it. / If I <strong>were</strong> you...</em>",
+          "right": "<em>You'd better tell the truth, or you'll lose their trust.</em>"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao Đại từ sở hữu (mine, yours, hers...) KHÔNG có danh từ phía sau và KHÔNG có dấu nháy đơn?",
+        "points": [
+          "Tính từ sở hữu (<code>my, your, her</code>) chỉ là \"nhãn dán\" nên phải gắn vào danh từ (<em>your purse</em>).",
+          "Đại từ sở hữu (<code>mine, yours, hers, ours, theirs</code>) đã <strong>gói sẵn cả danh từ bên trong</strong> (<em>yours = your purse</em>) nên đứng độc lập và tuyệt đối không thêm dấu <code>'</code> (✗ <em>your's / her's / their's</em>)."
+        ]
+      },
+      "exceptions": {
+        "title": "Ngoại lệ ★ hay ra thi ở Unit 8",
+        "text": "<strong>★ don't have to</strong> (không cần làm — tùy chọn) ≠ <strong>must not</strong> (CẤM TUYỆT ĐỐI) • <strong>★ Cấm 'would' trong mệnh đề If</strong> (✗ <em>If I would know</em>) • <strong>★ If I were you</strong> dùng <code>were</code> cho mọi ngôi."
+      }
+    }
+  },
+  {
+    "unit": 9,
+    "code": "Unit 9",
+    "title": "Enjoying the Arts",
+    "subtitle": "Bị động mọi thì • Nội động từ vs. Ngoại động từ • Cụm phân từ bị động • Supporting Details • Bảo tàng",
+    "quickFormulas": [
+      "Bị động: S + be (chia theo thì) + V3/ed (+ by + tác nhân cụ thể)",
+      "Nội động từ (arrive, happen, die, live, sleep, stay, seem...) KHÔNG có bị động!",
+      "Cụm phân từ cảm xúc: be inspired / influenced / fascinated / moved BY"
+    ],
+    "traps": [
+      "BẪY NỘI ĐỘNG TỪ (Intransitive Verbs — Ngữ pháp mở rộng): KHÔNG bao giờ chia bị động với arrive, come, die, fall, go, happen, laugh, live, rain, seem, sit, sleep, stand, stay, walk <em>(nghĩa 'đi bộ'; lưu ý ngoại động từ 'walk the dog' vẫn chia bị động được)</em> (✗ The drawing was arrived → ✓ The drawing arrived).",
+      "BẪY THIẾU TO BE hoặc QUÊN V3: Luôn đủ 2 thành phần BE + V3/ed (✓ was painted by Da Vinci | ✗ painted by / was paint).",
+      "Câu hỏi Yes/No bị động ở mọi thì: Chỉ đảo trợ động từ ĐẦU TIÊN lên trước chủ ngữ (✓ Are his films being shown? / Has the artist been chosen? / Can pictures be taken?).",
+      "Phân biệt made OF (chất liệu còn nguyên: wood, glass, leather, ceramic) vs. made FROM (đã biến đổi: paper is made from wood)."
+    ],
+    "grammar": [
+      {
+        "heading": "1. Ngoại động từ vs. Nội động từ (Transitive vs. Intransitive — Ngữ pháp mở rộng)",
+        "formula": "Transitive (có tân ngữ trực tiếp) → Đổi được sang Bị động  |  Intransitive (không có tân ngữ) → CẤM chia bị động",
+        "points": [
+          "<strong>Ngoại động từ (Transitive):</strong> <em>Picasso painted Guernica → Guernica was painted by Picasso.</em>",
+          "<strong>15 Nội động từ kinh điển KHÔNG có bị động:</strong> <span class='hl-rose'>arrive, come, die, fall, go, happen, laugh, live, rain, seem, sit, sleep, stand, stay, walk</span>.",
+          "<strong>Cụm phân từ bị động (Passive Participial Phrases):</strong> <code>be inspired by</code> (truyền cảm hứng), <code>be influenced by</code> (chịu ảnh hưởng), <code>be fascinated by</code> (bị cuốn hút), <code>be moved by</code> (xúc động bởi)."
+        ]
+      },
+      {
+        "heading": "2. Bảng Câu bị động đầy đủ các thì & Câu hỏi Yes/No",
+        "formula": "Câu hỏi Yes/No bị động: Đảo trợ động từ ĐẦU TIÊN lên trước chủ ngữ",
+        "points": [
+          "Chỉ giữ <code>by + agent</code> khi tác nhân cụ thể & quan trọng (<em>by Frank Gehry</em>); bỏ khi chung chung (<em>by people / someone</em>).",
+          "Động từ bất quy tắc hay gặp: <code>make→made, build→built, weave→woven, draw→drawn, write→written, steal→stolen, choose→chosen, show→shown</code>."
+        ],
+        "table": {
+          "headers": [
+            "Thì / Modal",
+            "Công thức Bị động",
+            "Ví dụ (Khẳng định & Câu hỏi Yes/No)"
+          ],
+          "rows": [
+            [
+              "Hiện tại đơn",
+              "am / is / are + V3",
+              "Films are shown at festivals. / Are films shown here?"
+            ],
+            [
+              "Hiện tại tiếp diễn",
+              "am / is / are + being + V3",
+              "His films are being shown. / Are his films being shown?"
+            ],
+            [
+              "Hiện tại hoàn thành",
+              "have / has + been + V3",
+              "My favorites have been directed by Lelio. / Has he been chosen?"
+            ],
+            [
+              "Quá khứ đơn",
+              "was / were + V3",
+              "The museum was designed by Gehry. / Was it designed by Gehry?"
+            ],
+            [
+              "Quá khứ tiếp diễn",
+              "was / were + being + V3",
+              "Chinese art was being shown in 2018. / Was it being discussed?"
+            ],
+            [
+              "Tương lai will / be going to",
+              "will be + V3  |  be going to be + V3",
+              "A film will be directed next year. / Are paintings going to be moved?"
+            ],
+            [
+              "Modals (can/should/could)",
+              "modal + be + V3",
+              "Pictures can be taken. / Should this show be seen by everyone?"
+            ]
+          ]
+        }
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Từ chối nhẹ câu hỏi phủ định (<em>Not really</em>) • Tìm thông tin (<em>Let's see...</em>) • Gây chú ý thông tin hay (<em>Check this out!</em>) • Hiểu ra (<em>Oh!</em>) • Xin phép lịch sự (<em>Can I...?</em>) • Đề nghị giúp (<em>Let me...</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Active Listening):</strong> Tóm tắt lại ý của người nói để xác nhận đã hiểu đúng."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Emphatic Stress:</strong> Nhấn giọng mạnh vào tính từ/từ khóa thể hiện cảm xúc (<em>That sculpture is <strong>FAS</strong>cinating!</em>)."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Providing Supporting Details:</strong> Mọi câu trong đoạn văn đều phải trực tiếp củng cố cho Topic Sentence — loại bỏ mọi câu lạc đề (irrelevant details) dù cùng chủ đề rộng."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "Chủ động vs. Bị động: Khi 'Tác phẩm' quan trọng hơn 'Tác giả'",
+      "subtitle": "Bị động luôn giữ đúng 1 công thức xương sống duy nhất: BE (chia theo thì) + V3/ed — mọi thì chỉ là đổi dạng của chữ BE.",
+      "columns": [
+        "Tiêu chí",
+        "Câu Chủ động (Active)",
+        "Câu Bị động (Passive)"
+      ],
+      "rows": [
+        {
+          "label": "Bản chất tư duy",
+          "left": "Nhấn mạnh <strong>AI là người thực hiện</strong> hành động (<em>Picasso painted Guernica</em>)",
+          "right": "Nhấn mạnh <strong>TÁC PHẨM / ĐỐI TƯỢNG chịu tác động</strong> (<em>Guernica was painted by Picasso</em>)"
+        },
+        {
+          "label": "Mẹo hình dung",
+          "left": "Chủ ngữ tự tay làm hành động → tác động lên Tân ngữ phía sau",
+          "right": "Đảo Tân ngữ lên đầu làm Chủ ngữ + gắn bộ đôi bắt buộc <code>BE (theo thì) + V3/ed</code>"
+        },
+        {
+          "label": "Đặt câu hỏi Yes/No",
+          "left": "Đảo trợ động từ của thì chủ động lên đầu",
+          "right": "Chỉ đảo <strong>trợ động từ ĐẦU TIÊN</strong> lên trước S (<em>Has it been restored? / Are films being shown?</em>)"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao 15 Nội động từ (happen, arrive, die, seem, live...) TUYỆT ĐỐI KHÔNG chia bị động?",
+        "points": [
+          "Muốn biến câu sang Bị động, bạn phải <strong>lấy Tân ngữ trực tiếp đẩy lên làm Chủ ngữ</strong>.",
+          "Nội động từ (Intransitive verbs) tự diễn ra trọn vẹn, <strong>không có tân ngữ nhận tác động phía sau</strong> (không ai \"happen cái gì\" hay \"arrive cái gì\") → nên không có gì để đảo lên làm chủ ngữ bị động! (✓ <em>The drawing arrived</em> | ✗ <em>was arrived</em>)."
+        ]
+      },
+      "exceptions": {
+        "title": "Ngoại lệ ★ hay ra thi ở Unit 9",
+        "text": "<strong>★ 15 nội động từ cấm bị động:</strong> <code>arrive, come, die, fall, go, happen, laugh, live, rain, seem, sit, sleep, stand, stay, walk</code> • <strong>★ made OF</strong> (chất liệu còn nguyên: wood, glass) ≠ <strong>made FROM</strong> (đã biến đổi chất: paper from wood)."
+      }
+    }
+  },
+  {
+    "unit": 10,
+    "code": "Unit 10",
+    "title": "Technology",
+    "subtitle": "Infinitive of Purpose (to / in order to / for) • So sánh as...as & Trạng từ • Organizing Ideas • Downsides of Internet",
+    "quickFormulas": [
+      "Chỉ mục đích: to + V-bare = in order to + V-bare | for + Danh từ / V-ing (CẤM: for to V)",
+      "So sánh ngang bằng: (just / almost / not quite / not nearly) as + Adj/Adv (nguyên thể) + as",
+      "So sánh Trạng từ: runs faster than / operates more quickly than / works as well as"
+    ],
+    "traps": [
+      "BẪY mục đích 'to' vs. 'for' : ✓ emailed me TO ask (✗ for ask / for to ask) • ✓ shop online FOR clothes / use my tablet FOR streaming movies (for + Noun / V-ing).",
+      "BẪY so sánh as...as: Giữa cặp as...as BẮT BUỘC dùng tính từ/trạng từ NGUYÊN THỂ (✓ as fast as / not as cheap as | ✗ as faster as / as cheaper as / as many problems than).",
+      "BẪY so sánh hơn & nhất: So sánh 2 vật dùng Comparative + THAN (✗ more expensive AS); so sánh ≥ 3 vật dùng THE + Superlative (✓ the best / the most affordable).",
+      "Danh từ công nghệ không đếm được (KHÔNG thêm -s): software, hardware, malware, data, information, equipment."
+    ],
+    "grammar": [
+      {
+        "heading": "1. Diễn đạt mục đích: to-V, in order to & for",
+        "formula": "to + V-bare = in order to + V-bare  |  Phủ định: in order not to + V  |  for + Noun / V-ing",
+        "points": [
+          "Trả lời ngắn cho câu hỏi <em>Why?</em>: <em>A: Why should I delete these apps? — B: <span class='hl-yellow'>To speed up</span> your computer!</em>",
+          "<strong>in order to:</strong> Trang trọng hơn <code>to</code>, cùng nghĩa (<em>I used the Internet in order to read the news</em>). Phủ định: <em>Back up files <span class='hl-rose'>in order not to lose</span> data.</em>",
+          "<strong>for + Danh từ / V-ing:</strong> <em>She called me <span class='hl-green'>for some advice</span>.</em> / <em>I use my tablet <span class='hl-green'>for streaming movies</span>.</em> (TUYỆT ĐỐI không viết <em>for to ask</em>)."
+        ]
+      },
+      {
+        "heading": "2. So sánh ngang bằng (as...as), So sánh hơn/nhất & So sánh Trạng từ",
+        "formula": "Bằng: (just) as ... as  |  Gần bằng: almost as ... as  |  Kém ít: not quite as ... as  |  Kém nhiều: not nearly as ... as",
+        "points": [
+          "<strong>So sánh Tính từ:</strong> <em>MyCloud is <span class='hl-sky'>almost as popular as</span> Flopbox.</em> / <em>Lockout isn't <span class='hl-rose'>nearly as user-friendly as</span> FastPass.</em>",
+          "<strong>So sánh Trạng từ (bổ nghĩa cho động từ):</strong> <em>runs <span class='hl-yellow'>faster than</span></em> • <em>operates <span class='hl-yellow'>more quickly than</span></em> • <em>starts up <span class='hl-green'>the most slowly</span></em> • <em>doesn't run <span class='hl-sky'>quite as efficiently as</span> MyCloud</em>.",
+          "<strong>Ôn tập Comparative & Superlative:</strong> So sánh 2 đối tượng dùng <code>-er / more / less + than</code>; so sánh ≥ 3 đối tượng bắt buộc có <code>the</code> (<em>the best, the least expensive, the most affordable</em>)."
+        ]
+      }
+    ],
+    "speaking": [
+      "<strong>Conversation Strategies (Giao tiếp):</strong> Hỏi có rảnh nói chuyện không (<em>Got a minute?</em>) • Hỏi sự cố (<em>What's wrong?</em>) • Gợi ý thử cách xử lý (<em>Have you tried restarting it?</em>) • Đề xuất hướng làm chung (<em>Suppose we...</em>)."
+    ],
+    "softSkill": [
+      "<strong>Soft Skills Booster (Teamwork):</strong> Góp ý mang tính xây dựng (constructive feedback)."
+    ],
+    "pronunciation": [
+      "<strong>Pronunciation — Stress in as...as phrases:</strong> Trọng âm nhấn vào tính từ/trạng từ chính và từ chỉ mức độ (<em>just / almost / not nearly</em>), còn <code>as</code> đọc lướt nhẹ thành <code>/əz/</code>."
+    ],
+    "writingTip": [
+      "<strong>Writing Handbook — Organizing Ideas (3 cách bố cục bài ưu/nhược điểm):</strong> (1) <strong>1 đoạn</strong> (cho bài rất ngắn); (2) <strong>2 đoạn</strong> (Đoạn 1: toàn bộ Upsides → Đoạn 2: toàn bộ Downsides); (3) <strong>≥ 3 đoạn theo chủ đề</strong> (mỗi đoạn phân tích cả upside + downside của 1 khía cạnh)."
+    ],
+    "coreMindset": {
+      "badge": "Bước 1 • Tư duy gốc 10 giây",
+      "title": "Chỉ mục đích (To vs. For) & So sánh ngang bằng (as...as)",
+      "subtitle": "Chỉ cần nhìn từ ngay sau chỗ trống là Động từ hay Danh từ/V-ing để chọn ngay 'to' hay 'for' trong 1 giây.",
+      "columns": [
+        "Tiêu chí",
+        "to / in order to (+ V-bare)",
+        "for (+ Noun / V-ing)"
+      ],
+      "rows": [
+        {
+          "label": "Bản chất tư duy",
+          "left": "Chỉ <strong>mục đích hành động</strong> (làm gì <em>để thực hiện động tác gì</em>)",
+          "right": "Chỉ <strong>công dụng / mục tiêu danh từ</strong> (dùng <em>cho thứ gì / cho chức năng gì</em>)"
+        },
+        {
+          "label": "Mẹo hình dung",
+          "left": "Sau <code>to / in order to</code> là <strong>Động từ nguyên mẫu</strong> (<em>emailed me <strong>to ask</strong></em>)",
+          "right": "<code>for</code> là <strong>Giới từ</strong> → sau giới từ chỉ có <strong>Danh từ hoặc V-ing</strong> (<em><strong>for</strong> clothes / <strong>for</strong> streaming</em>)"
+        },
+        {
+          "label": "So sánh as...as",
+          "left": "Luôn giữ <strong>Tính từ / Trạng từ NGUYÊN THỂ</strong> kẹp giữa 2 chữ <code>as</code>",
+          "right": "Bổ ngữ mức độ: <code>just as</code> (bằng hệt) → <code>almost as</code> → <code>not quite as</code> → <code>not nearly as</code> (kém xa)"
+        }
+      ],
+      "whyRule": {
+        "title": "Vì sao tuyệt đối KHÔNG viết 'for to ask' hay 'as faster as'?",
+        "points": [
+          "<code>for</code> là giới từ (cần Danh từ/V-ing), còn <code>to-V</code> là động từ mục đích → ghép <code>for to-V</code> bị trùng lặp sai ngữ pháp (✓ <em>to ask</em> hoặc <em>for asking</em>).",
+          "Cặp <code>as ... as</code> đã tự mang nghĩa so sánh ngang bằng rồi, nên không thêm đuôi so sánh hơn <code>-er / more</code> vào giữa (✓ <em>as fast as</em> | ✗ <em>as faster as</em>)."
+        ]
+      },
+      "exceptions": {
+        "title": "Ngoại lệ ★ hay ra thi ở Unit 10",
+        "text": "<strong>★ Mục đích phủ định:</strong> dùng <code>in order not to + V</code> (không dùng <em>not to</em> đứng lẻ) • <strong>★ Danh từ công nghệ không đếm được (KHÔNG thêm -s):</strong> <code>software, hardware, malware, data, information, equipment</code>."
+      }
+    }
+  }
+]

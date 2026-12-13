@@ -1,0 +1,618 @@
+{
+  "EXAM_EXCLUSIVE_VG": [
+    {
+      "id": "ex_vg_1",
+      "unit": 1,
+      "type": "grammar",
+      "trap": true,
+      "question": "My roommate insists on ______ loud music while I'm trying to study.",
+      "options": [
+        "playing",
+        "to play",
+        "play",
+        "played"
+      ],
+      "answer": 0,
+      "explanation": "Đáp án đúng: \"playing\". Sau giới từ 'on' (insist on) bắt buộc dùng Gerund (V-ing).",
+      "theory": "Unit 1 — Gerund after Prepositions: insist on + V-ing."
+    },
+    {
+      "id": "ex_vg_2",
+      "unit": 1,
+      "type": "grammar",
+      "trap": true,
+      "question": "Our instructor reminded everyone ______ late for the speaking presentation.",
+      "options": [
+        "to not arrive",
+        "not arriving",
+        "don't arrive",
+        "not to arrive"
+      ],
+      "answer": 3,
+      "explanation": "Đáp án đúng: \"not to arrive\". Phủ định của Infinitive đặt 'not' ngay TRƯỚC 'to'.",
+      "theory": "Unit 1 — Negative Infinitive: not / never + to-V."
+    },
+    {
+      "id": "ex_vg_3",
+      "unit": 2,
+      "type": "grammar",
+      "trap": true,
+      "question": "Have you ever visited Hoi An Ancient Town? — Yes, ______. I went there last Tet.",
+      "options": [
+        "I've",
+        "I did",
+        "I have",
+        "I have been"
+      ],
+      "answer": 2,
+      "explanation": "Đáp án đúng: \"I have\". Câu trả lời ngắn khẳng định với Hiện tại hoàn thành KHÔNG được viết tắt (✗ Yes, I've.).",
+      "theory": "Unit 2 — Present Perfect Short Answers: ✓ Yes, I have. | ✗ Yes, I've."
+    },
+    {
+      "id": "ex_vg_4",
+      "unit": 2,
+      "type": "vocab",
+      "trap": false,
+      "question": "The instructions for the new metro ticket machine were so ______ that many tourists felt ______.",
+      "options": [
+        "confused / confusing",
+        "confusing / confused",
+        "confuse / confused",
+        "confusing / confusing"
+      ],
+      "answer": 1,
+      "explanation": "Đáp án đúng: \"confusing / confused\". Đuôi -ing chỉ vật/sự việc gây cảm giác; đuôi -ed chỉ cảm xúc của người.",
+      "theory": "Unit 2 — Participial Adjectives (-ing vs. -ed)."
+    },
+    {
+      "id": "ex_vg_5",
+      "unit": 3,
+      "type": "grammar",
+      "trap": true,
+      "question": "Honestly, I'd rather ______ a documentary at home than ______ in line at the theater.",
+      "options": [
+        "to watch / wait",
+        "watch / wait",
+        "watch / waiting",
+        "watching / waiting"
+      ],
+      "answer": 1,
+      "explanation": "Đáp án đúng: \"watch / wait\". Cấu trúc: would rather + V-bare + than + V-bare.",
+      "theory": "Unit 3 — Would rather + V-bare (than + V-bare)."
+    },
+    {
+      "id": "ex_vg_6",
+      "unit": 3,
+      "type": "grammar",
+      "trap": true,
+      "question": "______ directed the most animated classics at Studio Ghibli?",
+      "options": [
+        "Who has",
+        "Who have",
+        "Who did",
+        "Whom has"
+      ],
+      "answer": 0,
+      "explanation": "Đáp án đúng: \"Who has\". Khi 'Who' làm chủ ngữ trong câu hỏi Wh-, không đảo ngữ và chia động từ số ít (has).",
+      "theory": "Unit 3 — Subject Wh- Questions in Present Perfect: Who + has + V3?"
+    },
+    {
+      "id": "ex_vg_7",
+      "unit": 4,
+      "type": "grammar",
+      "trap": true,
+      "question": "If you ______ your hotel reservation at least 48 hours ahead, they won't charge a cancellation fee.",
+      "options": [
+        "will cancel",
+        "would cancel",
+        "canceled",
+        "cancel"
+      ],
+      "answer": 3,
+      "explanation": "Đáp án đúng: \"cancel\". Trong mệnh đề If của Câu điều kiện loại 1 (Future Real Conditional), chia Hiện tại đơn — KHÔNG dùng 'will'.",
+      "theory": "Unit 4 — Future Real Conditional: If + S + V1, S + will/won't + V-bare."
+    },
+    {
+      "id": "ex_vg_8",
+      "unit": 4,
+      "type": "vocab",
+      "trap": false,
+      "question": "Could housekeeping please send up two extra bath towels and ______ the dishes from dinner?",
+      "options": [
+        "check in",
+        "turn off",
+        "take away",
+        "fill out"
+      ],
+      "answer": 2,
+      "explanation": "Đáp án đúng: \"take away the dishes — dọn mang khay đĩa đã ăn xong ra khỏi phòng\". ",
+      "theory": "Unit 4 Vocabulary — Hotel Service Requests."
+    },
+    {
+      "id": "ex_vg_9",
+      "unit": 5,
+      "type": "grammar",
+      "trap": true,
+      "question": "There isn't ______ sunscreen left in this tube, so let's buy ______ at the pharmacy.",
+      "options": [
+        "some / any",
+        "many / some",
+        "any / some",
+        "no / any"
+      ],
+      "answer": 2,
+      "explanation": "Đáp án đúng: \"any / some\". Câu phủ định dùng 'any' với danh từ không đếm được (sunscreen); câu khẳng định/đề nghị mua dùng 'some'.",
+      "theory": "Unit 5 — Quantifiers: some (khẳng định) vs. any (phủ định & câu hỏi)."
+    },
+    {
+      "id": "ex_vg_10",
+      "unit": 5,
+      "type": "grammar",
+      "trap": true,
+      "question": "Nobody in our class ______ tried a cosmetic procedure, right?",
+      "options": [
+        "have",
+        "has",
+        "haven't",
+        "hasn't"
+      ],
+      "answer": 1,
+      "explanation": "Đáp án đúng: \"has\". 'Nobody' chia động từ số ít (has) và bản thân đã mang nghĩa phủ định nên KHÔNG dùng 'hasn't' (tránh phủ định kép).",
+      "theory": "Unit 5 — Indefinite Pronouns: Nobody / No one / Nothing + V(khẳng định, số ít)."
+    },
+    {
+      "id": "ex_vg_11",
+      "unit": 6,
+      "type": "grammar",
+      "trap": true,
+      "question": "Isn't Minh allergic to peanuts? — ______. He has to avoid all nut products.",
+      "options": [
+        "Yes, he is",
+        "No, he isn't",
+        "No, he is",
+        "Yes, he isn't"
+      ],
+      "answer": 0,
+      "explanation": "Đáp án đúng: \"Yes, he is\". Câu hỏi phủ định trả lời theo SỰ THẬT: Minh thực sự bị dị ứng (phải tránh mọi sản phẩm từ hạt) → Yes, he is.",
+      "theory": "Unit 6 — Negative Yes/No Questions: Trả lời theo sự thật (Có → Yes, Không → No)."
+    },
+    {
+      "id": "ex_vg_12",
+      "unit": 6,
+      "type": "grammar",
+      "trap": true,
+      "question": "After living in Hue for two years, David is finally ______ spicy noodle soup.",
+      "options": [
+        "used to eat",
+        "use to eating",
+        "would eat",
+        "used to eating"
+      ],
+      "answer": 3,
+      "explanation": "Đáp án đúng: \"used to eating\". Cấu trúc 'be used to + N / V-ing' nghĩa là đã quen với việc gì ở hiện tại.",
+      "theory": "Unit 6 — Be/Get used to + N/V-ing ≠ Used to + V-bare."
+    },
+    {
+      "id": "ex_vg_13",
+      "unit": 7,
+      "type": "grammar",
+      "trap": true,
+      "question": "Your headlights are still on! Don't forget to ______ before leaving the parking lot.",
+      "options": [
+        "turn off them",
+        "turn off it",
+        "turning them off",
+        "turn them off"
+      ],
+      "answer": 3,
+      "explanation": "Đáp án đúng: \"turn them off\". Với cụm động từ tách được, khi tân ngữ là đại từ ('them'), BẮT BUỘC đặt ở GIỮA động từ và tiểu từ.",
+      "theory": "Unit 7 — Separable Phrasal Verbs with Pronouns: V + pronoun + particle."
+    },
+    {
+      "id": "ex_vg_14",
+      "unit": 7,
+      "type": "grammar",
+      "trap": false,
+      "question": "How long ______ for a parking spot? You look exhausted!",
+      "options": [
+        "are you looking",
+        "did you look",
+        "have you been looking",
+        "were you looking"
+      ],
+      "answer": 2,
+      "explanation": "Đáp án đúng: \"have you been looking\". Nhấn mạnh hành động kéo dài liên tục từ quá khứ đến hiện tại và gây kết quả (mệt mỏi) → Hiện tại hoàn thành tiếp diễn.",
+      "theory": "Unit 7 — Present Perfect Continuous: have/has + been + V-ing."
+    },
+    {
+      "id": "ex_vg_15",
+      "unit": 8,
+      "type": "grammar",
+      "trap": true,
+      "question": "If I ______ you, I ______ tell the cashier she gave back too much change.",
+      "options": [
+        "am / will",
+        "were / would",
+        "was / will",
+        "would be / told"
+      ],
+      "answer": 1,
+      "explanation": "Đáp án đúng: \"were / would\". Câu điều kiện loại 2 (không có thật ở hiện tại): If I were you, I would + V-bare.",
+      "theory": "Unit 8 — Present Unreal Conditional (Type 2): If + S + V2/were, S + would + V-bare."
+    },
+    {
+      "id": "ex_vg_16",
+      "unit": 8,
+      "type": "grammar",
+      "trap": false,
+      "question": "______ backpack is on the front desk? Is it ______?",
+      "options": [
+        "Whose / yours",
+        "Who's / your",
+        "Which / your",
+        "Whose / your"
+      ],
+      "answer": 0,
+      "explanation": "Đáp án đúng: \"Whose / yours\". 'Whose + N' hỏi của ai; 'yours' là đại từ sở hữu đứng độc lập không cần danh từ đi sau.",
+      "theory": "Unit 8 — Whose vs. Who's & Possessive Pronouns."
+    },
+    {
+      "id": "ex_vg_17",
+      "unit": 9,
+      "type": "grammar",
+      "trap": true,
+      "question": "Which sentence is grammatically INCORRECT?",
+      "options": [
+        "A strange noise was happened outside the gallery.",
+        "The exhibition will be opened next Monday.",
+        "This ceramic vase was made in Bat Trang.",
+        "The portraits are being restored by experts."
+      ],
+      "answer": 0,
+      "explanation": "Động từ 'happen' là nội động từ (intransitive verb) nên TUYỆT ĐỐI không được chia bị động ('was happened' là SAI → 'happened').",
+      "theory": "Unit 9 — Intransitive Verbs cannot be passive (happen, arrive, appear, die, seem...)."
+    },
+    {
+      "id": "ex_vg_18",
+      "unit": 9,
+      "type": "vocab",
+      "trap": false,
+      "question": "I was completely ______ by how realistic the marble statues looked.",
+      "options": [
+        "arrived",
+        "fascinating",
+        "invented",
+        "fascinated"
+      ],
+      "answer": 3,
+      "explanation": "Đáp án đúng: \"fascinated — be fascinated by: bị mê hoặc/cuốn hút bởi\". ",
+      "theory": "Unit 9 — Passive Participial Phrases: be fascinated / inspired / influenced / moved by."
+    },
+    {
+      "id": "ex_vg_19",
+      "unit": 10,
+      "type": "grammar",
+      "trap": true,
+      "question": "She created a strong password ______ protect her bank account from identity theft.",
+      "options": [
+        "for",
+        "for to",
+        "in order to",
+        "so that to"
+      ],
+      "answer": 2,
+      "explanation": "Đáp án đúng: \"in order to + V-bare\". Không dùng 'for + V-bare' hay 'for to' để chỉ mục đích.",
+      "theory": "Unit 10 — Infinitive of Purpose: to / in order to + V-bare ≠ for + N/V-ing."
+    },
+    {
+      "id": "ex_vg_20",
+      "unit": 10,
+      "type": "grammar",
+      "trap": false,
+      "question": "The budget tablet is ______ as fast as the flagship model, so it lags when editing video.",
+      "options": [
+        "just",
+        "not nearly",
+        "almost not",
+        "nearly not"
+      ],
+      "answer": 1,
+      "explanation": "Đáp án đúng: \"not nearly as...as = kém xa so với\" — khớp với ngữ cảnh 'bị lag khi chỉnh sửa video'.",
+      "theory": "Unit 10 — Comparisons with as...as: just as, almost as, not quite as, not nearly as."
+    },
+    {
+      "id": "ex_vg_21",
+      "unit": 1,
+      "type": "vocab",
+      "trap": false,
+      "question": "Maya is a true ______ — she supports me during tough times, not just when things are going well.",
+      "options": [
+        "fair-weather friend",
+        "soul mate",
+        "acquaintance",
+        "stranger"
+      ],
+      "answer": 1,
+      "explanation": "Đáp án đúng: \"soul mate — bạn tri kỷ gắn bó lúc khó khăn\". Trái ngược với 'fair-weather friend' (bạn chỉ xuất hiện lúc vui).",
+      "theory": "Unit 1 Vocabulary — Friendship Levels: acquaintance, close friend, fair-weather friend, soul mate."
+    },
+    {
+      "id": "ex_vg_22",
+      "unit": 2,
+      "type": "grammar",
+      "trap": true,
+      "question": "I ______ to Da Lat twice, and I ______ there with my family last December.",
+      "options": [
+        "have been / went",
+        "went / have been",
+        "have gone / went",
+        "have been / have gone"
+      ],
+      "answer": 0,
+      "explanation": "Đáp án đúng: \"have been / went\". Kể trải nghiệm đã đi và đã về dùng 'have been'; nêu mốc quá khứ xác định ('last December') dùng Quá khứ đơn ('went').",
+      "theory": "Unit 2 — Present Perfect (have been to) vs. Simple Past (definite past time)."
+    },
+    {
+      "id": "ex_vg_23",
+      "unit": 3,
+      "type": "vocab",
+      "trap": false,
+      "question": "Sorry I'm twenty minutes late for the movie! I ______ because my alarm didn't go off.",
+      "options": [
+        "got stuck",
+        "insisted",
+        "elaborated",
+        "overslept"
+      ],
+      "answer": 3,
+      "explanation": "Đáp án đúng: \"overslept — ngủ quên, khớp với ngữ cảnh chuông báo thức không kêu\". ",
+      "theory": "Unit 3 Vocabulary — Reasons for Being Late: oversleep, miss the bus, get stuck in traffic."
+    },
+    {
+      "id": "ex_vg_24",
+      "unit": 4,
+      "type": "grammar",
+      "trap": true,
+      "question": "Which sentence correctly avoids a sentence fragment?",
+      "options": [
+        "We booked the hostel. Because it offered free airport pickup.",
+        "Because it offered free airport pickup. We booked the hostel.",
+        "We booked the hostel because it offered free airport pickup.",
+        "We booked the hostel; because it offered free airport pickup."
+      ],
+      "answer": 2,
+      "explanation": "Mệnh đề phụ thuộc 'because...' phải nối liền vào mệnh đề chính, không đứng tách sau dấu chấm.",
+      "theory": "Unit 4 Writing Handbook — Avoiding Sentence Fragments with because/since."
+    },
+    {
+      "id": "ex_vg_25",
+      "unit": 5,
+      "type": "vocab",
+      "trap": true,
+      "question": "Before going to the beach, remember to pack a ______ of sunscreen and a ______ of soap.",
+      "options": [
+        "bar / tube",
+        "can / bottle",
+        "tube / bar",
+        "bottle / can"
+      ],
+      "answer": 2,
+      "explanation": "Đáp án đúng: \"a tube of sunscreen / a bar of soap\". ",
+      "theory": "Unit 5 Vocabulary — Containers: a tube of sunscreen/toothpaste, a bar of soap, a bottle of shampoo, a can of hairspray."
+    },
+    {
+      "id": "ex_vg_26",
+      "unit": 6,
+      "type": "grammar",
+      "trap": true,
+      "question": "When my grandfather was young, he ______ a small bakery near the river.",
+      "options": [
+        "would own",
+        "used to own",
+        "was used to own",
+        "didn't used to own"
+      ],
+      "answer": 1,
+      "explanation": "Đáp án đúng: \"used to own\". 'Own' là động từ trạng thái (stative verb) nên chỉ dùng 'used to', không dùng 'would'.",
+      "theory": "Unit 6 — Used to vs. Would (stative verbs only take 'used to')."
+    },
+    {
+      "id": "ex_vg_27",
+      "unit": 7,
+      "type": "vocab",
+      "trap": false,
+      "question": "Following the car in front of you too closely on the highway is dangerous ______.",
+      "options": [
+        "tailgating",
+        "honking",
+        "renting",
+        "parking"
+      ],
+      "answer": 0,
+      "explanation": "Đáp án đúng: \"tailgating — bám đuôi xe trước quá sát\". ",
+      "theory": "Unit 7 Vocabulary — Aggressive Driving Behaviors: tailgating, speeding, weaving through traffic."
+    },
+    {
+      "id": "ex_vg_28",
+      "unit": 8,
+      "type": "grammar",
+      "trap": true,
+      "question": "We found a silver watch in the locker room. Is it ______ or ______?",
+      "options": [
+        "your / her",
+        "yours / her",
+        "your / hers",
+        "yours / hers"
+      ],
+      "answer": 3,
+      "explanation": "Đáp án đúng: \"yours / hers\". Đại từ sở hữu đứng độc lập không có danh từ theo sau.",
+      "theory": "Unit 8 — Possessive Pronouns: mine, yours, his, hers, ours, theirs."
+    },
+    {
+      "id": "ex_vg_29",
+      "unit": 9,
+      "type": "grammar",
+      "trap": true,
+      "question": "Several ancient bronze drums ______ at the National History Museum right now.",
+      "options": [
+        "are displaying",
+        "have been display",
+        "were displaying",
+        "are being displayed"
+      ],
+      "answer": 3,
+      "explanation": "Đáp án đúng: \"are being displayed\". Bị động Hiện tại tiếp diễn ('right now'): am/is/are + being + V3/ed.",
+      "theory": "Unit 9 — Present Continuous Passive: S + am/is/are + being + V3/ed."
+    },
+    {
+      "id": "ex_vg_30",
+      "unit": 10,
+      "type": "vocab",
+      "trap": false,
+      "question": "Never click suspicious email links asking for your bank PIN — criminals use them to ______ personal data.",
+      "options": [
+        "back up",
+        "stream",
+        "phish",
+        "reboot"
+      ],
+      "answer": 2,
+      "explanation": "Đáp án đúng: \"phish — giả mạo link/email để đánh cắp thông tin cá nhân\". ",
+      "theory": "Unit 10 Vocabulary — Internet Security: phish, cyberbullying, identity theft, antivirus."
+    }
+  ],
+  "EXAM_EXCLUSIVE_READING": [
+    {
+      "id": "ex_r1",
+      "unit": 4,
+      "title": "Exam Reading 1: Rethinking Hospitality & First Impressions",
+      "topic": "Mock Exam Exclusive (Units 1–5 Themes)",
+      "summaryVi": "Bài đọc đề thi riêng về thói quen chọn chỗ ở của du khách hiện đại, giao tiếp đa văn hóa và giá trị dịch vụ tận tâm.",
+      "paragraphs": [
+        "Over the past decade, young travelers have gradually shifted away from large chain hotels toward smaller boutique stays and locally hosted apartments. While big hotels still attract business guests with reliable fitness centers and 24-hour room service, many leisure travelers say they prefer accommodations that feel personal and authentic. If a host greets guests warmly and recommends hidden neighborhood cafés, visitors often remember that kindness long after they forget the size of the swimming pool.",
+        "Of course, staying in unfamiliar places can also bring unexpected cultural surprises. In some countries, hosts expect visitors to remove their shoes at the doorway and bow slightly when greeting elders; in others, a brief firm handshake and direct eye contact are the standard signs of respect. Experienced travelers suggest reading a short etiquette guide before arriving so that simple misunderstandings never become embarrassing moments.",
+        "Equally important is clear, polite communication when small problems arise. Whether a guest needs extra bath towels, a wake-up call for an early flight, or a quiet room away from street noise, asking calmly almost always leads to faster solutions. As veteran concierge Elena Morales puts it, 'Travelers rarely expect perfection—they just want to feel listened to and respected.'"
+      ],
+      "questions": [
+        {
+          "id": "ex_r1_q1",
+          "question": "According to paragraph 1, why do many leisure travelers choose boutique stays or hosted apartments?",
+          "options": [
+            "They offer a more personal and authentic experience.",
+            "They always include larger swimming pools than chain hotels.",
+            "They are the only places with 24-hour room service.",
+            "They are exclusively designed for business conferences."
+          ],
+          "answer": 0,
+          "explanation": "Đoạn 1 nêu rõ: 'many leisure travelers say they prefer accommodations that feel personal and authentic.'",
+          "evidence": "many leisure travelers say they prefer accommodations that feel personal and authentic."
+        },
+        {
+          "id": "ex_r1_q2",
+          "question": "What advice do experienced travelers give in paragraph 2?",
+          "options": [
+            "Always hug local hosts upon arrival.",
+            "Avoid staying in locally hosted homes.",
+            "Only visit countries with identical greeting customs.",
+            "Read a brief etiquette guide before arriving to avoid misunderstandings."
+          ],
+          "answer": 3,
+          "explanation": "Đoạn 2 khuyên: 'Experienced travelers suggest reading a short etiquette guide before arriving so that simple misunderstandings never become embarrassing moments.'",
+          "evidence": "suggest reading a short etiquette guide before arriving so that simple misunderstandings never become embarrassing moments."
+        },
+        {
+          "id": "ex_r1_q3",
+          "question": "Which of the following is NOT mentioned as an example of a guest request in paragraph 3?",
+          "options": [
+            "Extra bath towels",
+            "A wake-up call",
+            "A free airport limousine",
+            "A quiet room away from noise"
+          ],
+          "answer": 2,
+          "explanation": "Đoạn 3 liệt kê 'extra bath towels, a wake-up call..., or a quiet room', KHÔNG nhắc đến xe limousine sân bay miễn phí.",
+          "evidence": "extra bath towels, a wake-up call for an early flight, or a quiet room away from street noise"
+        },
+        {
+          "id": "ex_r1_q4",
+          "question": "What does Elena Morales mean by her quote at the end of the passage?",
+          "options": [
+            "Hotels do not need to fix room problems.",
+            "Guests value attentive, respectful service more than absolute perfection.",
+            "Most travelers complain even when everything is perfect.",
+            "Concierges should refuse difficult requests."
+          ],
+          "answer": 1,
+          "explanation": "Elena nói du khách hiếm khi đòi hỏi sự hoàn hảo tuyệt đối — điều họ cần là cảm thấy được lắng nghe và tôn trọng.",
+          "evidence": "Travelers rarely expect perfection—they just want to feel listened to and respected."
+        }
+      ]
+    },
+    {
+      "id": "ex_r2",
+      "unit": 10,
+      "title": "Exam Reading 2: Digital Habits, Urban Driving & Everyday Ethics",
+      "topic": "Mock Exam Exclusive (Units 6–10 Themes)",
+      "summaryVi": "Bài đọc đề thi riêng về ảnh hưởng của điện thoại thông minh đến lái xe an toàn, thói quen ăn uống và đạo đức số trong đời sống hiện đại.",
+      "paragraphs": [
+        "Smartphones have transformed how city residents navigate traffic, order food, and stay informed. With a single tap, drivers can check live congestion maps to avoid delays, and busy students can order healthy meals instead of skipping dinner. In many ways, mobile apps have made daily routines more efficient than ever before.",
+        "However, researchers warn that constant connectivity also creates serious risks—especially behind the wheel. Even glancing at a text message for three seconds at highway speed means driving the length of a football field completely blind. Traffic safety campaigns emphasize that no notification is urgent enough to justify distracted driving, and many cities have introduced steep fines for holding a phone while driving.",
+        "Beyond road safety, digital wellness experts encourage young adults to practice 'everyday ethics' online as well as offline. Verifying news before sharing it, refusing to participate in cyberbullying, and setting screen-free hours during family meals may seem like small habits, yet together they build healthier, more trustworthy communities."
+      ],
+      "questions": [
+        {
+          "id": "ex_r2_q1",
+          "question": "What is one positive effect of smartphones mentioned in paragraph 1?",
+          "options": [
+            "They completely eliminated urban traffic jams.",
+            "They help drivers check live maps and students order convenient meals.",
+            "They allow drivers to read long messages safely on highways.",
+            "They make traditional restaurants unnecessary."
+          ],
+          "answer": 1,
+          "explanation": "Đoạn 1 nêu ứng dụng giúp tài xế xem bản đồ kẹt xe trực tiếp và sinh viên đặt bữa ăn tiện lợi.",
+          "evidence": "drivers can check live congestion maps to avoid delays, and busy students can order healthy meals"
+        },
+        {
+          "id": "ex_r2_q2",
+          "question": "Why does paragraph 2 mention 'the length of a football field'?",
+          "options": [
+            "To illustrate how far a car travels blind during just a three-second phone glance",
+            "To show how large modern parking lots have become",
+            "To compare sports stadiums with highways",
+            "To argue that highway speed limits should be raised"
+          ],
+          "answer": 0,
+          "explanation": "Đoạn 2 dùng hình ảnh chiều dài sân bóng để minh họa quãng đường xe lao đi mù quáng chỉ trong 3 giây liếc tin nhắn.",
+          "evidence": "glancing at a text message for three seconds at highway speed means driving the length of a football field completely blind."
+        },
+        {
+          "id": "ex_r2_q3",
+          "question": "Which habit is recommended as part of 'everyday ethics' in paragraph 3?",
+          "options": [
+            "Sharing breaking rumors immediately without checking",
+            "Keeping phone notifications loud during family dinners",
+            "Deleting all navigation apps from your phone",
+            "Verifying information before sharing and avoiding cyberbullying"
+          ],
+          "answer": 3,
+          "explanation": "Đoạn 3 khuyến nghị kiểm chứng tin trước khi chia sẻ, từ chối bắt nạt mạng và dành giờ không màn hình bên gia đình.",
+          "evidence": "Verifying news before sharing it, refusing to participate in cyberbullying, and setting screen-free hours during family meals"
+        },
+        {
+          "id": "ex_r2_q4",
+          "question": "What is the overall tone of the passage toward smartphones?",
+          "options": [
+            "Completely negative, calling for a total ban on phones",
+            "Humorous and sarcastic about modern students",
+            "Balanced, recognizing clear benefits while warning about safety and ethical habits",
+            "Indifferent to traffic safety concerns"
+          ],
+          "answer": 2,
+          "explanation": "Bài viết trình bày cân bằng: ghi nhận lợi ích rõ rệt ở đoạn 1 và cảnh báo rủi ro lái xe, đạo đức số ở đoạn 2–3.",
+          "evidence": "made daily routines more efficient... However, researchers warn that constant connectivity also creates serious risks"
+        }
+      ]
+    }
+  ]
+}

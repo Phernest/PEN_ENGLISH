@@ -1,0 +1,242 @@
+[
+  {
+    "id": "diag_1",
+    "unit": 1,
+    "prompt": "I'm really looking forward to ______ my college roommates next month.",
+    "options": [
+      "meeting",
+      "meet",
+      "to meet",
+      "met"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "diag_2",
+    "unit": 1,
+    "prompt": "The coach reminded the players ______ late for morning practice.",
+    "options": [
+      "to not be",
+      "not being",
+      "don't be",
+      "not to be"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "diag_3",
+    "unit": 2,
+    "prompt": "Have you ever tried Vietnamese egg coffee? — Yes, ______. I had it in Hanoi last year.",
+    "options": [
+      "I've",
+      "I did",
+      "I have",
+      "I tried"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "diag_4",
+    "unit": 2,
+    "prompt": "The mountain hike was so ______ that everyone felt completely ______.",
+    "options": [
+      "exhausted / exhausting",
+      "exhausting / exhausted",
+      "exhausting / exhausting",
+      "exhausted / exhausted"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "diag_5",
+    "unit": 3,
+    "prompt": "I'd rather ______ a classic comedy at home than ______ a horror film.",
+    "options": [
+      "to watch / see",
+      "watch / see",
+      "watching / seeing",
+      "watch / to see"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "diag_6",
+    "unit": 3,
+    "prompt": "We haven't been to a movie theater ______ we graduated from high school.",
+    "options": [
+      "since",
+      "for",
+      "during",
+      "ago"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "diag_7",
+    "unit": 4,
+    "prompt": "If you ______ your flight early, you will get a better seat.",
+    "options": [
+      "will confirm",
+      "are confirming will",
+      "confirmed",
+      "confirm"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "diag_8",
+    "unit": 4,
+    "prompt": "I'm afraid I ______ attend the meeting tomorrow morning.",
+    "options": [
+      "won't can",
+      "not will can",
+      "won't be able to",
+      "can't will"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "diag_9",
+    "unit": 5,
+    "prompt": "Everyone in our class ______ excited to hear ______ about the field trip.",
+    "options": [
+      "are / interesting something",
+      "are / something interesting",
+      "is / something interesting",
+      "is / interesting something"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "diag_10",
+    "unit": 5,
+    "prompt": "I didn't see ______ I knew at the salon front desk.",
+    "options": [
+      "no one",
+      "anyone",
+      "nobody",
+      "nothing"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "diag_11",
+    "unit": 6,
+    "prompt": "My brother ______ vegetables as a kid, but now he's used to ______ salads daily.",
+    "options": [
+      "didn't use to eat / eating",
+      "didn't used to eat / eat",
+      "wasn't use to eat / eating",
+      "wouldn't used to eat / eat"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "diag_12",
+    "unit": 6,
+    "prompt": "Aren't you allergic to shellfish? — ______. I can eat shrimp without any problem.",
+    "options": [
+      "Yes, I'm not.",
+      "No, I am.",
+      "Yes, I am.",
+      "No, I'm not."
+    ],
+    "answer": 3
+  },
+  {
+    "id": "diag_13",
+    "unit": 7,
+    "prompt": "Your headlights are still on! Please ______ before locking the car.",
+    "options": [
+      "turn off them",
+      "turn off it",
+      "turning them off",
+      "turn them off"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "diag_14",
+    "unit": 7,
+    "prompt": "I ______ along the highway when a deer suddenly ran across the road.",
+    "options": [
+      "drove",
+      "have driven",
+      "was driving",
+      "am driving"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "diag_15",
+    "unit": 8,
+    "prompt": "If I ______ a wallet full of cash on the bus, I would turn it in to the driver.",
+    "options": [
+      "find",
+      "found",
+      "would find",
+      "will find"
+    ],
+    "answer": 1
+  },
+  {
+    "id": "diag_16",
+    "unit": 8,
+    "prompt": "You ______ tell the manager about the billing mistake, or you could get in trouble later.",
+    "options": [
+      "had better",
+      "don't have to",
+      "must not",
+      "aren't supposed to"
+    ],
+    "answer": 0
+  },
+  {
+    "id": "diag_17",
+    "unit": 9,
+    "prompt": "Which sentence CANNOT be changed into the passive voice?",
+    "options": [
+      "The art exhibition arrives in Hanoi next week.",
+      "Workers restored the old statue.",
+      "Da Vinci painted the Mona Lisa.",
+      "Someone donated three ceramic bowls."
+    ],
+    "answer": 0
+  },
+  {
+    "id": "diag_18",
+    "unit": 9,
+    "prompt": "______ those handmade wooden masks ______ in Bali?",
+    "options": [
+      "Were / carving",
+      "Did / carved",
+      "Was / carved",
+      "Were / carved"
+    ],
+    "answer": 3
+  },
+  {
+    "id": "diag_19",
+    "unit": 10,
+    "prompt": "She muted all phone notifications ______ stay focused during exam week.",
+    "options": [
+      "for",
+      "for to",
+      "in order to",
+      "so to"
+    ],
+    "answer": 2
+  },
+  {
+    "id": "diag_20",
+    "unit": 10,
+    "prompt": "This budget laptop is ______ as fast as the flagship model, so video rendering feels slow.",
+    "options": [
+      "just",
+      "not nearly",
+      "almost not",
+      "more"
+    ],
+    "answer": 1
+  }
+]
