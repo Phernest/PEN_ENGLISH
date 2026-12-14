@@ -6,6 +6,7 @@ export const DATASET_META = {
   quizCount: 500,
   readingCount: 10,
   writingCount: 50,
+  speakingCount: 20,
   examVgCount: 30,
   examReadingCount: 2,
   guidedCount: 30
@@ -16,7 +17,7 @@ export const db = {
   STUDY_PLAN: [],
   STUDY_PLAN_CRAM: [],
   UNIT_SUMMARY: [],
-  TOTAL_READING_QUESTIONS: 40,
+  TOTAL_READING_QUESTIONS: 50,
   DIAGNOSTIC_QUESTIONS: [],
   VOCAB_CARDS: [],
   EX_VI_MAP: {},
@@ -33,7 +34,8 @@ export const db = {
   WRITING_MASTER_GUIDE: null,
   EXAM_EXCLUSIVE_VG: [],
   EXAM_EXCLUSIVE_READING: [],
-  KNOWLEDGE_GRAPH: null
+  KNOWLEDGE_GRAPH: null,
+  SPEAKING_DATA: null
 };
 
 const loadedMap = new Map();
@@ -86,6 +88,9 @@ export function loadDataset(name) {
       case "knowledge-graph":
         db.KNOWLEDGE_GRAPH = data;
         break;
+      case "speaking":
+        db.SPEAKING_DATA = data;
+        break;
       default:
         break;
     }
@@ -112,7 +117,7 @@ export async function ensureDatasets(names) {
   await Promise.all(names.map(loadDataset));
 }
 
-const PRELOAD_CORE_LIST = ["study-plan", "workbook", "theory", "vocab", "knowledge-graph", "reading", "quiz", "writing", "exam"];
+const PRELOAD_CORE_LIST = ["study-plan", "workbook", "theory", "vocab", "knowledge-graph", "reading", "quiz", "writing", "exam", "speaking"];
 let _preloaded = false;
 export function preloadCoreDatasets() {
   if (_preloaded) return;

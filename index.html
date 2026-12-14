@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>nyanpen301 — Lộ trình & Ôn thi PEN301 (Connectivity 2: Full Unit 1–10)</title>
-  <meta name="description" content="nyanpen301 — Website tự học & luyện thi PEN301 (Connectivity 2: Full Unit 1–10) chạy cục bộ với SRS 5 cấp, 500 câu trắc nghiệm, 10 bài đọc hiểu, 50 đề Writing và Phòng Thi Ảo." />
+  <title>PEN_ENGLISH — Lộ trình & Ôn thi PEN301 (Connectivity 2: Full Unit 1–10)</title>
+  <meta name="description" content="PEN_ENGLISH — Website tự học & luyện thi PEN301 (Connectivity 2: Full Unit 1–10) với Lý thuyết Notion, SRS 5 cấp, 500 câu trắc nghiệm, 10 bài đọc hiểu, 50 đề Writing, Phòng Speaking và Phòng Thi Ảo PT2 & FE 25 phút." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23FBF8F1'/%3E%3Cpolygon points='10,16 13,10 17,14' fill='%238C8F94'/%3E%3Cpolygon points='30,16 27,10 23,14' fill='%238C8F94'/%3E%3Cellipse cx='20' cy='24' rx='12' ry='10.5' fill='%238C8F94'/%3E%3Ccircle cx='15.5' cy='22.5' r='1.5' fill='%23FFF'/%3E%3Ccircle cx='24.5' cy='22.5' r='1.5' fill='%23FFF'/%3E%3Cellipse cx='13' cy='25.5' rx='2' ry='1.2' fill='%23F2992E'/%3E%3Cellipse cx='27' cy='25.5' rx='2' ry='1.2' fill='%23F2992E'/%3E%3C/svg%3E" />
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-honey-100 selection:text-ink-900">
@@ -31,7 +31,7 @@
           </svg>
         </div>
         <div class="sb-label min-w-0">
-          <div class="font-extrabold text-[#FFFAF0] text-[15px] leading-tight tracking-tight truncate">nyanpen301</div>
+          <div class="font-extrabold text-[#FFFAF0] text-[15px] leading-tight tracking-tight truncate">PEN_ENGLISH</div>
           <div class="text-[9.5px] font-bold text-[#C7D6A7] uppercase tracking-wider">Connectivity 2</div>
         </div>
       </button>
@@ -100,12 +100,20 @@
             <span id="navReadCount" class="sb-badge-full text-[10.5px] font-bold text-[#C7D6A7] tabular-nums shrink-0">10</span>
           </button>
 
-          <button type="button" data-tab="writing" data-sb-tip="Luyện Viết (50)" aria-label="Luyện Viết 50 đề" class="nav-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+          <button type="button" data-tab="writing" data-sb-tip="Luyện Viết (50)" aria-label="Luyện Viết 50 đề" class="nav-btn sb-nav-item w-full px-3 py-1.5 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
             <span class="flex items-center gap-2.5 min-w-0">
               <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-pen-tool"/></svg>
               <span class="sb-label truncate">Luyện Viết</span>
             </span>
             <span id="navWriteCount" class="sb-badge-full text-[10.5px] font-bold text-[#C7D6A7] tabular-nums shrink-0">50</span>
+          </button>
+
+          <button type="button" data-tab="speaking" data-sb-tip="Phòng Speaking (U1–8)" aria-label="Phòng Speaking Role-Play và Wh-Question" class="nav-btn sb-nav-item w-full px-3 py-1.5 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-mic"/></svg>
+              <span class="sb-label truncate">Speaking</span>
+            </span>
+            <span id="navSpeakCount" class="sb-badge-full text-[10.5px] font-bold text-[#C7D6A7] tabular-nums shrink-0">U1–8</span>
           </button>
         </div>
       </div>
@@ -117,7 +125,7 @@
           <svg class="sb-group-chev w-3.5 h-3.5 transition-transform" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button>
         <div class="sb-group-body space-y-0.5">
-          <button type="button" data-tab="exam" data-sb-tip="Phòng Thi Ảo (45p)" aria-label="Phòng Thi Ảo 45 phút" class="nav-btn nav-exam-btn sb-nav-item w-full px-3 py-2 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+          <button type="button" data-tab="exam" data-sb-tip="Phòng Thi Ảo (25p)" aria-label="Phòng Thi Ảo PT2 và FE 25 phút" class="nav-btn nav-exam-btn sb-nav-item w-full px-3 py-1.5 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
             <span class="flex items-center gap-2.5 min-w-0">
               <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-timer"/></svg>
               <span class="sb-label truncate">Phòng Thi Ảo</span>
@@ -172,7 +180,7 @@
             <path d="M17.5 24.5 Q18.8 26.2 20 24.5 Q21.2 26.2 22.5 24.5" fill="none" stroke="#2B3318" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
         </div>
-        <span class="font-extrabold text-ink-900 text-[15px] tracking-tight">nyanpen301</span>
+        <span class="font-extrabold text-ink-900 text-[15px] tracking-tight">PEN_ENGLISH</span>
       </button>
 
       <!-- Desktop Workspace Context Breadcrumb (Nyan English golden italic title style) -->
@@ -274,9 +282,12 @@
       <button data-tab="writing" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-2xl text-base font-bold flex items-center gap-3">
         <svg class="w-5 h-5" aria-hidden="true"><use href="#i-pen-tool"/></svg> <span>3c. Luyện tập: Luyện Viết (<span id="mobWriteCount">50</span> đề)</span>
       </button>
+      <button data-tab="speaking" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-2xl text-base font-bold flex items-center gap-3">
+        <svg class="w-5 h-5" aria-hidden="true"><use href="#i-mic"/></svg> <span>3d. Luyện tập: Phòng Speaking (U1–8)</span>
+      </button>
       <div class="border-t border-dashed border-cream-border my-2 pt-2">
         <button data-tab="exam" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-2xl text-base font-extrabold bg-honey-50 text-honey-700 border border-honey-200 flex items-center gap-3">
-          <svg class="w-5 h-5 text-honey-600" aria-hidden="true"><use href="#i-timer"/></svg> 4. Phòng Thi Ảo (45 phút)
+          <svg class="w-5 h-5 text-honey-600" aria-hidden="true"><use href="#i-timer"/></svg> 4. Phòng Thi Ảo (PT2 &amp; FE • 25p)
         </button>
       </div>
     </div>
@@ -289,6 +300,7 @@
     <section id="view-quiz" class="app-view hidden space-y-5"></section>
     <section id="view-reading" class="app-view hidden space-y-5"></section>
     <section id="view-writing" class="app-view hidden space-y-5"></section>
+    <section id="view-speaking" class="app-view hidden space-y-5"></section>
     <section id="view-theory" class="app-view hidden space-y-5"></section>
     <section id="view-flashcards" class="app-view hidden space-y-5"></section>
     <section id="view-dictionary" class="app-view hidden space-y-5"></section>

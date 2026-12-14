@@ -9,10 +9,10 @@ let examMobileNavOpen = false;
 let examReviewFilter = "all"; // all | wrong | flagged
 let examCancelArmed = false;
 let examCustomConfig = {
-  units: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-  vgCount: 20,
-  readingCount: 1,
-  durationMin: 30,
+  units: [1, 2, 3, 4, 5, 6, 7, 8],
+  vgCount: 30,
+  readingCount: 0,
+  durationMin: 25,
   shuffle: true
 };
 
@@ -95,14 +95,16 @@ function startVirtualExam(preset) {
   }
   const chosenVg = [...exclusivePool, ...practicePool].slice(0, Math.min(preset.vgCount, exclusivePool.length + practicePool.length));
 
-  // Prioritize exclusive unseen db.EXAM_EXCLUSIVE_READING passages FIRST (zero overlap with practice Reading!)
-  let exRPool = units.length >= 6 ? db.EXAM_EXCLUSIVE_READING.slice() : db.EXAM_EXCLUSIVE_READING.filter(p => units.includes(p.unit));
+  // Prioritize exclusive unseen db.EXAM_EXCLUSIVE_READING passages FIRST (strictly respecting selected unit scope!)
+  let exRPool = db.EXAM_EXCLUSIVE_READING.filter(p => units.includes(p.unit));
   let pracRPool = db.READING_PASSAGES.filter(p => units.includes(p.unit));
   if (shouldShuffle) {
     exRPool = fisherYatesClone(exRPool);
     pracRPool = fisherYatesClone(pracRPool);
   }
-  const chosenPassages = [...exRPool, ...pracRPool].slice(0, Math.min(preset.readingCount, exRPool.length + pracRPool.length));
+  const chosenPassages = preset.readingCount > 0
+    ? [...exRPool, ...pracRPool].slice(0, Math.min(preset.readingCount, exRPool.length + pracRPool.length))
+    : [];
 
   const items = [];
   chosenVg.forEach(q => items.push(buildExamQuestionItem(q, "vg", null, shouldShuffle)));
@@ -283,10 +285,58 @@ function renderExamLobby(el) {
   const wrongCount = Object.values(appState.quizProgress).filter(x => !x.correct).length;
 
   const presets = [
-    { id: "full", badge: "Đề chuẩn cuối kỳ", color: "honey", title: "Đề Thi Cuối Kỳ PEN301 (Unit 1–10)", desc: "30 câu Vocab & Grammar + 2 bài Reading (8 câu) • Trộn ngẫu nhiên câu & đáp án", units: [1,2,3,4,5,6,7,8,9,10], vgCount: 30, readingCount: 2, durationMin: 45 },
-    { id: "midterm", badge: "Giữa kỳ", color: "sky", title: "Đề Thi Giữa Kỳ (Unit 1–5)", desc: "20 câu Vocab & Grammar + 1 bài Reading (4 câu) • Phủ trọn nửa đầu Connectivity 2", units: [1,2,3,4,5], vgCount: 20, readingCount: 1, durationMin: 30 },
-    { id: "secondhalf", badge: "Nửa sau", color: "leaf", title: "Đề Thi Nửa Sau (Unit 6–10)", desc: "20 câu Vocab & Grammar + 1 bài Reading (4 câu) • Trọng tâm Unit 6 đến Unit 10", units: [6,7,8,9,10], vgCount: 20, readingCount: 1, durationMin: 30 },
-    { id: "mini", badge: "Thi nhanh", color: "tan", title: "Mini Mock Test 15 Phút (Unit 1–10)", desc: "12 câu Vocab & Grammar + 1 bài Reading (4 câu) • Kiểm tra phản xạ nhanh hàng ngày", units: [1,2,3,4,5,6,7,8,9,10], vgCount: 12, readingCount: 1, durationMin: 15 }
+    {
+      id: "pt2_vg",
+      group: "PT2",
+      badge: "PT2 • Unit 1–8",
+      color: "sky",
+      title: "PT2 — Vocab & Grammar (Unit 1–8)",
+      desc: "30 câu trắc nghiệm Từ vựng & Ngữ pháp gộp chung, giới hạn chặt trong phạm vi Unit 1–8 • Xáo trộn câu & đáp án A/B/C/D.",
+      summaryText: "30 câu Vocab & Grammar • Unit 1–8",
+      units: [1, 2, 3, 4, 5, 6, 7, 8],
+      vgCount: 30,
+      readingCount: 0,
+      durationMin: 25
+    },
+    {
+      id: "pt2_reading",
+      group: "PT2",
+      badge: "PT2 • Unit 1–8",
+      color: "leaf",
+      title: "PT2 — Reading Comprehension (Unit 1–8)",
+      desc: "2 bài đọc hiểu chuẩn định dạng (5 câu/bài = 10 câu), giới hạn phạm vi Unit 1–8 • Ẩn hoàn toàn gợi ý & đáp án khi làm bài.",
+      summaryText: "2 bài Reading (10 câu) • Unit 1–8",
+      units: [1, 2, 3, 4, 5, 6, 7, 8],
+      vgCount: 0,
+      readingCount: 2,
+      durationMin: 25
+    },
+    {
+      id: "fe_vg",
+      group: "FE",
+      badge: "Final Exam (FE) • Unit 1–10",
+      color: "honey",
+      title: "Final Exam (FE) — Vocab & Grammar (Unit 1–10)",
+      desc: "30 câu tổng hợp Từ vựng & Ngữ pháp toàn bộ giáo trình Connectivity 2 (Unit 1–10), ưu tiên câu đề độc quyền chưa từng gặp.",
+      summaryText: "30 câu Vocab & Grammar • Unit 1–10",
+      units: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      vgCount: 30,
+      readingCount: 0,
+      durationMin: 25
+    },
+    {
+      id: "fe_reading",
+      group: "FE",
+      badge: "Final Exam (FE) • Unit 1–10",
+      color: "tan",
+      title: "Final Exam (FE) — Reading Comprehension (Unit 1–10)",
+      desc: "2 bài đọc hiểu độc quyền toàn khóa (5 câu/bài = 10 câu), bao phủ chủ điểm Unit 1–10 • Rèn tốc độ đọc tìm dẫn chứng trong 25 phút.",
+      summaryText: "2 bài Reading (10 câu) • Unit 1–10",
+      units: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      vgCount: 0,
+      readingCount: 2,
+      durationMin: 25
+    }
   ];
 
   el.innerHTML = `
@@ -295,11 +345,11 @@ function renderExamLobby(el) {
       <div class="paper-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 mt-2">
         <div class="space-y-2 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ink-900 text-white text-xs font-extrabold uppercase tracking-wider">
-            <svg class="w-3.5 h-3.5 text-honey-400" aria-hidden="true"><use href="#i-shield-check"/></svg> Chế độ Phòng Thi Ảo Chuẩn PEN301
+            <svg class="w-3.5 h-3.5 text-honey-400" aria-hidden="true"><use href="#i-shield-check"/></svg> Phòng Thi Ảo PEN_ENGLISH • PT2 &amp; Final Exam (FE)
           </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight">Phòng Thi Ảo <span class="italic text-honey-500">Reading + Vocab & Grammar.</span></h1>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight">Thi mô phỏng <span class="italic text-honey-500">PT2 (U1–8) &amp; Final FE (U1–10).</span></h1>
           <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
-            Mô phỏng áp lực phòng thi thật: <strong>đồng hồ đếm ngược chuẩn thời gian thực</strong>, <strong>ẩn toàn bộ đáp án & giải thích trước khi nộp</strong>, <strong>F5 tải lại trang không mất bài</strong>, có phiếu đánh dấu câu phân vân và chấm điểm chi tiết theo kỹ năng.
+            Đúng chuẩn thời lượng <strong>25 phút mỗi đề</strong>: tách riêng <strong>Vocab &amp; Grammar (30 câu)</strong> và <strong>Reading (2 bài · 10 câu)</strong>. Đồng hồ đếm ngược chuẩn thời gian thực, <strong>ẩn toàn bộ đáp án trước khi nộp</strong> và tự lưu khi bấm F5.
           </p>
         </div>
         <div class="grid grid-cols-3 gap-2.5 shrink-0 tabular-nums">
@@ -340,7 +390,7 @@ function renderExamLobby(el) {
                 <p class="text-sm text-ink-600 leading-relaxed">${p.desc}</p>
               </div>
               <div class="flex items-center justify-between pt-3 border-t border-cream-border/70">
-                <span class="text-xs font-extrabold text-ink-500">${p.vgCount} Vocab/Grammar + ${p.readingCount * 4} Reading</span>
+                <span class="text-xs font-extrabold text-ink-500">${p.summaryText}</span>
                 <button type="button" data-exam-preset="${idx}" class="start-preset-btn tactile-btn-honey px-5 py-2.5 rounded-2xl text-sm font-extrabold flex items-center gap-1.5">
                   Vào phòng thi <svg class="w-4 h-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
                 </button>
@@ -378,19 +428,19 @@ function renderExamLobby(el) {
             <div>
               <label class="block text-xs font-extrabold text-ink-500 mb-1">Số câu Vocab & Grammar</label>
               <select id="exCustomVg" class="w-full rounded-xl bg-white border border-cream-border px-3 py-2 text-sm font-bold text-ink-900">
-                ${[10, 15, 20, 30, 40, 50].map(n => `<option value="${n}" ${examCustomConfig.vgCount === n ? 'selected' : ''}>${n} câu</option>`).join("")}
+                ${[0, 10, 15, 20, 30, 40, 50].map(n => `<option value="${n}" ${examCustomConfig.vgCount === n ? 'selected' : ''}>${n} câu</option>`).join("")}
               </select>
             </div>
             <div>
               <label class="block text-xs font-extrabold text-ink-500 mb-1">Số bài Reading</label>
               <select id="exCustomRead" class="w-full rounded-xl bg-white border border-cream-border px-3 py-2 text-sm font-bold text-ink-900">
-                ${[0, 1, 2, 3].map(n => `<option value="${n}" ${examCustomConfig.readingCount === n ? 'selected' : ''}>${n} bài (${n*4} câu)</option>`).join("")}
+                ${[0, 1, 2, 3].map(n => `<option value="${n}" ${examCustomConfig.readingCount === n ? 'selected' : ''}>${n} bài (${n * 5} câu)</option>`).join("")}
               </select>
             </div>
             <div>
               <label class="block text-xs font-extrabold text-ink-500 mb-1">Thời gian thi</label>
               <select id="exCustomTime" class="w-full rounded-xl bg-white border border-cream-border px-3 py-2 text-sm font-bold text-ink-900">
-                ${[10, 15, 20, 30, 45, 60].map(n => `<option value="${n}" ${examCustomConfig.durationMin === n ? 'selected' : ''}>${n} phút</option>`).join("")}
+                ${[10, 15, 20, 25, 30, 45, 60].map(n => `<option value="${n}" ${examCustomConfig.durationMin === n ? 'selected' : ''}>${n} phút</option>`).join("")}
               </select>
             </div>
           </div>
@@ -505,6 +555,7 @@ function renderExamInProgress(el, exam) {
   const flaggedCount = Object.values(exam.flags).filter(Boolean).length;
   const remMs = getExamRemainingMs(exam);
 
+  const hasBothSections = vgItems.length > 0 && readItems.length > 0;
   // Build left main stage depending on activeSection
   let mainStageHtml = "";
   if (exam.activeSection === "vg" && vgItems.length > 0) {
@@ -522,7 +573,7 @@ function renderExamInProgress(el, exam) {
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3.5 py-1 rounded-full bg-ink-900 text-white text-xs sm:text-sm font-extrabold">Câu ${item.globalIdx + 1}/${total}</span>
-              <span class="px-3 py-1 rounded-full bg-cream-sand text-ink-700 text-xs font-bold">Phần I • ${item.skill === 'grammar' ? 'Grammar' : item.skill === 'writing' ? 'Writing Skill' : 'Vocabulary'}</span>
+              <span class="px-3 py-1 rounded-full bg-cream-sand text-ink-700 text-xs font-bold">${hasBothSections ? "Phần I • " : ""}${item.skill === 'grammar' ? 'Grammar' : item.skill === 'writing' ? 'Writing Skill' : 'Vocabulary'}</span>
             </div>
             <button type="button" data-flag-qid="${item.qid}" class="ex-flag-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition flex items-center gap-1.5 ${
               isFlagged ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-white border-cream-border text-ink-600 hover:bg-amber-50'
@@ -554,7 +605,7 @@ function renderExamInProgress(el, exam) {
     mainStageHtml = `
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-sm font-extrabold text-ink-700">Phần I: Vocabulary & Grammar (${vgItems.length} câu)</div>
+          <div class="text-sm font-extrabold text-ink-700">${hasBothSections ? "Phần I: " : ""}Vocabulary &amp; Grammar (${vgItems.length} câu)</div>
           <div class="inline-flex rounded-full bg-cream-sand p-1 border border-cream-border">
             <button type="button" data-ex-vmode="focus" class="ex-vmode-btn min-h-[36px] px-3.5 py-1 rounded-full text-xs font-extrabold ${exam.vgViewMode === 'focus' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500'}">Từng câu</button>
             <button type="button" data-ex-vmode="list" class="ex-vmode-btn min-h-[36px] px-3.5 py-1 rounded-full text-xs font-extrabold ${exam.vgViewMode === 'list' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500'}">Cả phần</button>
@@ -592,7 +643,7 @@ function renderExamInProgress(el, exam) {
     mainStageHtml = passage ? `
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-sm font-extrabold text-ink-700">Phần II: Reading Comprehension (${pIds.length} bài đọc • ${readItems.length} câu)</div>
+          <div class="text-sm font-extrabold text-ink-700">${hasBothSections ? "Phần II: " : ""}Reading Comprehension (${pIds.length} bài đọc • ${readItems.length} câu)</div>
           ${pIds.length > 1 ? `
             <div class="flex flex-wrap gap-1.5">
               ${pIds.map((pid, i) => {
@@ -672,11 +723,17 @@ function renderExamInProgress(el, exam) {
     <!-- Sticky Exam Control Bar -->
     <div class="sticky top-20 z-20 bg-white/95 rounded-3xl border border-cream-border p-3.5 sm:p-4 shadow-nyan flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="font-extrabold text-sm sm:text-base text-ink-900 truncate max-w-[220px] sm:max-w-xs">${exam.title}</span>
-        <div class="inline-flex rounded-full bg-cream-sand p-1 border border-cream-border">
-          ${vgItems.length > 0 ? `<button type="button" data-ex-sec="vg" class="ex-sec-btn min-h-[36px] px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold transition ${exam.activeSection === 'vg' ? 'bg-honey-500 text-white shadow-sm' : 'text-ink-700'}">I. Vocab & Grammar (${vgItems.length})</button>` : ''}
-          ${readItems.length > 0 ? `<button type="button" data-ex-sec="reading" class="ex-sec-btn min-h-[36px] px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold transition ${exam.activeSection === 'reading' ? 'bg-leaf-600 text-white shadow-sm' : 'text-ink-700'}">II. Reading (${readItems.length})</button>` : ''}
-        </div>
+        <span class="font-extrabold text-sm sm:text-base text-ink-900 truncate max-w-[260px] sm:max-w-md">${exam.title}</span>
+        ${hasBothSections ? `
+          <div class="inline-flex rounded-full bg-cream-sand p-1 border border-cream-border">
+            <button type="button" data-ex-sec="vg" class="ex-sec-btn min-h-[36px] px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold transition ${exam.activeSection === 'vg' ? 'bg-honey-500 text-white shadow-sm' : 'text-ink-700'}">I. Vocab &amp; Grammar (${vgItems.length})</button>
+            <button type="button" data-ex-sec="reading" class="ex-sec-btn min-h-[36px] px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold transition ${exam.activeSection === 'reading' ? 'bg-leaf-600 text-white shadow-sm' : 'text-ink-700'}">II. Reading (${readItems.length})</button>
+          </div>
+        ` : `
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold ${vgItems.length > 0 ? 'bg-honey-100 text-honey-700' : 'bg-leaf-100 text-leaf-600'}">
+            ${vgItems.length > 0 ? `Vocab & Grammar • ${vgItems.length} câu` : `Reading • ${(exam.passageIds || []).length} bài (${readItems.length} câu)`}
+          </span>
+        `}
       </div>
 
       <div class="flex items-center gap-2.5">
@@ -712,14 +769,14 @@ function renderExamInProgress(el, exam) {
 
           ${vgItems.length > 0 ? `
             <div class="space-y-2">
-              <div class="text-[11px] font-extrabold uppercase text-ink-400">Phần I: Vocab & Grammar</div>
+              <div class="text-[11px] font-extrabold uppercase text-ink-400">${hasBothSections ? "Phần I: " : ""}Vocab &amp; Grammar</div>
               <div class="flex flex-wrap gap-1.5">${renderNavGrid(vgItems)}</div>
             </div>
           ` : ''}
 
           ${readItems.length > 0 ? `
-            <div class="space-y-2 pt-2 border-t border-cream-border">
-              <div class="text-[11px] font-extrabold uppercase text-leaf-600">Phần II: Reading</div>
+            <div class="space-y-2 ${hasBothSections ? "pt-2 border-t border-cream-border" : ""}">
+              <div class="text-[11px] font-extrabold uppercase text-leaf-600">${hasBothSections ? "Phần II: " : ""}Reading (${readItems.length} câu)</div>
               <div class="flex flex-wrap gap-1.5">${renderNavGrid(readItems)}</div>
             </div>
           ` : ''}

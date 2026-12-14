@@ -48,9 +48,9 @@ function normalizeTyped(str) {
 function formatRichInline(raw) {
   if (!raw) return "";
   return String(raw)
-    .replace(/✓/g, '<span class="inline-flex items-center px-1.5 py-0 rounded bg-[#E3F5EB] text-[#1D6B42] font-extrabold text-[0.92em]">✓</span>')
-    .replace(/✗/g, '<span class="inline-flex items-center px-1.5 py-0 rounded bg-[#FFE8EC] text-[#B91C3C] font-extrabold text-[0.92em]">✗</span>')
-    .replace(/<code>(.*?)<\/code>/g, '<code class="theory-code">$1</code>');
+    .replace(/✓/g, '<span class="text-[#266039] font-extrabold">✓</span>')
+    .replace(/✗/g, '<span class="text-[#B91C3C] font-extrabold">✗</span>')
+    .replace(/<code>(.*?)<\/code>/g, '<code class="notion-inline-code">$1</code>');
 }
 
 function formatFormulaLine(line) {
@@ -58,9 +58,9 @@ function formatFormulaLine(line) {
   const tokenRe = /\b(S \+|V-ing|to-V|V-bare|V2\/ed|V3\/ed|V1|have\/has|haven't\/hasn't|didn't|was\/were|won't|be going to|would rather|would like|used to|be\/get used to|in order not to|in order to|as\.\.\.as|as \.\.\. as|had better|be supposed to|ought to|NOT|NEVER|FOR|SINCE|WHEN|WHILE|ANY|SOME|IF|If|BE|Prep|Adj|Adv|Noun|N)\b/g;
   esc = esc
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/→/g, '<span class="text-[#C8670E] font-extrabold mx-1">→</span>')
-    .replace(/≠/g, '<span class="text-rose-600 font-extrabold mx-1">≠</span>')
-    .replace(tokenRe, '<span class="formula-tok">$1</span>');
+    .replace(/→/g, '<span class="text-[#C25E28] font-bold mx-1">→</span>')
+    .replace(/≠/g, '<span class="text-[#B91C3C] font-bold mx-1">≠</span>')
+    .replace(tokenRe, '<span class="notion-sym">$1</span>');
   return esc;
 }
 
@@ -110,56 +110,54 @@ function renderMindsetBlock(theoryUnit, wbUnit) {
   if (cm && Array.isArray(cm.rows) && cm.rows.length) {
     const cols = Array.isArray(cm.columns) && cm.columns.length === 3 ? cm.columns : ["Tiêu chí", "Nhóm A", "Nhóm B"];
     return `
-      <section id="sec-mindset" class="scroll-mt-24 rounded-[24px] bg-white border border-[#E5DEC9] shadow-xs overflow-hidden">
-        <div class="px-5 sm:px-6 py-4 bg-[#FAF4E4] border-b border-[#E7DAC0] space-y-1">
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#B45A08]">
-            <span>1. Tư duy gốc &amp; Bảng đối chiếu</span>
-          </div>
-          <h2 class="text-lg sm:text-xl font-black text-[#2B3318] leading-snug">${escapeHtml(cm.title)}</h2>
-          ${cm.subtitle ? `<p class="text-xs sm:text-[13.5px] text-ink-600 leading-relaxed">${escapeHtml(cm.subtitle)}</p>` : ""}
+      <section id="sec-mindset" class="notion-section scroll-mt-24 space-y-5">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#656F64]">01 · Tư duy gốc &amp; Bản chất</div>
+          <h2 class="text-[21px] sm:text-[23px] font-black text-[#2B3318] tracking-tight leading-snug">${escapeHtml(cm.title)}</h2>
+          ${cm.subtitle ? `<p class="text-[14px] text-[#555F53] leading-relaxed">${escapeHtml(cm.subtitle)}</p>` : ""}
         </div>
 
-        <div class="p-5 sm:p-6 space-y-4">
-          <div class="overflow-x-auto rounded-2xl border border-[#E5DEC9]">
-            <table class="w-full text-left border-collapse text-[13px] sm:text-[14px]">
-              <thead>
-                <tr class="border-b border-[#E5DEC9]">
-                  <th class="px-3.5 py-2.5 font-extrabold text-[11px] uppercase tracking-wider text-ink-600 bg-[#F7F1E2] w-[20%] min-w-[100px]">${escapeHtml(cols[0])}</th>
-                  <th class="px-3.5 py-2.5 font-extrabold text-xs sm:text-[13px] text-[#2B663D] bg-[#EEF8F0] w-[40%]">${escapeHtml(cols[1])}</th>
-                  <th class="px-3.5 py-2.5 font-extrabold text-xs sm:text-[13px] text-[#8F530B] bg-[#FEF4E1] w-[40%]">${escapeHtml(cols[2])}</th>
+        ${cm.whyRule ? `
+          <blockquote class="notion-quote space-y-2">
+            <div class="text-[13px] font-extrabold text-[#2F3E28]">${escapeHtml(cm.whyRule.title)}</div>
+            <ul class="space-y-1.5 text-[13.5px] text-[#323A30] leading-relaxed">
+              ${(cm.whyRule.points || []).map(pt => `<li class="flex items-start gap-2"><span class="text-[#2F3E28] font-bold shrink-0">–</span><span>${formatRichInline(pt)}</span></li>`).join("")}
+            </ul>
+          </blockquote>
+        ` : ""}
+
+        <div class="overflow-x-auto">
+          <table class="notion-table">
+            <thead>
+              <tr>
+                <th class="w-[21%] min-w-[100px]">${escapeHtml(cols[0])}</th>
+                <th class="w-[39.5%]">${escapeHtml(cols[1])}</th>
+                <th class="w-[39.5%]">${escapeHtml(cols[2])}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cm.rows.map(r => `
+                <tr>
+                  <td class="font-bold text-[#2F3E28] bg-[#FAF8F2]/70">${escapeHtml(r.label)}</td>
+                  <td class="text-[#2F372E] leading-relaxed">${formatRichInline(r.left)}</td>
+                  <td class="text-[#2F372E] leading-relaxed">${formatRichInline(r.right)}</td>
                 </tr>
-              </thead>
-              <tbody class="divide-y divide-[#EFE8D6]">
-                ${cm.rows.map(r => `
-                  <tr>
-                    <td class="px-3.5 py-3 align-top font-extrabold text-[#2B3318] bg-[#FCF9F1]">${escapeHtml(r.label)}</td>
-                    <td class="px-3.5 py-3 align-top text-ink-800 leading-relaxed bg-[#F8FCF8] wb-prose">${formatRichInline(r.left)}</td>
-                    <td class="px-3.5 py-3 align-top text-ink-800 leading-relaxed bg-[#FFFDF6] wb-prose">${formatRichInline(r.right)}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-
-          ${(cm.whyRule || cm.exceptions) ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${cm.whyRule ? `
-                <div class="rounded-2xl bg-[#F0F7FA] border border-[#CBE0E8] p-4 space-y-2">
-                  <div class="text-xs font-extrabold text-[#1E5972]">? ${escapeHtml(cm.whyRule.title)}</div>
-                  <ul class="space-y-1.5 text-[13px] text-ink-800 leading-relaxed wb-prose">
-                    ${(cm.whyRule.points || []).map(pt => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#2A7B9B] mt-2 shrink-0"></span><span>${formatRichInline(pt)}</span></li>`).join("")}
-                  </ul>
-                </div>
-              ` : ""}
-              ${cm.exceptions ? `
-                <div class="rounded-2xl bg-[#FFF8E6] border border-[#EED597] p-4 space-y-1.5">
-                  <div class="text-xs font-extrabold text-[#8A540E]">★ ${escapeHtml(cm.exceptions.title)}</div>
-                  <p class="text-[13px] text-ink-800 leading-relaxed wb-prose">${formatRichInline(cm.exceptions.text)}</p>
-                </div>
-              ` : ""}
-            </div>
-          ` : ""}
+              `).join("")}
+            </tbody>
+          </table>
         </div>
+
+        ${cm.exceptions ? `
+          <div class="notion-callout-warn flex items-start gap-3">
+            <span class="text-[#B45A08] shrink-0 mt-0.5" aria-hidden="true">
+              <svg class="w-4 h-4"><use href="#i-lightbulb"/></svg>
+            </span>
+            <div class="min-w-0 space-y-1">
+              <div class="text-[13px] font-extrabold text-[#7B4B0D]">${escapeHtml(cm.exceptions.title)}</div>
+              <p class="text-[13.5px] text-[#3B3424] leading-relaxed">${formatRichInline(cm.exceptions.text)}</p>
+            </div>
+          </div>
+        ` : ""}
       </section>
     `;
   }
@@ -167,48 +165,45 @@ function renderMindsetBlock(theoryUnit, wbUnit) {
   // Fallback to Spread 1 intro if coreMindset unavailable
   const sp1 = wbUnit.spreads?.[0];
   return `
-    <section id="sec-mindset" class="scroll-mt-24 rounded-[24px] bg-white border border-[#E5DEC9] p-5 sm:p-6 shadow-xs space-y-3">
-      <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#B45A08]">1. Tư duy gốc &amp; Bảng đối chiếu</div>
-      <h2 class="text-xl font-black text-[#2B3318]">${escapeHtml(sp1?.leftPage?.heading || wbUnit.title)}</h2>
-      <p class="text-sm text-ink-600 leading-relaxed wb-prose">${formatRichInline(sp1?.leftPage?.intro || "")}</p>
+    <section id="sec-mindset" class="notion-section scroll-mt-24 space-y-3">
+      <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#656F64]">01 · Tư duy gốc &amp; Bản chất</div>
+      <h2 class="text-[21px] font-black text-[#2B3318]">${escapeHtml(sp1?.leftPage?.heading || wbUnit.title)}</h2>
+      <blockquote class="notion-quote text-[14px] text-[#323A30] leading-relaxed">${formatRichInline(sp1?.leftPage?.intro || "")}</blockquote>
     </section>
   `;
 }
 
 function renderFormulasBlock(wbUnit, meta) {
   const forms = meta.forms || [];
-  const kindStyle = {
-    "+": { badge: "bg-[#3E8B70] text-white", card: "bg-[#F6FBF8] border-[#CBE5D8]" },
-    "-": { badge: "bg-rose-500 text-white", card: "bg-[#FFF8F9] border-[#F6CED6]" },
-    "?": { badge: "bg-[#3B6CB7] text-white", card: "bg-[#F5F9FF] border-[#CBE0F6]" },
-    "⚡": { badge: "bg-[#E99A2E] text-[#2B3318]", card: "bg-[#FFFBF0] border-[#F0D9A3]" }
+  const kindColor = {
+    "+": "text-[#266039] bg-[#E3F2E7]",
+    "-": "text-[#A61B38] bg-[#FCE6EA]",
+    "?": "text-[#1E4E79] bg-[#E3EFFA]",
+    "⚡": "text-[#8A500B] bg-[#FBEBD0]"
   };
 
-  // Extract up to 1 extra comparison table from Spread 2 (e.g. ever/never/already/yet table in U2)
+  // Secondary reference tables from Spread 2 -> placed in collapsed <details> toggles!
   const sp2Tables = (wbUnit.spreads?.[1]?.leftPage?.blocks || []).filter(b => b.type === "comparison_table").slice(0, 1);
 
   return `
-    <section id="sec-formulas" class="scroll-mt-24 rounded-[24px] bg-white border border-[#E5DEC9] p-5 sm:p-6 shadow-xs space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE8D6] pb-3">
-        <div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#435622]">2. Hệ thống công thức đầy đủ</div>
-          <h2 class="text-lg sm:text-xl font-black text-[#2B3318] mt-0.5">Khẳng định · Phủ định · Nghi vấn · Dạng viết tắt</h2>
-        </div>
+    <section id="sec-formulas" class="notion-section scroll-mt-24 space-y-4">
+      <div class="space-y-1">
+        <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#656F64]">02 · Hệ thống công thức đầy đủ</div>
+        <h2 class="text-[20px] sm:text-[22px] font-black text-[#2B3318] tracking-tight">Khẳng định · Phủ định · Nghi vấn · Viết tắt</h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <!-- Full-Width Horizontal Notion Code Block (Zero 4-box grid wrap!) -->
+      <div class="notion-code-block divide-y divide-[#2F3E28]/10">
         ${forms.map(f => {
-          const st = kindStyle[f.kind] || kindStyle["⚡"];
+          const kc = kindColor[f.kind] || kindColor["⚡"];
           return `
-            <div class="rounded-2xl border p-4 space-y-2.5 ${st.card}">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg ${st.badge} text-xs font-black inline-flex items-center justify-center shrink-0">${escapeHtml(f.kind)}</span>
-                <span class="font-extrabold text-sm text-[#2B3318]">${escapeHtml(f.label)}</span>
+            <div class="py-3 first:pt-0.5 last:pb-0.5 space-y-1.5">
+              <div class="inline-flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded ${kc} font-mono text-[11px] font-black inline-flex items-center justify-center shrink-0">${escapeHtml(f.kind)}</span>
+                <span class="text-[11.5px] font-extrabold uppercase tracking-wide text-[#555F53]">${escapeHtml(f.label)}</span>
               </div>
-              <div class="text-[12.5px] sm:text-[13px] font-semibold bg-white border border-[#E5DEC9] text-[#2B3318] rounded-xl px-3 py-2 leading-relaxed overflow-x-auto">
-                ${formatFormulaLine(f.formula)}
-              </div>
-              <div class="text-xs sm:text-[13px] text-ink-700 italic leading-relaxed pl-2.5 border-l-2 border-[#E99A2E]">
+              <div class="notion-code-formula overflow-x-auto pl-0.5">${formatFormulaLine(f.formula)}</div>
+              <div class="text-[13.5px] text-[#4C5548] italic leading-relaxed pl-0.5">
                 ${formatRichInline(f.ex)}
               </div>
             </div>
@@ -216,44 +211,54 @@ function renderFormulasBlock(wbUnit, meta) {
         }).join("")}
       </div>
 
-      ${meta.spellingBox ? `
-        <div class="rounded-2xl bg-[#FCF9F1] border border-[#E5DEC9] p-4 sm:p-5 space-y-2.5">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-[#7B5A12] flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-[#C8881E]" aria-hidden="true"><use href="#i-spell-check"/></svg>
-            <span>${escapeHtml(meta.spellingBox.title)}</span>
-          </div>
-          <ul class="space-y-2 text-[13.5px] text-ink-800 leading-relaxed wb-prose">
-            ${meta.spellingBox.items.map(it => `
-              <li class="flex items-start gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#C8881E] mt-2 shrink-0"></span>
-                <span>${formatRichInline(it)}</span>
-              </li>
-            `).join("")}
-          </ul>
+      <!-- Collapsed-by-default Native HTML Toggle Blocks (Secondary Reference Tables & Spelling) -->
+      ${(meta.spellingBox || sp2Tables.length) ? `
+        <div class="pt-1">
+          ${meta.spellingBox ? `
+            <details class="notion-toggle">
+              <summary>
+                <span class="notion-chev" aria-hidden="true">▸</span>
+                <span>${escapeHtml(meta.spellingBox.title)}</span>
+                <span class="ml-auto text-[11px] font-semibold text-[#7A8476] notion-toggle-hint">Bấm để mở tra cứu</span>
+              </summary>
+              <ul class="pl-6 pb-3 pt-1 space-y-1.5 text-[13.5px] text-[#353D33] leading-relaxed">
+                ${meta.spellingBox.items.map(it => `
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#C25E28] font-bold shrink-0">•</span>
+                    <span>${formatRichInline(it)}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </details>
+          ` : ""}
+
+          ${sp2Tables.map(tb => `
+            <details class="notion-toggle">
+              <summary>
+                <span class="notion-chev" aria-hidden="true">▸</span>
+                <span>${escapeHtml(tb.title || "Bảng tra cứu cấu trúc mở rộng")}</span>
+                <span class="ml-auto text-[11px] font-semibold text-[#7A8476]">Bảng chi tiết</span>
+              </summary>
+              <div class="pb-3 pt-2 overflow-x-auto">
+                <table class="notion-table">
+                  <thead>
+                    <tr>
+                      ${(tb.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("")}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${(tb.rows || []).map(row => `
+                      <tr>
+                        ${row.map((cell, ci) => `<td class="${ci === 0 ? "font-bold text-[#2F3E28] bg-[#FAF8F2]/60" : "text-[#353D33]"}">${formatRichInline(cell)}</td>`).join("")}
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          `).join("")}
         </div>
       ` : ""}
-
-      ${sp2Tables.map(tb => `
-        <div class="space-y-2">
-          ${tb.title ? `<div class="text-xs font-extrabold uppercase tracking-wider text-ink-500">${escapeHtml(tb.title)}</div>` : ""}
-          <div class="overflow-x-auto rounded-2xl border border-[#E5DEC9]">
-            <table class="w-full text-left border-collapse text-[13px]">
-              <thead>
-                <tr class="bg-[#F7F1E2] border-b border-[#E5DEC9]">
-                  ${(tb.headers || []).map(h => `<th class="px-3.5 py-2.5 text-[11px] font-extrabold uppercase text-[#2B3318]">${escapeHtml(h)}</th>`).join("")}
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-[#EFE8D6]">
-                ${(tb.rows || []).map(row => `
-                  <tr class="bg-white">
-                    ${row.map((cell, ci) => `<td class="px-3.5 py-2.5 align-top wb-prose ${ci === 0 ? "font-extrabold text-[#2B3318] bg-[#FCF9F1]" : "text-ink-800"}">${formatRichInline(cell)}</td>`).join("")}
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `).join("")}
     </section>
   `;
 }
@@ -266,26 +271,26 @@ function renderExamplesBlock(wbUnit) {
   const hideVi = !!uiState.theoryHideVi;
 
   return `
-    <section id="sec-examples" class="scroll-mt-24 rounded-[24px] bg-white border border-[#E5DEC9] p-5 sm:p-6 shadow-xs space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFE8D6] pb-3">
-        <div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#B45A08]">3. Ví dụ ngữ cảnh + Audio</div>
-          <h2 class="text-lg sm:text-xl font-black text-[#2B3318] mt-0.5">Nghe câu mẫu &amp; tự dịch kiểm tra hiểu bài</h2>
+    <section id="sec-examples" class="notion-section scroll-mt-24 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#656F64]">03 · Ví dụ ngữ cảnh + Audio</div>
+          <h2 class="text-[20px] sm:text-[22px] font-black text-[#2B3318] tracking-tight">Nghe câu mẫu &amp; tự dịch kiểm tra</h2>
         </div>
 
         <!-- Hide/Show Vietnamese Toggle Switch -->
         <button id="thToggleViBtn" type="button" aria-pressed="${hideVi}"
-          class="min-h-[34px] px-3.5 py-1.5 rounded-full border text-xs font-extrabold inline-flex items-center gap-2 transition ${
+          class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition ${
             hideVi
-              ? "bg-[#435622] text-[#FFFAF0] border-[#435622] shadow-xs"
-              : "bg-[#FAF4E4] hover:bg-[#F4E9CC] text-[#2B3318] border-[#E5DEC9]"
+              ? "bg-[#2F3E28] text-[#FFFAF0]"
+              : "bg-[#F3EFE6] hover:bg-[#EAE3D3] text-[#2F3E28]"
           }">
           <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-${hideVi ? "eye-off" : "eye"}"/></svg>
-          <span>${hideVi ? "Đang ẩn nghĩa VI (Bấm để hiện)" : "Ẩn nghĩa tiếng Việt"}</span>
+          <span>${hideVi ? "Đang ẩn dịch VI" : "Ẩn nghĩa tiếng Việt"}</span>
         </button>
       </div>
 
-      <div class="divide-y divide-[#EFE8D6]">
+      <div class="divide-y divide-[#2F3E28]/10">
         ${allExamples.map((ex, idx) => {
           const plainEn = stripHtml(ex.en);
           const peekKey = `${wbUnit.unitId}_${idx}`;
@@ -293,21 +298,21 @@ function renderExamplesBlock(wbUnit) {
           return `
             <div class="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
               <button type="button" data-wb-speak="${escapeHtml(plainEn)}"
-                class="wb-speak-btn w-9 h-9 rounded-full bg-[#FAF4E4] hover:bg-[#F4C055] text-[#B45A08] hover:text-[#2B3318] inline-flex items-center justify-center shrink-0 mt-0.5 transition"
+                class="wb-speak-btn w-8 h-8 rounded-lg bg-[#F3EFE6] hover:bg-[#E7DEC9] text-[#C25E28] inline-flex items-center justify-center shrink-0 mt-0.5 transition"
                 title="Nghe phát âm câu mẫu">
                 <svg class="w-4 h-4" aria-hidden="true"><use href="#i-volume-2"/></svg>
               </button>
               <div class="min-w-0 flex-1 space-y-1">
-                <div class="text-[15px] text-[#2B3318] font-medium leading-snug wb-prose">${ex.en}</div>
+                <div class="text-[15px] text-[#22291E] font-medium leading-snug wb-prose">${ex.en}</div>
                 ${isRevealed ? `
-                  <div class="text-xs sm:text-[13px] text-ink-600 leading-relaxed">
+                  <div class="text-[13px] text-[#5C665A] leading-relaxed">
                     ${escapeHtml(ex.vi || "")}
-                    ${ex.note ? `<span class="text-[#B45A08] font-bold ml-1.5">• ${escapeHtml(ex.note)}</span>` : ""}
+                    ${ex.note ? `<span class="text-[#C25E28] font-semibold ml-1.5">· ${escapeHtml(ex.note)}</span>` : ""}
                   </div>
                 ` : `
-                  <button type="button" data-peek-vi="${peekKey}" class="th-peek-vi-btn inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[#F5EFE0] hover:bg-[#ECE3CC] text-[11.5px] font-bold text-[#7B5A12] transition">
+                  <button type="button" data-peek-vi="${peekKey}" class="th-peek-vi-btn inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#F3EFE6] hover:bg-[#E9E1CF] text-[11.5px] font-bold text-[#6E521C] transition">
                     <svg class="w-3 h-3" aria-hidden="true"><use href="#i-eye"/></svg>
-                    <span>Bấm để đối chiếu nghĩa tiếng Việt</span>
+                    <span>Hiện nghĩa tiếng Việt</span>
                   </button>
                 `}
               </div>
@@ -320,49 +325,48 @@ function renderExamplesBlock(wbUnit) {
 }
 
 function renderTrapsAndRelatedBlock(wbUnit, theoryUnit, meta) {
-  // Select the 2–3 sharpest traps for THIS specific Unit (embedded compact box — replaces standalone 12 Traps!)
   const traps = (theoryUnit?.traps || []).slice(0, 3);
   const related = meta.relatedUnits || [];
 
   return `
-    <!-- BLOCK 4: EMBEDDED COMPACT "LỖI HAY SAI TRONG BÀI" -->
-    <section id="sec-traps" class="scroll-mt-24 rounded-[24px] bg-[#FFF8F9] border border-[#F5C6D0] border-l-4 border-l-[#DC3553] p-5 sm:p-6 space-y-3.5">
-      <div class="flex items-center gap-2.5">
-        <span class="w-7 h-7 rounded-xl bg-[#DC3553] text-white inline-flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4" aria-hidden="true"><use href="#i-alert-triangle"/></svg>
-        </span>
-        <div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">4. Lỗi hay sai trong bài (${escapeHtml(wbUnit.code)})</div>
-          <h2 class="text-base sm:text-lg font-black text-rose-950 leading-tight">Nhớ nhanh ${traps.length} bẫy mất điểm trực tiếp ở Unit ${wbUnit.unitId}</h2>
-        </div>
+    <!-- BLOCK 4: FLAT BORDERLESS DANGER CALLOUT FOR UNIT TRAPS -->
+    <section id="sec-traps" class="notion-section scroll-mt-24 space-y-3">
+      <div class="space-y-0.5">
+        <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#A61B38]">04 · Lỗi hay sai trong bài (${escapeHtml(wbUnit.code)})</div>
+        <h2 class="text-[19px] sm:text-[21px] font-black text-[#2B3318] tracking-tight">${traps.length} bẫy mất điểm trực tiếp ở Unit ${wbUnit.unitId}</h2>
       </div>
 
-      <div class="space-y-2.5">
-        ${traps.map((t, i) => `
-          <div class="p-3.5 rounded-2xl bg-white border border-rose-200/80 text-[13.5px] sm:text-[14px] text-[#2B3318] leading-relaxed flex items-start gap-2.5 wb-prose">
-            <span class="w-5 h-5 rounded-md bg-rose-100 text-rose-700 font-black text-[11px] inline-flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-            <div class="min-w-0">${formatRichInline(t)}</div>
-          </div>
-        `).join("")}
+      <div class="notion-callout-danger flex items-start gap-3">
+        <span class="text-[#B91C3C] shrink-0 mt-0.5" aria-hidden="true">
+          <svg class="w-4 h-4"><use href="#i-alert-triangle"/></svg>
+        </span>
+        <ol class="min-w-0 flex-1 space-y-2.5 text-[13.5px] sm:text-[14px] text-[#2F2526] leading-relaxed">
+          ${traps.map((t, i) => `
+            <li class="flex items-start gap-2">
+              <span class="font-mono text-[12px] font-bold text-[#B91C3C] shrink-0 mt-0.5">${i + 1}.</span>
+              <div class="min-w-0">${formatRichInline(t)}</div>
+            </li>
+          `).join("")}
+        </ol>
       </div>
     </section>
 
-    <!-- BLOCK 5: CHÂN BÀI HỌC — 1–2 RELATED UNIT CARDS (Replaces separate Mind Map / Knowledge Tree) -->
+    <!-- BLOCK 5: SUBTLE LINKED UNIT REFERENCES -->
     ${related.length ? `
-      <section id="sec-related" class="rounded-[24px] bg-[#FCF9F1] border border-[#E5DEC9] p-5 space-y-3">
-        <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#435622]">
+      <section id="sec-related" class="notion-section space-y-3">
+        <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-[#656F64]">
           <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-link-2"/></svg>
           <span>Kiến thức liên quan trực tiếp</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${related.map(rel => `
-            <button type="button" data-jump-related="${rel.unit}" class="th-related-btn text-left p-4 rounded-2xl bg-white hover:bg-[#FAF4E4] border border-[#E5DEC9] hover:border-[#D49424] transition space-y-1 group">
+            <button type="button" data-jump-related="${rel.unit}" class="th-related-btn text-left px-4 py-3 rounded-xl bg-[#F7F4EC] hover:bg-[#EFE9DA] transition space-y-1 group">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-[#435622] text-[#FFFAF0] text-[10.5px] font-extrabold">Unit ${rel.unit}</span>
-                <span class="text-xs font-extrabold text-[#B45A08] group-hover:translate-x-0.5 transition">Xem bài →</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wide text-[#2F3E28]">Unit ${rel.unit}</span>
+                <span class="text-xs font-bold text-[#C25E28] group-hover:translate-x-0.5 transition">Mở bài →</span>
               </div>
-              <div class="font-extrabold text-sm text-[#2B3318] pt-0.5">${escapeHtml(rel.title)}</div>
-              <div class="text-xs text-ink-600 leading-relaxed">${escapeHtml(rel.reason)}</div>
+              <div class="font-bold text-[14px] text-[#2B3318]">${escapeHtml(rel.title)}</div>
+              <div class="text-xs text-[#5C665A] leading-relaxed">${escapeHtml(rel.reason)}</div>
             </button>
           `).join("")}
         </div>
@@ -714,15 +718,15 @@ export function renderWorkbookView() {
         </div>
       ` : ""}
 
-      <!-- 60/40 SPLIT-VIEW WORKSPACE (Left 60%: Deep Vertical Theory | Right 40% Sticky: 3-Level Practice) -->
+      <!-- 60/40 SPLIT-VIEW WORKSPACE (Left 60%: Single Seamless Notion Editorial Sheet | Right 40% Sticky: 3-Level Practice) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- LEFT COLUMN (~60%): 5 COHESIVE VERTICAL STUDY BLOCKS -->
-        <div class="lg:col-span-7 min-w-0 space-y-5">
+        <!-- LEFT COLUMN (~60%): SEAMLESS FLAT PAPER SHEET (Zero nested cards!) -->
+        <article class="lg:col-span-7 min-w-0 notion-sheet px-5 sm:px-8 py-6 sm:py-7">
           ${renderMindsetBlock(theoryUnit, wbUnit)}
           ${renderFormulasBlock(wbUnit, meta)}
           ${renderExamplesBlock(wbUnit)}
           ${renderTrapsAndRelatedBlock(wbUnit, theoryUnit, meta)}
-        </div>
+        </article>
 
         <!-- RIGHT COLUMN (~40%, STICKY): 3-LEVEL PARALLEL PRACTICE STUDIO -->
         ${renderPracticePanel(wbUnit, curStats)}

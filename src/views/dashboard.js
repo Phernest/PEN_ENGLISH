@@ -224,7 +224,7 @@ export function renderDashboard() {
   const el = document.getElementById("view-dashboard");
   const totalQ = db.QUIZ_QUESTIONS.length || DATASET_META.quizCount;
   const answeredQ = Object.keys(appState.quizProgress).length;
-  const totalR = db.TOTAL_READING_QUESTIONS || 40;
+  const totalR = db.TOTAL_READING_QUESTIONS || 50;
   const answeredR = Object.keys(appState.readingProgress).length;
 
   const srs = getSrsCounts();
@@ -411,9 +411,9 @@ export function renderDashboard() {
             <svg class="w-3.5 h-3.5 text-[#BE3455]" aria-hidden="true"><use href="#i-pen-tool"/></svg>
             <span>Luyện Viết</span>
           </button>
-          <button type="button" data-step-tab="exam" class="dash-step-card px-3 py-2.5 rounded-2xl bg-[#FAF4DE] hover:bg-[#F5EBCB] text-[#2B3318] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-            <svg class="w-3.5 h-3.5 text-[#B45A08]" aria-hidden="true"><use href="#i-timer"/></svg>
-            <span>Thi thử 45p</span>
+          <button type="button" data-step-tab="speaking" class="dash-step-card px-3 py-2.5 rounded-2xl bg-[#F3EDFD] hover:bg-[#E8DDFB] text-[#2B3318] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 text-[#6D3EC4]" aria-hidden="true"><use href="#i-mic"/></svg>
+            <span>Speaking</span>
           </button>
         </div>
       </div>
@@ -484,7 +484,7 @@ export function renderDashboard() {
             <div class="text-xs font-bold text-white/80 mt-0.5">${answeredQ}/${totalQ} Quiz • ${answeredR}/${totalR} Reading</div>
           </div>
           <button id="dashGoExamPillBtn" type="button" class="nyan-amber-btn px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0">
-            Thi thử 45p →
+            Thi thử 25p →
           </button>
         </div>
 
@@ -676,19 +676,23 @@ export function renderDashboard() {
                 <svg class="w-4 h-4 text-[#D49424]" aria-hidden="true"><use href="#i-trophy"/></svg>
                 <span>Tổng duyệt cuối kỳ PEN301</span>
               </div>
-              <span class="text-xs font-bold text-ink-500">Chẩn đoán 5p • Lọc Bẫy thi • Đề thi 45 phút</span>
+              <span class="text-xs font-bold text-ink-500">Chẩn đoán 5p • Speaking U1–8 • PT2 &amp; FE 25 phút</span>
             </div>
             <div class="divide-y divide-[#EFE8D6]">
               <button type="button" id="dashDiagRowBtn" class="w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F5EFE0] text-left transition">
                 <span class="text-sm font-semibold text-[#2B3318]">Chẩn đoán đầu vào 20 câu (tìm 3 Unit hổng nhất)</span>
                 <span class="text-xs font-extrabold text-[#435622]">Làm test 5p →</span>
               </button>
+              <button type="button" data-step-tab="speaking" class="dash-step-card w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F5EFE0] text-left transition">
+                <span class="text-sm font-semibold text-[#2B3318]">Phòng Speaking PEN301 (Role-Play U1–8, Hội thoại mẫu &amp; Công thức Wh-Question)</span>
+                <span class="text-xs font-extrabold text-[#6D3EC4]">Luyện nói →</span>
+              </button>
               <button type="button" id="dashTrapQuizRowBtn" class="w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F5EFE0] text-left transition">
                 <span class="text-sm font-semibold text-[#2B3318]">Trắc nghiệm chuyên sâu: Lọc nhanh các câu Bẫy thi (10 Unit)</span>
                 <span class="text-xs font-extrabold text-[#B45A08]">Luyện bẫy thi →</span>
               </button>
               <button type="button" data-step-tab="exam" class="dash-step-card w-full px-6 py-3 flex items-center justify-between gap-3 hover:bg-[#F5EFE0] text-left transition">
-                <span class="text-sm font-semibold text-[#2B3318]">Phòng Thi Ảo PEN301 (30 câu V&amp;G + 2 bài Reading • 45 phút)</span>
+                <span class="text-sm font-semibold text-[#2B3318]">Phòng Thi Ảo PEN301 (PT2 Unit 1–8 &amp; Final FE Unit 1–10 • 25 phút/đề)</span>
                 <span class="text-xs font-extrabold text-[#BE3455]">Vào thi thử →</span>
               </button>
             </div>

@@ -4,7 +4,7 @@
 @tailwind utilities;
 
 /* ============================================================================
- * nyanpen301 — Warm Playful Modern Design Tokens (synced with DESIGN.md)
+ * PEN_ENGLISH — Warm Playful Modern Design Tokens (synced with DESIGN.md)
  * Inspired by Airbnb pill generosity + Clay warm pastels + Basecamp sheets
  * ============================================================================ */
 :root {
@@ -661,6 +661,177 @@ body.exam-focus-mode #floatingCatBtn {
   color: #047857;
   background: rgba(236, 253, 245, 0.92);
   box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+}
+
+/* ============================================================================
+ * Notion / Obsidian Flat Editorial Theory Primitives (PEN_ENGLISH)
+ * Zero nested boxes — hierarchy driven by typography, whitespace & flat tints
+ * ============================================================================ */
+.notion-sheet {
+  background: #FFFEFB;
+  border: 1px solid rgba(47, 62, 40, 0.11);
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(34, 28, 18, 0.03);
+}
+.notion-section + .notion-section {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(47, 62, 40, 0.09);
+}
+.notion-quote {
+  border-left: 3px solid #2F3E28;
+  background: #F7F4EC;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+}
+.notion-code-block {
+  background: #F3EFE6;
+  border-radius: 10px;
+  padding: 14px 18px;
+  border: none;
+}
+.notion-code-formula {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #2B3318;
+  font-weight: 600;
+}
+.notion-code-formula .notion-sym {
+  color: #C25E28;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.notion-inline-code,
+.notion-sheet code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  background: rgba(135, 131, 120, 0.14);
+  color: #C25E28;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  border: none;
+  font-size: 0.87em;
+  font-weight: 600;
+}
+.notion-hl,
+.notion-sheet .hl-yellow {
+  background: #FEF0C7;
+  color: #1F2937;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.notion-sheet .hl-green,
+.notion-sheet .hl-rose,
+.notion-sheet .hl-sky {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 700;
+}
+.notion-sheet .hl-green { color: #266039; }
+.notion-sheet .hl-rose { color: #A61B38; }
+.notion-sheet .hl-sky { color: #1E4E79; }
+.notion-callout-warn {
+  background: #FEF9E7;
+  border-radius: 8px;
+  padding: 14px 16px;
+  border: none;
+}
+.notion-callout-danger {
+  background: #FDF2F2;
+  border-radius: 8px;
+  padding: 14px 16px;
+  border: none;
+}
+.notion-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid rgba(47, 62, 40, 0.11);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 13.5px;
+}
+.notion-table th,
+.notion-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(47, 62, 40, 0.09);
+  border-right: 1px solid rgba(47, 62, 40, 0.07);
+  vertical-align: top;
+  text-align: left;
+}
+.notion-table th:last-child,
+.notion-table td:last-child {
+  border-right: none;
+}
+.notion-table tr:last-child td {
+  border-bottom: none;
+}
+.notion-table thead th {
+  background: #F7F4EC;
+  font-weight: 700;
+  color: #2F3E28;
+  font-size: 12.5px;
+}
+.notion-toggle {
+  border-top: 1px solid rgba(47, 62, 40, 0.08);
+  border-bottom: 1px solid rgba(47, 62, 40, 0.08);
+  padding: 2px 0;
+}
+.notion-toggle + .notion-toggle {
+  border-top: none;
+}
+.notion-toggle > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2F3E28;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+.notion-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+.notion-toggle > summary .notion-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  color: #656F64;
+  transition: transform 0.16s ease;
+}
+.notion-toggle[open] > summary .notion-chev {
+  transform: rotate(90deg);
+  color: #C25E28;
+}
+.notion-toggle[open] > summary .notion-toggle-hint {
+  display: none;
+}
+.notion-toggle > summary:hover {
+  color: #C25E28;
+}
+
+/* Speaking Conversation Speech Bubbles (Left Speaker Sage/Sky, Right Speaker Peach/Rose) */
+.spk-bubble-a {
+  position: relative;
+  background: #EFF6FD;
+  border: 1px solid #CBE0F5;
+  border-radius: 16px 16px 16px 4px;
+  color: #1F2D3D;
+}
+.spk-bubble-b {
+  position: relative;
+  background: #FDF1F2;
+  border: 1px solid #F5CDD2;
+  border-radius: 16px 16px 4px 16px;
+  color: #2D1F22;
 }
 
 /* Respect Reduced Motion */

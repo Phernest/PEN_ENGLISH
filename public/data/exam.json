@@ -545,6 +545,19 @@
           "answer": 1,
           "explanation": "Elena nói du khách hiếm khi đòi hỏi sự hoàn hảo tuyệt đối — điều họ cần là cảm thấy được lắng nghe và tôn trọng.",
           "evidence": "Travelers rarely expect perfection—they just want to feel listened to and respected."
+        },
+        {
+          "id": "ex_r1_q5",
+          "question": "According to paragraph 1, what still attracts business guests to large chain hotels?",
+          "options": [
+            "Hidden neighborhood cafés recommended by local hosts",
+            "Reliable fitness centers and 24-hour room service",
+            "Lower prices than locally hosted apartments",
+            "Short etiquette guides provided at check-in"
+          ],
+          "answer": 1,
+          "explanation": "Đoạn 1 nêu rõ các khách sạn chuỗi lớn vẫn thu hút khách công tác nhờ phòng gym ổn định và dịch vụ phòng 24/7.",
+          "evidence": "big hotels still attract business guests with reliable fitness centers and 24-hour room service"
         }
       ]
     },
@@ -611,6 +624,19 @@
           "answer": 2,
           "explanation": "Bài viết trình bày cân bằng: ghi nhận lợi ích rõ rệt ở đoạn 1 và cảnh báo rủi ro lái xe, đạo đức số ở đoạn 2–3.",
           "evidence": "made daily routines more efficient... However, researchers warn that constant connectivity also creates serious risks"
+        },
+        {
+          "id": "ex_r2_q5",
+          "question": "According to paragraph 2, what action have many cities taken to discourage distracted driving?",
+          "options": [
+            "They banned all mobile navigation apps.",
+            "They removed text messaging from smartphones.",
+            "They introduced steep fines for holding a phone while driving.",
+            "They lowered highway speed limits for students."
+          ],
+          "answer": 2,
+          "explanation": "Đoạn 2 nêu nhiều thành phố đã áp dụng mức phạt rất nặng đối với hành vi cầm điện thoại khi đang lái xe.",
+          "evidence": "many cities have introduced steep fines for holding a phone while driving."
         }
       ]
     }

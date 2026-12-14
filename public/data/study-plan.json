@@ -902,7 +902,8 @@
         "r1_q1",
         "r1_q2",
         "r1_q3",
-        "r1_q4"
+        "r1_q4",
+        "r1_q5"
       ],
       "firstWritingTopicId": "w1_1"
     },
@@ -997,7 +998,8 @@
         "r2_q1",
         "r2_q2",
         "r2_q3",
-        "r2_q4"
+        "r2_q4",
+        "r2_q5"
       ],
       "firstWritingTopicId": "w2_1"
     },
@@ -1094,7 +1096,8 @@
         "r3_q1",
         "r3_q2",
         "r3_q3",
-        "r3_q4"
+        "r3_q4",
+        "r3_q5"
       ],
       "firstWritingTopicId": "w3_1"
     },
@@ -1191,7 +1194,8 @@
         "r4_q1",
         "r4_q2",
         "r4_q3",
-        "r4_q4"
+        "r4_q4",
+        "r4_q5"
       ],
       "firstWritingTopicId": "w4_1"
     },
@@ -1296,7 +1300,8 @@
         "r5_q1",
         "r5_q2",
         "r5_q3",
-        "r5_q4"
+        "r5_q4",
+        "r5_q5"
       ],
       "firstWritingTopicId": "w5_1"
     },
@@ -1394,7 +1399,8 @@
         "r6_q1",
         "r6_q2",
         "r6_q3",
-        "r6_q4"
+        "r6_q4",
+        "r6_q5"
       ],
       "firstWritingTopicId": "w6_1"
     },
@@ -1492,7 +1498,8 @@
         "r7_q1",
         "r7_q2",
         "r7_q3",
-        "r7_q4"
+        "r7_q4",
+        "r7_q5"
       ],
       "firstWritingTopicId": "w7_1"
     },
@@ -1588,7 +1595,8 @@
         "r8_q1",
         "r8_q2",
         "r8_q3",
-        "r8_q4"
+        "r8_q4",
+        "r8_q5"
       ],
       "firstWritingTopicId": "w8_1"
     },
@@ -1687,7 +1695,8 @@
         "r9_q1",
         "r9_q2",
         "r9_q3",
-        "r9_q4"
+        "r9_q4",
+        "r9_q5"
       ],
       "firstWritingTopicId": "w9_1"
     },
@@ -1786,10 +1795,11 @@
         "r10_q1",
         "r10_q2",
         "r10_q3",
-        "r10_q4"
+        "r10_q4",
+        "r10_q5"
       ],
       "firstWritingTopicId": "w10_1"
     }
   ],
-  "TOTAL_READING_QUESTIONS": 40
+  "TOTAL_READING_QUESTIONS": 50
 }

@@ -60,6 +60,9 @@ async function loadViewModule(name) {
     case "writing":
       mod = await import("./views/writing.js");
       break;
+    case "speaking":
+      mod = await import("./views/speaking.js");
+      break;
     case "exam":
       mod = await import("./views/exam.js");
       appHooks.syncExamTimer = mod.syncExamTimer;
@@ -78,10 +81,11 @@ const TAB_DATASETS = {
   quiz: ["quiz"],
   reading: ["reading"],
   writing: ["writing", "vocab"],
+  speaking: ["speaking"],
   exam: ["exam", "quiz", "reading"]
 };
 
-const VALID_TABS = new Set(["dashboard", "mindmap", "theory", "flashcards", "quiz", "reading", "writing", "exam", "dictionary", "practice"]);
+const VALID_TABS = new Set(["dashboard", "mindmap", "theory", "flashcards", "quiz", "reading", "writing", "speaking", "exam", "dictionary", "practice"]);
 
 const TAB_BREADCRUMBS = {
   dashboard: "Chào bạn!",
@@ -90,7 +94,8 @@ const TAB_BREADCRUMBS = {
   quiz: "Trắc nghiệm (500 câu).",
   reading: "Đọc hiểu (10 bài).",
   writing: "Luyện Viết (50 đề).",
-  exam: "Phòng Thi Ảo PEN301."
+  speaking: "Phòng Speaking (Role-Play & Wh-Q).",
+  exam: "Phòng Thi Ảo (PT2 & FE • 25p)."
 };
 
 const FC_SUBVIEW_BREADCRUMBS = {
@@ -140,7 +145,7 @@ export function updateSidebarProgressUi() {
   const answeredQ = Object.keys(appState.quizProgress || {}).length;
   const learnedV = Object.values(appState.srs || {}).filter(s => s && s.lastReviewed).length;
   const answeredR = Object.keys(appState.readingProgress || {}).length;
-  const totalUnitsWeight = 500 + 272 + 40;
+  const totalUnitsWeight = 500 + 272 + (db.TOTAL_READING_QUESTIONS || 50);
   const doneTotal = answeredQ + learnedV + answeredR;
   const rawPct = Math.round((doneTotal / totalUnitsWeight) * 100);
   const pct = doneTotal > 0 && rawPct === 0 ? 1 : Math.min(100, rawPct);
@@ -160,7 +165,7 @@ export async function switchTab(tab, opts = {}) {
   if (tab === "practice") {
     tab = uiState.lastPracticeTab || "quiz";
   }
-  if (tab === "quiz" || tab === "reading" || tab === "writing") {
+  if (tab === "quiz" || tab === "reading" || tab === "writing" || tab === "speaking") {
     uiState.lastPracticeTab = tab;
   }
   if (tab === "dictionary") {
@@ -205,7 +210,7 @@ export async function switchTab(tab, opts = {}) {
       }
     }
   });
-  updateWorkspaceBreadcrumb(TAB_BREADCRUMBS[tab] || "nyanpen301");
+  updateWorkspaceBreadcrumb(TAB_BREADCRUMBS[tab] || "PEN_ENGLISH");
   syncSidebarSubNav();
   // Show Floating Cat quick-theory helper ONLY on Desktop/Tablet (>=768px) during Quiz & Reading (never overlap Mobile Bottom Nav!)
   const catBtn = document.getElementById("floatingCatBtn");
@@ -234,7 +239,7 @@ export async function switchTab(tab, opts = {}) {
     const isTheory = btn.dataset.btheory === "true";
     const active = btn.dataset.btab === tab
       || (isTheory && (tab === "theory" || tab === "mindmap"))
-      || (isPractice && (tab === "quiz" || tab === "reading" || tab === "writing"));
+      || (isPractice && (tab === "quiz" || tab === "reading" || tab === "writing" || tab === "speaking"));
     const isExam = btn.dataset.btab === "exam";
     btn.className = `mobile-bottom-nav-btn min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] transition ${
       active
@@ -266,6 +271,7 @@ export async function switchTab(tab, opts = {}) {
     else if (tab === "quiz") mod.renderQuiz();
     else if (tab === "reading") mod.renderReading();
     else if (tab === "writing") mod.renderWriting();
+    else if (tab === "speaking") mod.renderSpeaking();
     else if (tab === "theory") mod.renderTheory();
     else if (tab === "flashcards") {
       if (uiState.fcState.subView === "study" && uiState.fcState.deckFilter === "srs_due") {

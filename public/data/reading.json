@@ -90,6 +90,19 @@
         "answer": 1,
         "explanation": "Violet thu hút sự chú ý bằng cách pha trò hài hước ('being a clown') và tỏ ra rất sáng tạo (từng vẽ tay lên tường phòng ăn).",
         "theory": "Đoạn 4: \"Violet, the youngest child, is very independent and learned to get attention by being a clown... confirming the theory's idea that the youngest child is often the most creative!\""
+      },
+      {
+        "id": "r1_q5",
+        "question": "According to Dr. Khurana in paragraph 2, why were first-born children thought to become self-critical?",
+        "options": [
+          "Because they never got along with younger siblings",
+          "Because parents pushed them to succeed",
+          "Because they disliked music and swimming classes",
+          "Because they wanted to be the clown of the family"
+        ],
+        "answer": 1,
+        "explanation": "Tiến sĩ Khurana giải thích con đầu lòng thường trở nên hay tự phê bình vì bố mẹ thúc ép chúng phải thành công.",
+        "theory": "Đoạn 2: \"first children were thought to become self-critical because parents pushed them to succeed\""
       }
     ]
   },
@@ -184,6 +197,19 @@
         "answer": 2,
         "explanation": "Ở Thái Lan và Ấn Độ, mọi người chắp hai lòng bàn tay vào nhau và cúi đầu nhẹ.",
         "theory": "Đoạn 4: \"In Thailand and India, people put the palms of their hands together and bow slightly.\""
+      },
+      {
+        "id": "r2_q5",
+        "question": "How do younger people in the Philippines traditionally show respect to elders?",
+        "options": [
+          "By giving five kisses on the cheek",
+          "By slapping each other on the back",
+          "By taking the older person's hand and touching it to their forehead",
+          "By giving a firm handshake and waving"
+        ],
+        "answer": 2,
+        "explanation": "Ở Philippines, người trẻ thể hiện sự kính trọng bằng cách cầm tay người lớn tuổi và chạm lên trán mình.",
+        "theory": "Đoạn 4: \"In the Philippines, younger people show respect to elders by taking the older person's hand and touching it to their forehead.\""
       }
     ]
   },
@@ -278,6 +304,19 @@
         "answer": 3,
         "explanation": "Alfonso Cuarón chỉ tiết lộ nội dung cảnh quay cho diễn viên trước 1–2 ngày để giữ cảm xúc tự nhiên nhất.",
         "theory": "Đoạn 3: \"waited until just one or two days before shooting to tell his actors about a scene\""
+      },
+      {
+        "id": "r3_q5",
+        "question": "According to paragraph 1, how can a weak screenplay affect movie audiences?",
+        "options": [
+          "It can leave them feeling confused or bored to tears.",
+          "It makes them appreciate special effects even more.",
+          "It encourages them to become screenwriters themselves.",
+          "It always helps actors deliver natural performances."
+        ],
+        "answer": 0,
+        "explanation": "Đoạn 1 nêu rõ kịch bản yếu có thể khiến khán giả cảm thấy bối rối hoặc chán muốn phát khóc.",
+        "theory": "Đoạn 1: \"a weak screenplay can leave audiences feeling confused or bored to tears.\""
       }
     ]
   },
@@ -372,6 +411,19 @@
         "answer": 0,
         "explanation": "Raymond thích trò chuyện và ước chủ nhà ở nhà nhiều hơn, trong khi GourmetGary đánh giá cao việc chủ nhà không gây phiền hà và giữ sự riêng tư.",
         "theory": "Đoạn 2 (\"I'd actually like them to be there more!\") vs. Đoạn 4 (\"they're never in your way\")."
+      },
+      {
+        "id": "r4_q5",
+        "question": "Which convenient location feature does GourmetGary mention in paragraph 4?",
+        "options": [
+          "It is next to an international airport.",
+          "It is within walking distance of a 24/7 supermarket and lots of restaurants.",
+          "It has a private swimming pool in the backyard.",
+          "It includes free shuttle buses to downtown New York."
+        ],
+        "answer": 1,
+        "explanation": "GourmetGary khen vị trí rất tiện lợi: đi bộ được tới siêu thị mở cửa 24/7 và nhiều nhà hàng.",
+        "theory": "Đoạn 4: \"Walking distance to a 24/7 supermarket and lots of restaurants.\""
       }
     ]
   },
@@ -467,6 +519,19 @@
         "answer": 1,
         "explanation": "Malcolm khuyên Amy nhắc bạn bè rằng vẻ đẹp thực sự gồm lòng tốt (kindness), sự hào phóng (generosity) và khiếu hài hước (humor).",
         "theory": "Đoạn 5: \"true beauty — kindness, generosity, and a sense of humor — isn't just skin deep.\""
+      },
+      {
+        "id": "r5_q5",
+        "question": "What is special about the 'Teens Anonymous' online advice column?",
+        "options": [
+          "Readers must upload edited photos with every question.",
+          "Only professional models are allowed to write in.",
+          "Young people can ask questions without sharing their identity.",
+          "It only gives advice about exercise and strict diets."
+        ],
+        "answer": 2,
+        "explanation": "Đoạn 1 giới thiệu Teens Anonymous là chuyên mục tư vấn trực tuyến nơi người trẻ có thể đặt câu hỏi mà không cần tiết lộ danh tính.",
+        "theory": "Đoạn 1: \"an online advice column where young people can ask questions without sharing their identity.\""
       }
     ]
   },
@@ -561,6 +626,19 @@
         "answer": 2,
         "explanation": "Cách tiếp cận thực tế là ăn đa dạng, cân bằng dinh dưỡng, giữ cân nặng hợp lý và thừa nhận ai cũng có lúc 'phá lệ' (everyone cheats from time to time).",
         "theory": "Đoạn 4: \"a commonsense approach: eating a balanced variety of foods... and admitting honestly that everyone cheats from time to time.\""
+      },
+      {
+        "id": "r6_q5",
+        "question": "Besides health and environmental reasons, why do many vegetarians and vegans avoid eating meat?",
+        "options": [
+          "Because meat never contains any nutrients",
+          "Because supermarkets rarely sell poultry or beef",
+          "Because doctors ban all animal products",
+          "For ethical reasons, believing it is wrong to kill animals for food"
+        ],
+        "answer": 3,
+        "explanation": "Đoạn 3 nêu nhiều người ăn chay chọn chế độ ăn vì lý do đạo đức, tin rằng giết động vật làm thức ăn là sai.",
+        "theory": "Đoạn 3: \"Many vegetarians and vegans make dietary choices for ethical reasons, believing it is wrong to kill animals for food.\""
       }
     ]
   },
@@ -655,6 +733,19 @@
         "answer": 3,
         "explanation": "Kiểm tra áp suất lốp thường xuyên giúp tránh bị xẹp lốp/thủng lốp giữa đường (so you don't get a flat tire).",
         "theory": "Đoạn 3: \"check your tire pressure regularly so you don't get a flat tire.\""
+      },
+      {
+        "id": "r7_q5",
+        "question": "According to paragraph 4, why should Sophie never honk angrily or flash her lights at other drivers?",
+        "options": [
+          "Because it distracts them and can trigger road rage",
+          "Because it uses up too much gasoline",
+          "Because it can cause a flat tire immediately",
+          "Because it is only allowed on wet highways"
+        ],
+        "answer": 0,
+        "explanation": "Đoạn 4 cảnh báo bấm còi giận dữ hay nháy đèn sẽ làm tài xế khác mất tập trung và dễ kích hoạt cơn giận dữ trên đường (road rage).",
+        "theory": "Đoạn 4: \"never honk your horn angrily, stare, gesture, or flash your lights — it distracts them and can trigger road rage.\""
       }
     ]
   },
@@ -744,6 +835,19 @@
         "answer": 0,
         "explanation": "Đáp án đúng: \"thought — cho rằng, nghĩ rằng\". Trong ngữ cảnh đọc hiểu, 'figure' = 'think'.",
         "theory": "Từ vựng Reading Unit 8 (Trang T94): figure = think (cho rằng, suy đoán)."
+      },
+      {
+        "id": "r8_q5",
+        "question": "According to the scientists in paragraph 4, why did people return wallets containing $95 even more often?",
+        "options": [
+          "They hoped to receive a bigger reward from the police.",
+          "They knew they would feel guilty and view themselves as dishonest if they kept the cash.",
+          "They thought the plastic wallets were worth more than the money.",
+          "They were afraid of hidden security cameras in every courthouse."
+        ],
+        "answer": 1,
+        "explanation": "Các nhà khoa học kết luận mọi người biết mình sẽ cảm thấy tội lỗi và tự xem bản thân là kẻ không trung thực nếu giữ số tiền lớn.",
+        "theory": "Đoạn 4: \"they knew they would feel guilty and view themselves as dishonest if they kept a wallet containing a large amount of cash.\""
       }
     ]
   },
@@ -838,6 +942,19 @@
         "answer": 1,
         "explanation": "'Glimpse' nghĩa là cái nhìn lướt nhanh, thoáng qua (du khách xếp hàng nhiều giờ để nhìn thoáng qua bức Mona Lisa).",
         "theory": "Từ vựng Reading Unit 9 (Page 107 Exercise C): glimpse = a quick look at something."
+      },
+      {
+        "id": "r9_q5",
+        "question": "How did Scott Wilson originally get the idea to found the Museum of Bad Art (MOBA) in 1994?",
+        "options": [
+          "He inherited a famous painting collection from Paris.",
+          "He won a gold sculpture competition near Boston.",
+          "He found a painting in the street garbage while mainly wanting the frame.",
+          "He bought rejected paintings from the National Museum of China."
+        ],
+        "answer": 2,
+        "explanation": "Năm 1994, Scott Wilson nhặt được một bức tranh ngoài thùng rác đường phố; ban đầu ông chỉ muốn lấy khung tranh nhưng sau đó quyết định tôn vinh nỗ lực của họa sĩ và lập MOBA.",
+        "theory": "Đoạn 3: \"In 1994, Scott Wilson found a painting in the street garbage; he mainly wanted the frame, but he and a friend decided to honor the artist's effort and founded the Museum of Bad Art (MOBA) near Boston.\""
       }
     ]
   },
@@ -932,6 +1049,19 @@
         "answer": 2,
         "explanation": "Kẻ 'troll' không nhằm thảo luận xây dựng mà cố tình chọc giận cộng đồng (strong emotional reactions) và tung tin giả.",
         "theory": "Đoạn 4: \"purely to trigger anger and drive others away. Trolls also spread false news\""
+      },
+      {
+        "id": "r10_q5",
+        "question": "Because trolls spread false news online, what habit does paragraph 4 say is essential?",
+        "options": [
+          "Leaving angry comments in every online group",
+          "Deleting all social media apps immediately",
+          "Sharing celebrity rumors before checking them",
+          "Verifying sources before believing what you read online"
+        ],
+        "answer": 3,
+        "explanation": "Đoạn 4 nhấn mạnh vì kẻ troll tung tin giả nên việc kiểm chứng nguồn tin trước khi tin vào những gì đọc trên mạng là vô cùng thiết yếu.",
+        "theory": "Đoạn 4: \"making it essential to verify sources before believing what you read online.\""
       }
     ]
   }

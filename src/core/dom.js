@@ -28,8 +28,8 @@ export function stripHtml(str) {
 export function showToast(msg, type = "info") {
   const container = document.getElementById("toastContainer");
   if (!container) return;
-  // Cap visible toasts to 2 so notifications never stack over content
-  while (container.children.length >= 2) {
+  // Keep at most 1 active toast so notifications never stack or overlap on rapid actions
+  while (container.children.length >= 1) {
     container.firstElementChild?.remove();
   }
   const el = document.createElement("div");
