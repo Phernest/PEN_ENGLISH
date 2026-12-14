@@ -48,6 +48,42 @@ function shuffleArray(list) {
   return arr;
 }
 
+function getCardKind(card) {
+  if (!card) return "word";
+  if (card.kind === "phrase" || card.kind === "word") return card.kind;
+  const words = String(card.en || "").trim().split(/\s+/).filter(Boolean);
+  return words.length >= 3 ? "phrase" : "word";
+}
+
+function getCardPos(card) {
+  return card && card.pos ? String(card.pos).trim() : "";
+}
+
+function formatEnWithPosPlain(card) {
+  if (!card) return "";
+  const pos = getCardPos(card);
+  return pos ? `${card.en} (${pos})` : card.en;
+}
+
+function formatEnWithPosHtml(card, posCls = "text-lg sm:text-2xl font-bold text-honey-700 align-baseline ml-1.5") {
+  if (!card) return "";
+  const pos = getCardPos(card);
+  return `${escapeHtml(card.en)}${pos ? `<span class="${posCls}">(${escapeHtml(pos)})</span>` : ""}`;
+}
+
+function renderPosBadge(card, prefix = "") {
+  const pos = getCardPos(card);
+  if (!pos) return "";
+  return `<span class="px-2.5 py-0.5 rounded-full bg-honey-100 border border-honey-300/75 text-honey-800 text-xs font-extrabold">${prefix}(${escapeHtml(pos)})</span>`;
+}
+
+function renderKindBadge(card) {
+  const isPhrase = getCardKind(card) === "phrase";
+  return isPhrase
+    ? `<span class="px-2.5 py-0.5 rounded-full bg-[#EFE9FB] border border-[#D8C9F5] text-[#5B3EA6] text-[11px] font-extrabold">Cụm từ</span>`
+    : `<span class="px-2.5 py-0.5 rounded-full bg-[#E8F4EC] border border-[#BFE0C9] text-[#286843] text-[11px] font-extrabold">Từ vựng</span>`;
+}
+
 function getBaseDeckCards(deckFilter) {
   const all = getAllVocabCards();
   if (deckFilter === "unlearned") return all.filter(c => !isCardLearned(c.id));
@@ -70,8 +106,16 @@ function getBaseDeckCards(deckFilter) {
   return [...all];
 }
 
-function getDeckPool(deckFilter) {
+function getKindScopedDeckCards(deckFilter, kindFilter = uiState.fcState.kindFilter) {
   const base = getBaseDeckCards(deckFilter);
+  if (kindFilter === "word" || kindFilter === "phrase") {
+    return base.filter(c => getCardKind(c) === kindFilter);
+  }
+  return base;
+}
+
+function getDeckPool(deckFilter) {
+  const base = getKindScopedDeckCards(deckFilter, uiState.fcState.kindFilter);
   const st = uiState.fcState.studyStatusFilter || "unlearned";
   if (st === "unlearned" && deckFilter !== "learned") {
     return base.filter(c => !isCardLearned(c.id));
@@ -88,8 +132,8 @@ function getBatchesForDeck(deckFilter) {
   return pool.length ? [pool] : [];
 }
 
-function getStudyProgressKey(deckFilter = uiState.fcState.deckFilter, st = uiState.fcState.studyStatusFilter) {
-  return `${deckFilter || "unit_1"}::${st || "unlearned"}`;
+function getStudyProgressKey(deckFilter = uiState.fcState.deckFilter, st = uiState.fcState.studyStatusFilter, kf = uiState.fcState.kindFilter) {
+  return `${deckFilter || "unit_1"}::${st || "unlearned"}::${kf || "all"}`;
 }
 
 function persistVocabStudySession() {
@@ -98,10 +142,10 @@ function persistVocabStudySession() {
   if (!appState.vocabStudyProgress || typeof appState.vocabStudyProgress !== "object") {
     appState.vocabStudyProgress = {};
   }
-  const key = getStudyProgressKey(fc.deckFilter, fc.studyStatusFilter);
+  const key = getStudyProgressKey(fc.deckFilter, fc.studyStatusFilter, fc.kindFilter);
   appState.vocabStudyProgress[key] = {
-    queueIds: Array.isArray(fc.queue) ? fc.queue.slice(0, 300) : [],
-    batchIds: Array.isArray(fc.batchIds) ? fc.batchIds.slice(0, 300) : [],
+    queueIds: Array.isArray(fc.queue) ? fc.queue.slice(0, 800) : [],
+    batchIds: Array.isArray(fc.batchIds) ? fc.batchIds.slice(0, 800) : [],
     activeCardId: fc.activeCardId || null,
     wordStages: { ...(fc.wordStages || {}) },
     shuffleEnabled: fc.shuffleEnabled !== false,
@@ -418,6 +462,11 @@ export function openDeckToStudy(deckFilter, statusFilter = null, opts = {}) {
     return;
   }
   uiState.fcState.deckFilter = deckFilter;
+  if (opts && (opts.kindFilter === "word" || opts.kindFilter === "phrase" || opts.kindFilter === "all")) {
+    uiState.fcState.kindFilter = opts.kindFilter;
+  } else if (!uiState.fcState.kindFilter) {
+    uiState.fcState.kindFilter = "all";
+  }
   // Default to "unlearned" for Unit / All decks so users ALWAYS continue from unlearned words (never forced back to word #1!)
   if (statusFilter) {
     uiState.fcState.studyStatusFilter = statusFilter;
@@ -452,10 +501,12 @@ function resetActiveCardUi() {
   const card = allCards.find(c => c.id === fc.activeCardId);
   if (!card) { fc.mcqOptions = []; return; }
 
+  const cardKind = getCardKind(card);
   const others = allCards.filter(c => c.id !== card.id);
-  const sameUnit = others.filter(c => c.unit === card.unit).sort(() => Math.random() - 0.5);
-  const diffUnit = others.filter(c => c.unit !== card.unit).sort(() => Math.random() - 0.5);
-  const distractors = [...sameUnit, ...diffUnit].slice(0, 3);
+  const sameKindUnit = others.filter(c => c.unit === card.unit && getCardKind(c) === cardKind).sort(() => Math.random() - 0.5);
+  const sameKindOther = others.filter(c => c.unit !== card.unit && getCardKind(c) === cardKind).sort(() => Math.random() - 0.5);
+  const fallbackOthers = others.filter(c => getCardKind(c) !== cardKind).sort(() => Math.random() - 0.5);
+  const distractors = [...sameKindUnit, ...sameKindOther, ...fallbackOthers].slice(0, 3);
   fc.mcqOptions = [card, ...distractors].sort(() => Math.random() - 0.5);
 
   if ((fc.wordStages[card.id] || 1) === 4) {
@@ -1050,7 +1101,27 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
   ];
 
   const hubTab = uiState.fcState.hubViewTab || "table";
+  const hubKindFilter = uiState.fcState.hubKindFilter || "all";
   const nowMs = Date.now();
+  const wordCards = allCards.filter(c => getCardKind(c) === "word");
+  const phraseCards = allCards.filter(c => getCardKind(c) === "phrase");
+  const wordLearnedCnt = wordCards.filter(c => isCardLearned(c.id)).length;
+  const phraseLearnedCnt = phraseCards.filter(c => isCardLearned(c.id)).length;
+  const wordPct = wordCards.length ? Math.round((wordLearnedCnt / wordCards.length) * 100) : 0;
+  const phrasePct = phraseCards.length ? Math.round((phraseLearnedCnt / phraseCards.length) * 100) : 0;
+  const scopedAllCards = hubKindFilter === "all" ? allCards : allCards.filter(c => getCardKind(c) === hubKindFilter);
+  const scopedLearnedCnt = scopedAllCards.filter(c => isCardLearned(c.id)).length;
+  const scopedUnlearnedCnt = Math.max(0, scopedAllCards.length - scopedLearnedCnt);
+  const scopedMasteredCnt = scopedAllCards.filter(c => {
+    const raw = appState.srs[c.id];
+    return raw && raw.lastReviewed && (raw.level || 1) >= 4;
+  }).length;
+  const scopedDueCnt = scopedAllCards.filter(c => {
+    const raw = appState.srs[c.id];
+    return raw && raw.lastReviewed && (raw.due_at ?? raw.due ?? 0) <= nowMs;
+  }).length;
+  const scopedPct = scopedAllCards.length ? Math.round((scopedLearnedCnt / scopedAllCards.length) * 100) : 0;
+
   const histList = Array.isArray(appState.vocabHistory) ? appState.vocabHistory : [];
   const todayStart = new Date();
   todayStart.setHours(0, 0, 0, 0);
@@ -1068,7 +1139,10 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
   };
 
   const unitRows = UNIT_DECK_META.map(m => {
-    const uCards = allCards.filter(c => c.unit === m.unit);
+    const allUnitCards = allCards.filter(c => c.unit === m.unit);
+    const unitWordTotal = allUnitCards.filter(c => getCardKind(c) === "word").length;
+    const unitPhraseTotal = allUnitCards.filter(c => getCardKind(c) === "phrase").length;
+    const uCards = hubKindFilter === "all" ? allUnitCards : allUnitCards.filter(c => getCardKind(c) === hubKindFilter);
     const uLearned = uCards.filter(c => isCardLearned(c.id)).length;
     const uUnlearned = Math.max(0, uCards.length - uLearned);
     const uDue = uCards.filter(c => {
@@ -1081,7 +1155,7 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
     }).length;
     const uPct = uCards.length ? Math.round((uLearned / uCards.length) * 100) : 0;
     const isUnitDone = uCards.length > 0 && uLearned >= uCards.length;
-    return { m, total: uCards.length, uLearned, uUnlearned, uDue, uMastered, uPct, isUnitDone };
+    return { m, total: uCards.length, unitWordTotal, unitPhraseTotal, uLearned, uUnlearned, uDue, uMastered, uPct, isUnitDone };
   });
 
   return `
@@ -1151,7 +1225,7 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
             </p>
           </div>
           <div class="space-y-2">
-            <button type="button" data-open-deck="unit_1" class="hub-deck-btn nyan-olive-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
+            <button type="button" data-open-deck="unit_1" data-open-kind="all" class="hub-deck-btn nyan-olive-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
               <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-play"/></svg>
               <span>Tiếp tục học</span>
             </button>
@@ -1161,6 +1235,61 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
               </button>
               <button type="button" data-vsub="learned" class="fc-subview-btn text-xs font-extrabold text-[#435622] hover:underline">
                 Đã học (${learnedCards.length}) →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. TWO-PART SPLIT: PHẦN 1 TỪ VỰNG (WORDS) & PHẦN 2 CỤM TỪ (PHRASES) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">
+        <div class="rounded-[22px] bg-[#F5FBF6] border border-[#CBE4D3] p-5 flex flex-col justify-between gap-3.5 shadow-xs">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E1F3E7] text-[#22623D] text-[11px] font-extrabold uppercase tracking-wider">Phần 1 • Từ vựng</div>
+              <h3 class="text-lg font-black text-[#1E3B2A]">Từ vựng cốt lõi (${wordCards.length} từ)</h3>
+              <p class="text-xs text-ink-600 leading-relaxed">
+                Từ đơn &amp; danh từ chủ đề chuẩn Connectivity 2 — luôn hiển thị từ loại <strong>(n)</strong>, <strong>(v)</strong>, <strong>(adj)</strong>, <strong>(adv)</strong> khi học &amp; làm bài.
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-white border border-[#CBE4D3] text-xs font-black text-[#22623D] tabular-nums shrink-0">${wordLearnedCnt}/${wordCards.length}</span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="h-2 rounded-full bg-white border border-[#D4E8DA] overflow-hidden">
+              <div class="h-full bg-[#3E8B70] rounded-full transition-all" style="width:${wordPct}%"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-open-deck="unlearned" data-open-kind="word" class="hub-deck-btn nyan-olive-btn px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                <span>Học Từ vựng (${Math.max(0, wordCards.length - wordLearnedCnt)}) →</span>
+              </button>
+              <button type="button" data-browse-kind="word" class="fc-browse-kind-btn text-xs font-extrabold text-[#286843] hover:underline">
+                Xem danh sách từ →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-[#F8F5FD] border border-[#DDD0F4] p-5 flex flex-col justify-between gap-3.5 shadow-xs">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EAE1FA] text-[#5638A1] text-[11px] font-extrabold uppercase tracking-wider">Phần 2 • Cụm từ</div>
+              <h3 class="text-lg font-black text-[#2F1F5C]">Cụm từ &amp; Diễn đạt (${phraseCards.length} cụm)</h3>
+              <p class="text-xs text-ink-600 leading-relaxed">
+                Collocations, Phrasal Verbs, Idioms &amp; Zoom-In Expressions kèm nhãn <strong>(adj + prep)</strong>, <strong>(phr v)</strong>, <strong>(idiom)</strong>, <strong>(expr)</strong>.
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-white border border-[#DDD0F4] text-xs font-black text-[#5638A1] tabular-nums shrink-0">${phraseLearnedCnt}/${phraseCards.length}</span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="h-2 rounded-full bg-white border border-[#E2D8F6] overflow-hidden">
+              <div class="h-full bg-[#7356C2] rounded-full transition-all" style="width:${phrasePct}%"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-open-deck="unlearned" data-open-kind="phrase" class="hub-deck-btn px-4 py-2 rounded-xl bg-[#5B3EA6] hover:bg-[#49308A] text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition">
+                <span>Học Cụm từ (${Math.max(0, phraseCards.length - phraseLearnedCnt)}) →</span>
+              </button>
+              <button type="button" data-browse-kind="phrase" class="fc-browse-kind-btn text-xs font-extrabold text-[#5638A1] hover:underline">
+                Xem danh sách cụm →
               </button>
             </div>
           </div>
@@ -1240,7 +1369,7 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
           <div class="space-y-1.5">
             <h3 class="text-base font-black text-[#2B3318]">Từ hay quên</h3>
             <p class="text-xs text-ink-600 leading-relaxed">
-              ${lapsesCards.length > 0 ? `Hiện có <strong>${lapsesCards.length} từ</strong> bạn từng gõ/chọn nhầm — luyện lại để vá lỗ hổng ngay.` : "Chưa có từ nào sai nhiều! Bạn có thể tra cứu nhanh toàn bộ 272 từ kèm IPA."}
+              ${lapsesCards.length > 0 ? `Hiện có <strong>${lapsesCards.length} từ</strong> bạn từng gõ/chọn nhầm — luyện lại để vá lỗ hổng ngay.` : `Chưa có từ nào sai nhiều! Bạn có thể tra cứu nhanh toàn bộ ${totalCount} mục kèm IPA &amp; từ loại.`}
             </p>
           </div>
           <div>
@@ -1263,18 +1392,31 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
       <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-cream-border">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-ink-900">Bảng thống kê &amp; Theo dõi từ vựng</h2>
-          <p class="text-xs text-ink-500 mt-0.5">Học thẳng cả Unit ngẫu nhiên (tự lọc bỏ từ đã học) • Lưu ngay từng từ sau khi hoàn thành.</p>
+          <p class="text-xs text-ink-500 mt-0.5">Chọn lọc riêng <strong>Từ vựng</strong> hoặc <strong>Cụm từ</strong> theo từng Unit • Lưu ngay từng mục sau khi hoàn thành.</p>
         </div>
-        <div class="inline-flex rounded-full bg-cream-bg p-1 border border-cream-border">
-          <button type="button" data-hub-tab="table" class="fc-hub-tab-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
-            hubTab === "table" ? "bg-white text-ink-900 shadow-nyan-pill" : "text-ink-600 hover:text-ink-900"
-          }">Bảng 10 Unit</button>
-          <button type="button" data-hub-tab="cards" class="fc-hub-tab-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
-            hubTab === "cards" ? "bg-white text-ink-900 shadow-nyan-pill" : "text-ink-600 hover:text-ink-900"
-          }">Dạng thẻ</button>
-          <button type="button" data-hub-tab="history" class="fc-hub-tab-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
-            hubTab === "history" ? "bg-white text-ink-900 shadow-nyan-pill" : "text-ink-600 hover:text-ink-900"
-          }">Lịch sử (${histList.length})</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-full bg-cream-bg p-1 border border-cream-border">
+            ${[
+              ["all", `Tất cả (${totalCount})`],
+              ["word", `Từ vựng (${wordCards.length})`],
+              ["phrase", `Cụm từ (${phraseCards.length})`]
+            ].map(([val, lbl]) => `
+              <button type="button" data-hub-kind="${val}" class="fc-hub-kind-btn px-3 py-1 rounded-full text-xs font-extrabold transition ${
+                hubKindFilter === val ? "bg-honey-500 text-white shadow-xs" : "text-ink-600 hover:text-ink-900"
+              }">${lbl}</button>
+            `).join("")}
+          </div>
+          <div class="inline-flex rounded-full bg-cream-bg p-1 border border-cream-border">
+            <button type="button" data-hub-tab="table" class="fc-hub-tab-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
+              hubTab === "table" ? "bg-white text-ink-900 shadow-nyan-pill" : "text-ink-600 hover:text-ink-900"
+            }">Bảng 10 Unit</button>
+            <button type="button" data-hub-tab="cards" class="fc-hub-tab-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
+              hubTab === "cards" ? "bg-white text-ink-900 shadow-nyan-pill" : "text-ink-600 hover:text-ink-900"
+            }">Dạng thẻ</button>
+            <button type="button" data-hub-tab="history" class="fc-hub-tab-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
+              hubTab === "history" ? "bg-white text-ink-900 shadow-nyan-pill" : "text-ink-600 hover:text-ink-900"
+            }">Lịch sử (${histList.length})</button>
+          </div>
         </div>
       </div>
 
@@ -1300,7 +1442,7 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
                       <span class="w-8 h-8 rounded-xl ${r.isUnitDone ? "bg-leaf-100 text-leaf-700" : "bg-honey-100 text-honey-700"} font-extrabold text-xs inline-flex items-center justify-center shrink-0 tabular-nums">U${r.m.unit}</span>
                       <div class="min-w-0">
                         <div class="font-extrabold text-ink-900 text-[13.5px] leading-snug">${escapeHtml(r.m.shortName)}</div>
-                        <div class="text-[11px] text-ink-500">${r.total} từ chuẩn Connectivity 2</div>
+                        <div class="text-[11px] text-ink-500">${r.unitWordTotal} từ vựng • ${r.unitPhraseTotal} cụm từ</div>
                       </div>
                     </div>
                   </td>
@@ -1321,7 +1463,7 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
                     </div>
                   </td>
                   <td class="py-3 px-3 text-right">
-                    <button type="button" data-open-deck="unit_${r.m.unit}" class="hub-deck-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition whitespace-nowrap ${
+                    <button type="button" data-open-deck="unit_${r.m.unit}" data-open-kind="${hubKindFilter}" class="hub-deck-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition whitespace-nowrap ${
                       r.isUnitDone
                         ? "bg-leaf-50 hover:bg-leaf-600 text-leaf-700 hover:text-white border border-leaf-200"
                         : "bg-honey-500 hover:bg-honey-600 text-white shadow-xs"
@@ -1334,12 +1476,12 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
             </tbody>
             <tfoot>
               <tr class="border-t-2 border-cream-border bg-cream-bg/70 text-xs font-extrabold text-ink-800">
-                <td class="py-3 px-3">TỔNG CỘNG (10 UNIT)</td>
-                <td class="py-3 px-2 text-center text-leaf-700 tabular-nums">${learnedCards.length}/${totalCount}</td>
-                <td class="py-3 px-2 text-center text-honey-700 tabular-nums">${unlearnedCards.length}</td>
-                <td class="py-3 px-2 text-center text-[#2A5E8F] tabular-nums">${counts.mastered}</td>
-                <td class="py-3 px-2 text-center text-rose-700 tabular-nums">${counts.due}</td>
-                <td class="py-3 px-3 tabular-nums">${learnedPct}% hoàn thành</td>
+                <td class="py-3 px-3">TỔNG CỘNG (${hubKindFilter === "word" ? "TỪ VỰNG" : hubKindFilter === "phrase" ? "CỤM TỪ" : "10 UNIT"})</td>
+                <td class="py-3 px-2 text-center text-leaf-700 tabular-nums">${scopedLearnedCnt}/${scopedAllCards.length}</td>
+                <td class="py-3 px-2 text-center text-honey-700 tabular-nums">${scopedUnlearnedCnt}</td>
+                <td class="py-3 px-2 text-center text-[#2A5E8F] tabular-nums">${scopedMasteredCnt}</td>
+                <td class="py-3 px-2 text-center text-rose-700 tabular-nums">${scopedDueCnt}</td>
+                <td class="py-3 px-3 tabular-nums">${scopedPct}% hoàn thành</td>
                 <td class="py-3 px-3 text-right">
                   ${lapsesCards.length > 0 ? `<button type="button" data-open-deck="lapses" class="hub-deck-btn px-3 py-1 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 transition">Từ hay quên (${lapsesCards.length})</button>` : ""}
                 </td>
@@ -1398,7 +1540,7 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
       ` : `
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           ${unitRows.map(r => `
-            <button type="button" data-open-deck="unit_${r.m.unit}" class="hub-deck-btn text-left rounded-3xl ${r.isUnitDone ? "bg-leaf-50/55 border-leaf-500/50" : "bg-[#FCFBF7] border-[#E5DAC2]"} hover:bg-white border hover:border-honey-400 p-4 sm:p-5 shadow-sm hover:-translate-y-0.5 transition flex flex-col justify-between gap-3">
+            <button type="button" data-open-deck="unit_${r.m.unit}" data-open-kind="${hubKindFilter}" class="hub-deck-btn text-left rounded-3xl ${r.isUnitDone ? "bg-leaf-50/55 border-leaf-500/50" : "bg-[#FCFBF7] border-[#E5DAC2]"} hover:bg-white border hover:border-honey-400 p-4 sm:p-5 shadow-sm hover:-translate-y-0.5 transition flex flex-col justify-between gap-3">
               <div class="flex items-start justify-between gap-2 w-full">
                 <div class="min-w-0">
                   <div class="font-extrabold text-base text-ink-900 leading-snug">${r.m.shortName}</div>
@@ -1477,13 +1619,17 @@ function renderVocabBucketList(mode, cards) {
   const q = (uiState.fcState.bucketQuery || "").trim().toLowerCase();
   const uFilter = uiState.fcState.bucketUnit || "all";
   const stFilter = uiState.fcState.bucketStatusFilter || "all";
+  const kFilter = uiState.fcState.bucketKindFilter || "all";
 
   const unitScoped = cards.filter(c => uFilter === "all" || String(c.unit) === uFilter);
-  const dueCount = unitScoped.filter(c => { const s = getCardSrs(c.id); return s.lastReviewed && s.due_at <= now; }).length;
-  const newCount = unitScoped.filter(c => !isCardLearned(c.id)).length;
-  const customCount = unitScoped.filter(c => String(c.id).startsWith("custom_")).length;
+  const wordKindCnt = unitScoped.filter(c => getCardKind(c) === "word").length;
+  const phraseKindCnt = unitScoped.filter(c => getCardKind(c) === "phrase").length;
+  const kindScoped = kFilter === "all" ? unitScoped : unitScoped.filter(c => getCardKind(c) === kFilter);
+  const dueCount = kindScoped.filter(c => { const s = getCardSrs(c.id); return s.lastReviewed && s.due_at <= now; }).length;
+  const newCount = kindScoped.filter(c => !isCardLearned(c.id)).length;
+  const customCount = kindScoped.filter(c => String(c.id).startsWith("custom_")).length;
 
-  const filtered = unitScoped.filter(c => {
+  const filtered = kindScoped.filter(c => {
     if (stFilter === "due") {
       const s = getCardSrs(c.id);
       if (!s.lastReviewed || s.due_at > now) return false;
@@ -1493,7 +1639,7 @@ function renderVocabBucketList(mode, cards) {
       if (!String(c.id).startsWith("custom_")) return false;
     }
     if (!q) return true;
-    return c.en.toLowerCase().includes(q) || c.vi.toLowerCase().includes(q) || (c.ipa || "").toLowerCase().includes(q) || (c.cat || "").toLowerCase().includes(q);
+    return c.en.toLowerCase().includes(q) || c.vi.toLowerCase().includes(q) || (c.ipa || "").toLowerCase().includes(q) || (c.cat || "").toLowerCase().includes(q) || (c.pos || "").toLowerCase().includes(q);
   }).sort((a, b) => {
     const aCust = String(a.id).startsWith("custom_") ? 0 : 1;
     const bCust = String(b.id).startsWith("custom_") ? 0 : 1;
@@ -1501,9 +1647,15 @@ function renderVocabBucketList(mode, cards) {
   });
 
   const pills = [
-    { id: "all", label: "Tất cả", cnt: unitScoped.length, dot: "" },
+    { id: "all", label: "Tất cả", cnt: kindScoped.length, dot: "" },
     ...(isLearned ? [{ id: "due", label: "Đến hạn", cnt: dueCount, dot: "bg-rose-500" }] : [{ id: "new", label: "New", cnt: newCount, dot: "bg-leaf-500" }]),
     ...(customCount > 0 ? [{ id: "custom", label: "Tự tạo", cnt: customCount, dot: "bg-[#6D56AD]" }] : [])
+  ];
+
+  const kindPills = [
+    { id: "all", label: `Tất cả (${unitScoped.length})` },
+    { id: "word", label: `Từ vựng (${wordKindCnt})` },
+    { id: "phrase", label: `Cụm từ (${phraseKindCnt})` }
   ];
 
   return `
@@ -1516,6 +1668,13 @@ function renderVocabBucketList(mode, cards) {
             ${isLearned ? "Từ trong bộ — Đã học" : "Từ trong bộ — Chưa học"}
           </h2>
           <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-full bg-cream-bg p-0.5 border border-[#E5DAC2]">
+              ${kindPills.map(kp => `
+                <button type="button" data-bkind="${kp.id}" class="fc-bucket-kind-pill px-3 py-1 rounded-full text-xs font-extrabold transition ${
+                  kFilter === kp.id ? "bg-ink-900 text-white shadow-xs" : "text-ink-600 hover:text-ink-900"
+                }">${kp.label}</button>
+              `).join("")}
+            </div>
             ${pills.map(p => {
               const active = stFilter === p.id;
               return `
@@ -1611,7 +1770,8 @@ function renderVocabBucketList(mode, cards) {
 
                       <div class="min-w-0 space-y-1 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
-                          <span class="font-extrabold text-base sm:text-lg text-ink-900 leading-none">${escapeHtml(w.en)}</span>
+                          <span class="font-extrabold text-base sm:text-lg text-ink-900 leading-none">${formatEnWithPosHtml(w, "text-xs sm:text-sm font-bold text-honey-700 ml-1")}</span>
+                          ${renderKindBadge(w)}
                           <span class="px-2 py-0.5 rounded-md bg-[#FBF2DC] text-[#8A6721] text-[10.5px] font-extrabold uppercase tracking-wide">${escapeHtml(w.cat)}</span>
                           <span class="text-[11px] font-extrabold uppercase tracking-wider ${isCustom ? "text-[#6D56AD]" : "text-[#2A7B6F]"}">${isCustom ? "TỰ TẠO" : `UNIT ${w.unit}`}</span>
                           <span class="font-mono text-xs text-ink-400 font-semibold">${w.ipa}</span>
@@ -1819,6 +1979,7 @@ function renderSrsReviewView(el) {
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="px-3 py-0.5 rounded-full bg-cream-sand text-ink-700 text-xs font-extrabold">Unit ${card.unit}</span>
+            ${renderKindBadge(card)}
             <span class="px-3 py-0.5 rounded-full bg-[#E5EBFA] text-[#45569B] text-xs font-bold">${escapeHtml(card.cat)}</span>
             <span id="srsCardModeBadge" class="px-3 py-0.5 rounded-full text-xs font-extrabold ${
               cardMode === "typing" ? "bg-honey-100 text-honey-800 border border-honey-200" : "bg-honey-50 text-honey-700 border border-honey-200/70"
@@ -1830,7 +1991,10 @@ function renderSrsReviewView(el) {
         ${cardMode === "typing" ? `
           <div class="space-y-4">
             <div class="space-y-1.5">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-honey-700">Nhìn nghĩa tiếng Việt &amp; gõ lại từ tiếng Anh</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-honey-700">Nhìn nghĩa tiếng Việt &amp; gõ lại tiếng Anh</span>
+                ${renderPosBadge(card, "Từ loại: ")}
+              </div>
               <h2 id="srsTypingPromptVi" class="text-2xl sm:text-4xl font-extrabold text-ink-900 leading-tight">${escapeHtml(card.vi)}</h2>
             </div>
 
@@ -1877,14 +2041,14 @@ function renderSrsReviewView(el) {
             ${sess.typingResult === "correct" ? `
               <div id="srsTypingFeedback" class="p-3.5 rounded-2xl bg-leaf-50 border border-leaf-500/40 flex flex-wrap items-center justify-between gap-2 animate-fade-slide">
                 <div class="text-sm sm:text-base font-extrabold text-leaf-700">
-                  ✓ Chính xác! <span class="text-ink-900">${escapeHtml(card.en)}</span> <span class="font-mono text-xs text-honey-700">${card.ipa}</span>
+                  ✓ Chính xác! <span class="text-ink-900">${formatEnWithPosHtml(card, "text-xs sm:text-sm font-bold text-honey-700 ml-1")}</span> <span class="font-mono text-xs text-honey-700">${card.ipa}</span>
                 </div>
                 <span class="text-xs font-bold text-leaf-600">Chọn mức nhớ (1–4) hoặc nhấn Enter để chấm "Đã nhớ"</span>
               </div>
             ` : sess.typingResult === "wrong" ? `
               <div id="srsTypingFeedback" class="p-3.5 rounded-2xl bg-rose-50 border border-rose-300 flex flex-wrap items-center justify-between gap-2 animate-fade-slide">
                 <div class="text-sm font-bold text-rose-800">
-                  ✗ Chưa khớp — Đáp án đúng: <strong class="text-ink-900 text-base">${escapeHtml(card.en)}</strong> <span class="font-mono text-xs text-honey-700">${card.ipa}</span>
+                  ✗ Chưa khớp — Đáp án đúng: <strong class="text-ink-900 text-base">${formatEnWithPosHtml(card, "text-xs sm:text-sm font-bold text-honey-700 ml-1")}</strong> <span class="font-mono text-xs text-honey-700">${card.ipa}</span>
                 </div>
                 <button id="srsTypingRetryBtn" type="button" class="px-3 py-1 rounded-xl bg-white hover:bg-honey-50 border border-rose-300 text-xs font-extrabold text-rose-800 transition">Gõ lại thử</button>
               </div>
@@ -1892,7 +2056,7 @@ function renderSrsReviewView(el) {
           </div>
         ` : `
           <div class="space-y-4">
-            <h2 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${escapeHtml(card.en)}</h2>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${formatEnWithPosHtml(card)}</h2>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="srsSpeakIpaBtn" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-honey-50 hover:bg-honey-100 border border-honey-200 font-mono text-base font-extrabold text-honey-700 inline-flex items-center gap-1.5">${card.ipa} <svg class="w-4 h-4" aria-hidden="true"><use href="#i-volume-2"/></svg></button>
               <button type="button" id="srsSpeakUsBtn" class="min-h-[36px] px-3 py-1.5 rounded-full bg-white hover:bg-honey-50 border border-cream-border text-xs font-extrabold text-ink-900 inline-flex items-center gap-1 shadow-xs transition"><svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-volume-2"/></svg> US</button>
@@ -2065,7 +2229,7 @@ function render4StageStudyCard(card) {
 
   const stageNames = { 1: "Chặng 1/4 (Ghi nhớ)", 2: "Chặng 2/4 (Trắc nghiệm)", 3: "Chặng 3/4 (Nhập từ)", 4: "Chặng 4/4 (Nhập câu)", 5: "Đã hoàn thành 4/4" };
 
-  const baseDeckCards = getBaseDeckCards(fc.deckFilter);
+  const baseDeckCards = getKindScopedDeckCards(fc.deckFilter, fc.kindFilter);
   const deckLearnedCnt = baseDeckCards.filter(c => isCardLearned(c.id)).length;
   const deckTotalCnt = baseDeckCards.length;
   const deckPct = deckTotalCnt ? Math.round((deckLearnedCnt / deckTotalCnt) * 100) : 0;
@@ -2110,9 +2274,10 @@ function render4StageStudyCard(card) {
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-3 py-0.5 rounded-full bg-honey-100 text-honey-700 text-xs font-extrabold">Chặng 1/4 • Ghi nhớ</span>
                   <span class="px-3 py-0.5 rounded-full bg-cream-sand text-ink-600 text-xs font-extrabold">Unit ${card.unit}</span>
+                  ${renderKindBadge(card)}
                   <span class="px-3 py-0.5 rounded-full bg-[#E5EBFA] text-[#45569B] text-xs font-bold">${card.cat}</span>
                 </div>
-                <h2 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${escapeHtml(card.en)}</h2>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${formatEnWithPosHtml(card)}</h2>
               </div>
               <button id="toggleHideMeaningBtn" type="button" class="min-h-[34px] px-3 py-1 rounded-full bg-white border border-cream-border text-xs font-bold text-ink-700 hover:bg-honey-50 shadow-xs shrink-0">
                 ${fc.hideMeaningFlip ? "Hiện sẵn nghĩa" : `Che nghĩa<span class="hidden sm:inline"> (Space)</span>`}
@@ -2190,20 +2355,24 @@ function render4StageStudyCard(card) {
                 <button type="button" id="fcMcqSpeakSlowBtn" class="tactile-btn px-4 py-2.5 rounded-2xl font-bold text-sm text-ink-700 inline-flex items-center gap-1.5"><svg class="w-4 h-4 text-leaf-600" aria-hidden="true"><use href="#i-turtle"/></svg> 0.7x</button>
               </div>
               <div class="flex flex-wrap items-center gap-2">
+                ${renderKindBadge(card)}
+                ${renderPosBadge(card, "Từ loại: ")}
                 <span class="px-3 py-1 rounded-full bg-[#E5EBFA] text-[#45569B] text-xs font-bold">${card.cat}</span>
                 <button type="button" id="fcMcqIpaBtn" class="px-4 py-1 rounded-full bg-honey-50 hover:bg-honey-100 border border-honey-200 text-xl font-mono text-honey-700 font-extrabold inline-flex items-center gap-1.5">${card.ipa} <svg class="w-4 h-4" aria-hidden="true"><use href="#i-volume-2"/></svg></button>
-                ${answered ? `<span class="text-xl font-extrabold text-ink-900">= ${escapeHtml(card.en)}</span>` : ""}
+                ${answered ? `<span class="text-xl font-extrabold text-ink-900">= ${escapeHtml(formatEnWithPosPlain(card))}</span>` : ""}
               </div>
             ` : `
-              <h2 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${escapeHtml(isEnVi ? card.en : card.vi)}</h2>
+              <h2 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${isEnVi ? formatEnWithPosHtml(card) : escapeHtml(card.vi)}</h2>
               <div class="flex flex-wrap items-center gap-2">
+                ${renderKindBadge(card)}
+                ${!isEnVi ? renderPosBadge(card, "Từ loại: ") : ""}
                 <span class="px-3 py-1 rounded-full bg-[#E5EBFA] text-[#45569B] text-xs font-bold">${card.cat}</span>
                 ${isEnVi ? `
                   <button type="button" id="fcMcqIpaBtn" class="px-3.5 py-1 rounded-full bg-honey-50 hover:bg-honey-100 border border-honey-200 text-base sm:text-lg font-mono text-honey-700 font-extrabold inline-flex items-center gap-1.5">${card.ipa} <svg class="w-4 h-4" aria-hidden="true"><use href="#i-volume-2"/></svg></button>
                   <button type="button" id="fcMcqSpeakBtn" class="px-3 py-1 rounded-full bg-white hover:bg-honey-50 border border-cream-border text-xs font-extrabold text-ink-900">US</button>
                   <button type="button" id="fcMcqSpeakUkBtn" class="px-3 py-1 rounded-full bg-white hover:bg-honey-50 border border-cream-border text-xs font-extrabold text-ink-900">UK</button>
                   <button type="button" id="fcMcqSpeakSlowBtn" class="px-3 py-1 rounded-full bg-cream-sand hover:bg-honey-100 text-xs font-extrabold text-ink-700">0.7x</button>
-                ` : `<span class="text-xs font-bold text-ink-500">Chọn từ tiếng Anh + phiên âm IPA khớp với nghĩa trên</span>`}
+                ` : `<span class="text-xs font-bold text-ink-500">Chọn từ tiếng Anh + từ loại khớp với nghĩa trên</span>`}
               </div>
             `}
           </div>
@@ -2223,7 +2392,7 @@ function render4StageStudyCard(card) {
                     class="fc-mcq-btn text-left p-4 rounded-2xl border-2 transition flex items-center gap-3 ${cls}">
                     <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-extrabold shrink-0 ${kCls}">${oi + 1}</span>
                     <span class="min-w-0">
-                      <span class="block text-base font-bold">${escapeHtml((isEnVi || isAudioIpa) ? opt.vi : opt.en)}</span>
+                      <span class="block text-base font-bold">${(isEnVi || isAudioIpa) ? escapeHtml(opt.vi) : formatEnWithPosHtml(opt, "text-xs font-bold text-honey-700 ml-1")}</span>
                       ${(!isEnVi && !isAudioIpa) ? `<span class="block text-xs font-mono text-honey-600 font-bold mt-0.5">${opt.ipa}</span>` : ""}
                     </span>
                   </button>
@@ -2236,7 +2405,7 @@ function render4StageStudyCard(card) {
             <div class="p-4 rounded-2xl border animate-fade-slide ${isRight ? "bg-leaf-50 border-leaf-500/40" : "bg-rose-50 border-rose-300"} space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="font-extrabold text-sm sm:text-base ${isRight ? "text-leaf-600" : "text-rose-700"}">
-                  ${isRight ? `✓ Chính xác! Lên Chặng 3 (Nhập từ điền khuyết) — ${card.en} ${card.ipa}` : `✗ Chưa đúng — Đáp án: ${card.en} (${card.ipa}) = ${card.vi}. Từ này đã xếp xuống cuối Chặng 2!`}
+                  ${isRight ? `✓ Chính xác! Lên Chặng 3 (Nhập từ điền khuyết) — ${escapeHtml(formatEnWithPosPlain(card))} ${card.ipa}` : `✗ Chưa đúng — Đáp án: ${escapeHtml(formatEnWithPosPlain(card))} (${card.ipa}) = ${escapeHtml(card.vi)}. Từ này đã xếp xuống cuối Chặng 2!`}
                 </div>
                 <button id="fcMcqSpeakAfterBtn" type="button" class="px-3 py-1 rounded-full bg-white border border-cream-border text-xs font-bold text-ink-700 hover:bg-honey-50 inline-flex items-center gap-1">
                   <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-volume-2"/></svg> Nghe lại
@@ -2275,6 +2444,7 @@ function render4StageStudyCard(card) {
           <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-full bg-honey-600 text-white text-xs font-extrabold uppercase">Chặng 3/4 • Nhập từ (Điền khuyết)</span>
+              ${renderKindBadge(card)}
               <span class="px-3 py-1 rounded-full bg-[#E5EBFA] text-[#45569B] text-xs font-bold">${card.cat}</span>
             </div>
             <div class="flex items-center gap-2">
@@ -2288,7 +2458,10 @@ function render4StageStudyCard(card) {
           </div>
 
           <div class="text-center space-y-2.5 pt-1">
-            <div class="text-3xl sm:text-4xl font-extrabold text-ink-900">${escapeHtml(card.vi)}</div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <span class="text-3xl sm:text-4xl font-extrabold text-ink-900">${escapeHtml(card.vi)}</span>
+              ${renderPosBadge(card, "Từ loại: ")}
+            </div>
             <div class="flex flex-wrap items-center justify-center gap-2">
               <button type="button" id="fcRwIpaSpeakBtn" class="px-3.5 py-1 rounded-full bg-honey-50 hover:bg-honey-100 border border-honey-200 font-mono text-sm sm:text-base font-extrabold text-honey-700 inline-flex items-center gap-1.5">${card.ipa} <svg class="w-4 h-4" aria-hidden="true"><use href="#i-volume-2"/></svg></button>
               <button type="button" id="fcRewriteSpeakSlowBtn" class="px-3 py-1 rounded-full bg-cream-sand hover:bg-honey-100 text-xs font-extrabold text-ink-700 inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 text-leaf-600" aria-hidden="true"><use href="#i-turtle"/></svg> 0.7x</button>
@@ -2313,7 +2486,7 @@ function render4StageStudyCard(card) {
           ${checked ? `
             <div class="p-4 rounded-2xl border animate-fade-slide ${isRight ? "bg-leaf-50 border-leaf-500/40" : "bg-rose-50 border-rose-300"} space-y-2.5">
               <div class="font-extrabold text-sm sm:text-base ${isRight ? "text-leaf-600" : "text-rose-700"}">
-                ${isRight ? "✓ Chính xác chính tả! Chuyển sang Chặng 4 (Tự nhập câu theo ngữ cảnh)." : `✗ Chưa đúng chính tả — Đáp án là "${card.en}". Từ này sẽ quay lại ở cuối Chặng 3!`}
+                ${isRight ? `✓ Chính xác chính tả! (${escapeHtml(formatEnWithPosPlain(card))}) — Chuyển sang Chặng 4.` : `✗ Chưa đúng chính tả — Đáp án là "${escapeHtml(formatEnWithPosPlain(card))}". Từ này sẽ quay lại ở cuối Chặng 3!`}
               </div>
               <div class="p-3 rounded-xl bg-white border border-cream-border">${buildWordDiffHtml(fc.rewriteInput, targetStr)}</div>
             </div>
@@ -2366,7 +2539,8 @@ function render4StageStudyCard(card) {
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-1 rounded-full bg-honey-600 text-white text-xs font-extrabold uppercase">Chặng 4/4 • Tự nhập câu (Tùy chọn)</span>
-            <span class="px-3 py-1 rounded-full bg-honey-50 border border-honey-200 text-xs font-extrabold text-honey-700">Từ khóa: ${escapeHtml(card.en)}</span>
+            ${renderKindBadge(card)}
+            <span class="px-3 py-1 rounded-full bg-honey-50 border border-honey-200 text-xs font-extrabold text-honey-700">Từ khóa: ${escapeHtml(formatEnWithPosPlain(card))}</span>
           </div>
           <div class="flex items-center gap-2">
             <span id="fcTileAttemptsBadge" class="px-3 py-1 rounded-full border text-xs font-extrabold inline-flex items-center gap-1.5 ${
@@ -2700,9 +2874,25 @@ export function renderFlashcards() {
       renderFlashcards();
     }));
 
+    el.querySelectorAll(".fc-hub-kind-btn").forEach(btn => btn.addEventListener("click", () => {
+      playKeyClick();
+      uiState.fcState.hubKindFilter = btn.dataset.hubKind || "all";
+      renderFlashcards();
+    }));
+
+    el.querySelectorAll(".fc-browse-kind-btn").forEach(btn => btn.addEventListener("click", () => {
+      playKeyClick();
+      uiState.fcState.bucketKindFilter = btn.dataset.browseKind || "all";
+      uiState.fcState.bucketUnit = "all";
+      uiState.fcState.subView = "unlearned";
+      renderFlashcards();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
+
     el.querySelectorAll(".hub-deck-btn").forEach(btn => btn.addEventListener("click", () => {
       playKeyClick();
-      openDeckToStudy(btn.dataset.openDeck);
+      const kf = btn.dataset.openKind || uiState.fcState.hubKindFilter || "all";
+      openDeckToStudy(btn.dataset.openDeck, null, { kindFilter: kf });
     }));
     return;
   }
@@ -2780,6 +2970,12 @@ export function renderFlashcards() {
       renderFlashcards();
     }));
 
+    el.querySelectorAll(".fc-bucket-kind-pill").forEach(btn => btn.addEventListener("click", () => {
+      playKeyClick();
+      uiState.fcState.bucketKindFilter = btn.dataset.bkind || "all";
+      renderFlashcards();
+    }));
+
     const sInp = document.getElementById("fcBucketSearchInput");
     if (sInp) {
       sInp.addEventListener("keydown", e => { if (e.key.length === 1 || e.key === "Backspace" || e.key === " ") playKeyClick(e.key); });
@@ -2797,7 +2993,7 @@ export function renderFlashcards() {
         openSrsReviewSession();
       } else {
         const targetDeck = uiState.fcState.bucketUnit !== "all" ? `unit_${uiState.fcState.bucketUnit}` : "unlearned";
-        openDeckToStudy(targetDeck, "unlearned");
+        openDeckToStudy(targetDeck, "unlearned", { kindFilter: uiState.fcState.bucketKindFilter || "all" });
       }
     });
     el.querySelectorAll(".ipa-speak-btn").forEach(btn => btn.addEventListener("click", () => {
@@ -2826,7 +3022,11 @@ export function renderFlashcards() {
 
   // ===== UNIFIED FULL-UNIT RANDOM 4-STAGE STUDY ROOM (NO BATCH 1/2/3 SPLITTING!) =====
   const counts = getSrsCounts();
-  const baseDeckCards = getBaseDeckCards(uiState.fcState.deckFilter);
+  const fullDeckCards = getBaseDeckCards(uiState.fcState.deckFilter);
+  const deckWordCnt = fullDeckCards.filter(c => getCardKind(c) === "word").length;
+  const deckPhraseCnt = fullDeckCards.filter(c => getCardKind(c) === "phrase").length;
+  const activeKindFilter = uiState.fcState.kindFilter || "all";
+  const baseDeckCards = getKindScopedDeckCards(uiState.fcState.deckFilter, activeKindFilter);
   const deckLearnedCnt = baseDeckCards.filter(c => isCardLearned(c.id)).length;
   const deckUnlearnedCnt = Math.max(0, baseDeckCards.length - deckLearnedCnt);
   const deckPool = getDeckPool(uiState.fcState.deckFilter);
@@ -2908,16 +3108,29 @@ export function renderFlashcards() {
       <!-- Band 2: Full-Unit Controls (NO Batch 1/2/3! Status Filter + Shuffle + Visual Unit Tracker Table) -->
       <div class="px-4 sm:px-6 py-2.5 bg-white border-b border-cream-border space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="inline-flex rounded-full bg-cream-bg p-0.5 border border-cream-border">
-            ${[
-              ["unlearned", `Chưa học (${deckUnlearnedCnt})`],
-              ["learned", `Đã học (${deckLearnedCnt})`],
-              ["all", `Tất cả (${baseDeckCards.length})`]
-            ].map(([val, lbl]) => `
-              <button type="button" data-stfilter="${val}" class="fc-stfilter-btn min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold transition ${
-                activeFilter === val ? "bg-ink-900 text-white shadow-xs" : "text-ink-600 hover:text-ink-900"
-              }">${lbl}</button>
-            `).join("")}
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-full bg-cream-bg p-0.5 border border-cream-border">
+              ${[
+                ["all", `Tất cả (${fullDeckCards.length})`],
+                ["word", `Từ vựng (${deckWordCnt})`],
+                ["phrase", `Cụm từ (${deckPhraseCnt})`]
+              ].map(([val, lbl]) => `
+                <button type="button" data-kindfilter="${val}" class="fc-kindfilter-btn min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold transition ${
+                  activeKindFilter === val ? "bg-honey-500 text-white shadow-xs" : "text-ink-600 hover:text-ink-900"
+                }">${lbl}</button>
+              `).join("")}
+            </div>
+            <div class="inline-flex rounded-full bg-cream-bg p-0.5 border border-cream-border">
+              ${[
+                ["unlearned", `Chưa học (${deckUnlearnedCnt})`],
+                ["learned", `Đã học (${deckLearnedCnt})`],
+                ["all", `Tất cả (${baseDeckCards.length})`]
+              ].map(([val, lbl]) => `
+                <button type="button" data-stfilter="${val}" class="fc-stfilter-btn min-h-[34px] px-3 py-1 rounded-full text-xs font-extrabold transition ${
+                  activeFilter === val ? "bg-ink-900 text-white shadow-xs" : "text-ink-600 hover:text-ink-900"
+                }">${lbl}</button>
+              `).join("")}
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -2951,7 +3164,8 @@ export function renderFlashcards() {
                       <span class="text-[11px] font-bold text-ink-400 w-5 tabular-nums">${wi + 1}.</span>
                       <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="font-extrabold text-ink-900">${escapeHtml(w.en)}</span>
+                          <span class="font-extrabold text-ink-900">${formatEnWithPosHtml(w, "text-[11px] font-bold text-honey-700 ml-1")}</span>
+                          ${renderKindBadge(w)}
                           <span class="font-mono text-[11px] text-honey-700">${w.ipa}</span>
                           ${isCur ? `<span class="px-1.5 py-0.5 rounded bg-honey-500 text-white text-[10px] font-extrabold">Đang học • Chặng ${curStage}/4</span>` : ""}
                         </div>
@@ -2994,6 +3208,14 @@ export function renderFlashcards() {
     const nextC = getAllVocabCards().find(c => c.id === uiState.fcState.activeCardId);
     autoSpeakCardIfEnabled(nextC);
   });
+  el.querySelectorAll(".fc-kindfilter-btn").forEach(btn => btn.addEventListener("click", () => {
+    playKeyClick();
+    uiState.fcState.kindFilter = btn.dataset.kindfilter || "all";
+    buildFlashcardQueue(false);
+    renderFlashcards();
+    const nextC = getAllVocabCards().find(c => c.id === uiState.fcState.activeCardId);
+    autoSpeakCardIfEnabled(nextC);
+  }));
   el.querySelectorAll(".fc-stfilter-btn").forEach(btn => btn.addEventListener("click", () => {
     playKeyClick();
     uiState.fcState.studyStatusFilter = btn.dataset.stfilter;
@@ -3003,7 +3225,7 @@ export function renderFlashcards() {
     autoSpeakCardIfEnabled(nextC);
   }));
   document.getElementById("fcDeckSelect")?.addEventListener("change", e => {
-    openDeckToStudy(e.target.value);
+    openDeckToStudy(e.target.value, null, { kindFilter: uiState.fcState.kindFilter || "all" });
   });
   document.getElementById("fcShuffleUnitBtn")?.addEventListener("click", () => {
     playKeyClick();
@@ -3307,11 +3529,15 @@ export function renderDictionary(hostEl = null) {
   const el = hostEl || document.getElementById("fcEmbeddedDictHost") || document.getElementById("view-dictionary");
   if (!el) return;
   const q = uiState.dictState.query.trim().toLowerCase();
+  const dKind = uiState.dictState.kindFilter || "all";
   const allDictCards = getAllVocabCards();
-  let filtered = allDictCards.filter(v => {
-    if (uiState.dictState.unitFilter !== "all" && String(v.unit) !== uiState.dictState.unitFilter) return false;
+  const unitScopedDict = allDictCards.filter(v => uiState.dictState.unitFilter === "all" || String(v.unit) === uiState.dictState.unitFilter);
+  const dictWordCnt = unitScopedDict.filter(v => getCardKind(v) === "word").length;
+  const dictPhraseCnt = unitScopedDict.filter(v => getCardKind(v) === "phrase").length;
+  let filtered = unitScopedDict.filter(v => {
+    if (dKind !== "all" && getCardKind(v) !== dKind) return false;
     if (!q) return true;
-    return v.en.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q) || v.cat.toLowerCase().includes(q) || v.ex.toLowerCase().includes(q);
+    return v.en.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q) || v.cat.toLowerCase().includes(q) || v.ex.toLowerCase().includes(q) || (v.pos || "").toLowerCase().includes(q);
   });
   if (filtered.length === 0) filtered = [];
   let selected = filtered.find(v => v.id === uiState.dictState.selectedId) || filtered[0] || allDictCards[0];
@@ -3342,12 +3568,25 @@ export function renderDictionary(hostEl = null) {
         </button>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        ${[["all", `Tất cả (${db.VOCAB_CARDS.length})`], ["1", "U1"], ["2", "U2"], ["3", "U3"], ["4", "U4"], ["5", "U5"], ["6", "U6"], ["7", "U7"], ["8", "U8"], ["9", "U9"], ["10", "U10"]].map(([val, lbl]) => `
-          <button type="button" data-dunit="${val}" class="dict-unit-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ${
-            uiState.dictState.unitFilter === val ? "bg-ink-900 text-white shadow-sm" : "bg-white/90 text-ink-700 hover:bg-white border border-cream-border"
-          }">${lbl}</button>
-        `).join("")}
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          ${[["all", `Tất cả (${allDictCards.length})`], ["1", "U1"], ["2", "U2"], ["3", "U3"], ["4", "U4"], ["5", "U5"], ["6", "U6"], ["7", "U7"], ["8", "U8"], ["9", "U9"], ["10", "U10"]].map(([val, lbl]) => `
+            <button type="button" data-dunit="${val}" class="dict-unit-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ${
+              uiState.dictState.unitFilter === val ? "bg-ink-900 text-white shadow-sm" : "bg-white/90 text-ink-700 hover:bg-white border border-cream-border"
+            }">${lbl}</button>
+          `).join("")}
+        </div>
+        <div class="inline-flex rounded-full bg-white p-0.5 border border-cream-border shadow-xs">
+          ${[
+            ["all", `Tất cả (${unitScopedDict.length})`],
+            ["word", `Từ vựng (${dictWordCnt})`],
+            ["phrase", `Cụm từ (${dictPhraseCnt})`]
+          ].map(([val, lbl]) => `
+            <button type="button" data-dkind="${val}" class="dict-kind-btn px-3 py-1 rounded-full text-xs font-extrabold transition ${
+              dKind === val ? "bg-honey-500 text-white shadow-xs" : "text-ink-600 hover:text-ink-900"
+            }">${lbl}</button>
+          `).join("")}
+        </div>
       </div>
     </div>
 
@@ -3361,7 +3600,8 @@ export function renderDictionary(hostEl = null) {
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-2">
               <div class="flex flex-wrap items-center gap-2.5">
-                <h2 class="text-4xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${escapeHtml(selected.en)}</h2>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${formatEnWithPosHtml(selected)}</h2>
+                ${renderKindBadge(selected)}
                 <span class="px-3 py-1 rounded-full bg-cream-sand text-ink-700 text-xs font-extrabold">Unit ${selected.unit}</span>
                 <span class="px-3 py-1 rounded-full bg-leaf-100 text-leaf-600 text-xs font-extrabold">${selected.cat}</span>
               </div>
@@ -3420,7 +3660,7 @@ export function renderDictionary(hostEl = null) {
               ${filtered.map(w => `
                 <button type="button" data-dsel="${w.id}" class="cv-auto-card dict-pick-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
                   w.id === selected.id ? "bg-honey-500 text-white border-honey-500" : "bg-white text-ink-700 border-cream-border hover:bg-honey-50"
-                }">${escapeHtml(w.en)}</button>
+                }">${escapeHtml(w.en)}${w.pos ? ` <span class="text-[11px] opacity-80">(${escapeHtml(w.pos)})</span>` : ""}</button>
               `).join("")}
             </div>
           </div>
@@ -3436,7 +3676,7 @@ export function renderDictionary(hostEl = null) {
               ${sameUnitWords.map(w => `
                 <button type="button" data-dsel="${w.id}" class="cv-auto-card dict-pick-btn w-full text-left p-3 rounded-2xl bg-white/95 hover:bg-white border border-cream-border transition flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="font-extrabold text-sm text-ink-900 truncate">${escapeHtml(w.en)} <span class="font-mono text-xs text-honey-600 font-semibold">${w.ipa}</span></div>
+                    <div class="font-extrabold text-sm text-ink-900 truncate">${formatEnWithPosHtml(w, "text-[11px] font-bold text-honey-700 ml-1")} <span class="font-mono text-xs text-honey-600 font-semibold">${w.ipa}</span></div>
                     <div class="text-xs text-ink-500 truncate">${escapeHtml(w.vi)}</div>
                   </div>
                   <svg class="w-4 h-4 text-ink-400 shrink-0" aria-hidden="true"><use href="#i-chevron-right"/></svg>
@@ -3454,7 +3694,7 @@ export function renderDictionary(hostEl = null) {
               ${(sameCatWords.length ? sameCatWords : db.VOCAB_CARDS.slice(0, 5)).map(w => `
                 <button type="button" data-dsel="${w.id}" class="cv-auto-card dict-pick-btn w-full text-left p-3 rounded-2xl bg-white/95 hover:bg-white border border-[#CFE1F0] transition flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="font-extrabold text-sm text-ink-900 truncate">${escapeHtml(w.en)}</div>
+                    <div class="font-extrabold text-sm text-ink-900 truncate">${formatEnWithPosHtml(w, "text-[11px] font-bold text-honey-700 ml-1")}</div>
                     <div class="text-xs text-ink-500 truncate">${escapeHtml(w.vi)}</div>
                   </div>
                   <svg class="w-4 h-4 text-ink-400 shrink-0" aria-hidden="true"><use href="#i-chevron-right"/></svg>
@@ -3478,10 +3718,15 @@ export function renderDictionary(hostEl = null) {
   document.getElementById("dictClearBtn").addEventListener("click", () => {
     uiState.dictState.query = "";
     uiState.dictState.unitFilter = "all";
+    uiState.dictState.kindFilter = "all";
     renderDictionary();
   });
   el.querySelectorAll(".dict-unit-btn").forEach(btn => btn.addEventListener("click", () => {
     uiState.dictState.unitFilter = btn.dataset.dunit;
+    renderDictionary();
+  }));
+  el.querySelectorAll(".dict-kind-btn").forEach(btn => btn.addEventListener("click", () => {
+    uiState.dictState.kindFilter = btn.dataset.dkind || "all";
     renderDictionary();
   }));
   el.querySelectorAll(".dict-pick-btn").forEach(btn => btn.addEventListener("click", () => {

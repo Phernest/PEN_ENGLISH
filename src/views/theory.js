@@ -306,7 +306,7 @@ function renderCoreMindsetCard(cm, compact = false) {
   `;
 }
 
-const UNIT_VOCAB_FALLBACK_COUNTS = { 1: 27, 2: 24, 3: 26, 4: 26, 5: 34, 6: 27, 7: 27, 8: 25, 9: 28, 10: 28 };
+const UNIT_VOCAB_FALLBACK_COUNTS = { 1: 86, 2: 77, 3: 64, 4: 64, 5: 68, 6: 72, 7: 71, 8: 64, 9: 70, 10: 83 };
 
 export function buildTheoryUnitMarkup(unitObj, compact = false, sectionMode = "all") {
   const unitVocab = (typeof getAllVocabCards === "function" ? getAllVocabCards() : db.VOCAB_CARDS).filter(v => v.unit === unitObj.unit);
@@ -581,7 +581,7 @@ export function buildTheoryUnitMarkup(unitObj, compact = false, sectionMode = "a
                       <svg class="w-4 h-4" aria-hidden="true"><use href="#i-volume-2"/></svg>
                     </button>
                     <div class="min-w-0">
-                      <div class="font-extrabold text-ink-900 text-base truncate">${escapeHtml(v.en)}</div>
+                      <div class="font-extrabold text-ink-900 text-base truncate">${escapeHtml(v.en)}${v.pos ? ` <span class="text-xs font-bold text-honey-700">(${escapeHtml(v.pos)})</span>` : ""}</div>
                       <button type="button" data-speak="${escapeHtml(v.en)}" class="speak-btn inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-honey-50 hover:bg-honey-100 border border-honey-200 text-xs text-honey-700 font-mono font-semibold transition" title="Nghe phát âm IPA">${escapeHtml(v.ipa)}</button>
                     </div>
                   </div>

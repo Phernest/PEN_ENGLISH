@@ -11,7 +11,8 @@ import {
   saveState,
   setStateSavedListener,
   setStateCloudSyncListener,
-  getAllVocabCards
+  getAllVocabCards,
+  getTotalVocabCount
 } from "./core/store.js";
 import { initSupabaseAuth, subscribeAuth } from "./core/supabase.js";
 import { pullAndMergeFromCloud, scheduleCloudSync, resetSyncSession, subscribeSyncStatus } from "./core/sync.js";
@@ -145,7 +146,7 @@ export function updateSidebarProgressUi() {
   const answeredQ = Object.keys(appState.quizProgress || {}).length;
   const learnedV = Object.values(appState.srs || {}).filter(s => s && s.lastReviewed).length;
   const answeredR = Object.keys(appState.readingProgress || {}).length;
-  const totalUnitsWeight = 500 + 272 + (db.TOTAL_READING_QUESTIONS || 50);
+  const totalUnitsWeight = 500 + getTotalVocabCount() + (db.TOTAL_READING_QUESTIONS || 50);
   const doneTotal = answeredQ + learnedV + answeredR;
   const rawPct = Math.round((doneTotal / totalUnitsWeight) * 100);
   const pct = doneTotal > 0 && rawPct === 0 ? 1 : Math.min(100, rawPct);

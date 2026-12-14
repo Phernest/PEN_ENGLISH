@@ -307,6 +307,9 @@ export const uiState = {
     bucketQuery: "",
     bucketUnit: "all",
     bucketStatusFilter: "all",
+    bucketKindFilter: "all", // "all" | "word" | "phrase"
+    hubKindFilter: "all", // "all" | "word" | "phrase"
+    kindFilter: "all", // "all" | "word" | "phrase"
     expandedBucketId: null,
     inlineSrsIdx: 0,
     inlineSrsRevealed: false,
@@ -349,6 +352,7 @@ export const uiState = {
   dictState: {
     query: "",
     unitFilter: "all",
+    kindFilter: "all",
     selectedId: "v1_1"
   }
 };

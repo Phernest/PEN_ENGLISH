@@ -443,7 +443,7 @@ function renderCoachPanelBody(tab, unitObj, topic, coach, draft, analysis, unitV
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-500">Kho từ Unit ${unitObj.unit} mở rộng (bấm để chèn)</div>
           <div class="flex flex-wrap gap-1.5">
             ${unitVocab.map(v => `
-              <button type="button" data-insert-text="${escapeHtml(v.en)}" class="wr-insert-chip px-2.5 py-1 rounded-lg bg-gray-50 hover:bg-honey-50 border border-cream-border hover:border-honey-300 text-xs font-semibold text-gray-800 hover:text-honey-700 transition" title="${escapeHtml(v.vi)} (${escapeHtml(v.ipa)})">${escapeHtml(v.en)}</button>
+              <button type="button" data-insert-text="${escapeHtml(v.en)}" class="wr-insert-chip px-2.5 py-1 rounded-lg bg-gray-50 hover:bg-honey-50 border border-cream-border hover:border-honey-300 text-xs font-semibold text-gray-800 hover:text-honey-700 transition" title="${escapeHtml(v.vi)} (${escapeHtml(v.ipa)})">${escapeHtml(v.en)}${v.pos ? ` <span class="text-[10.5px] font-bold text-honey-700">(${escapeHtml(v.pos)})</span>` : ""}</button>
             `).join("")}
           </div>
         </div>
