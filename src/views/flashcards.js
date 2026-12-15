@@ -1249,7 +1249,7 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
               <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E1F3E7] text-[#22623D] text-[11px] font-extrabold uppercase tracking-wider">Phần 1 • Từ vựng</div>
               <h3 class="text-lg font-black text-[#1E3B2A]">Từ vựng cốt lõi (${wordCards.length} từ)</h3>
               <p class="text-xs text-ink-600 leading-relaxed">
-                Từ đơn &amp; danh từ chủ đề chuẩn Connectivity 2 — luôn hiển thị từ loại <strong>(n)</strong>, <strong>(v)</strong>, <strong>(adj)</strong>, <strong>(adv)</strong> khi học &amp; làm bài.
+                Từ vựng bài học trọng tâm Connectivity 2 (chọn lọc, bỏ từ thừa hội thoại) — luôn hiển thị từ loại <strong>(n)</strong>, <strong>(v)</strong>, <strong>(adj)</strong>, <strong>(adv)</strong>.
               </p>
             </div>
             <span class="px-2.5 py-1 rounded-xl bg-white border border-[#CBE4D3] text-xs font-black text-[#22623D] tabular-nums shrink-0">${wordLearnedCnt}/${wordCards.length}</span>
@@ -1273,9 +1273,9 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
           <div class="flex items-start justify-between gap-3">
             <div class="space-y-1">
               <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EAE1FA] text-[#5638A1] text-[11px] font-extrabold uppercase tracking-wider">Phần 2 • Cụm từ</div>
-              <h3 class="text-lg font-black text-[#2F1F5C]">Cụm từ &amp; Diễn đạt (${phraseCards.length} cụm)</h3>
+              <h3 class="text-lg font-black text-[#2F1F5C]">Cụm từ trọng tâm (${phraseCards.length} cụm)</h3>
               <p class="text-xs text-ink-600 leading-relaxed">
-                Collocations, Phrasal Verbs, Idioms &amp; Zoom-In Expressions kèm nhãn <strong>(adj + prep)</strong>, <strong>(phr v)</strong>, <strong>(idiom)</strong>, <strong>(expr)</strong>.
+                Collocations, Phrasal Verbs &amp; Idioms đáng chú ý hay ra thi — kèm nhãn <strong>(adj + prep)</strong>, <strong>(v + prep)</strong>, <strong>(phr v)</strong>, <strong>(idiom)</strong>.
               </p>
             </div>
             <span class="px-2.5 py-1 rounded-xl bg-white border border-[#DDD0F4] text-xs font-black text-[#5638A1] tabular-nums shrink-0">${phraseLearnedCnt}/${phraseCards.length}</span>

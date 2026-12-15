@@ -2,7 +2,7 @@ import { fetchDataFile } from "@data-source";
 
 // Static lightweight counts available immediately at boot (before lazy-loading heavy JSONs)
 export const DATASET_META = {
-  vocabCount: 719,
+  vocabCount: 387,
   quizCount: 500,
   readingCount: 10,
   writingCount: 50,

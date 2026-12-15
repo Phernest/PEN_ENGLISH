@@ -306,7 +306,7 @@ function renderCoreMindsetCard(cm, compact = false) {
   `;
 }
 
-const UNIT_VOCAB_FALLBACK_COUNTS = { 1: 86, 2: 77, 3: 64, 4: 64, 5: 68, 6: 72, 7: 71, 8: 64, 9: 70, 10: 83 };
+const UNIT_VOCAB_FALLBACK_COUNTS = { 1: 43, 2: 43, 3: 33, 4: 38, 5: 42, 6: 38, 7: 36, 8: 34, 9: 40, 10: 40 };
 
 export function buildTheoryUnitMarkup(unitObj, compact = false, sectionMode = "all") {
   const unitVocab = (typeof getAllVocabCards === "function" ? getAllVocabCards() : db.VOCAB_CARDS).filter(v => v.unit === unitObj.unit);
