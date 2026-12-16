@@ -7,8 +7,10 @@ export const DATASET_META = {
   readingCount: 10,
   writingCount: 50,
   speakingCount: 20,
-  examVgCount: 30,
+  examVgCount: 40,
   examReadingCount: 2,
+  feCloneCount: 10,
+  feCloneQuestionCount: 400,
   guidedCount: 30
 };
 
@@ -34,6 +36,8 @@ export const db = {
   WRITING_MASTER_GUIDE: null,
   EXAM_EXCLUSIVE_VG: [],
   EXAM_EXCLUSIVE_READING: [],
+  FE_CLONE_EXAMS: [],
+  FE_CLONE_QMAP: {},
   KNOWLEDGE_GRAPH: null,
   SPEAKING_DATA: null
 };
@@ -85,6 +89,16 @@ export function loadDataset(name) {
         db.EXAM_EXCLUSIVE_VG = data.EXAM_EXCLUSIVE_VG;
         db.EXAM_EXCLUSIVE_READING = data.EXAM_EXCLUSIVE_READING;
         break;
+      case "fe-clones": {
+        const list = Array.isArray(data?.FE_CLONE_EXAMS) ? data.FE_CLONE_EXAMS : [];
+        db.FE_CLONE_EXAMS = list;
+        const qmap = {};
+        list.forEach(ex => {
+          (ex.questions || []).forEach(q => { qmap[q.id] = q; });
+        });
+        db.FE_CLONE_QMAP = qmap;
+        break;
+      }
       case "knowledge-graph":
         db.KNOWLEDGE_GRAPH = data;
         break;
@@ -117,7 +131,7 @@ export async function ensureDatasets(names) {
   await Promise.all(names.map(loadDataset));
 }
 
-const PRELOAD_CORE_LIST = ["study-plan", "workbook", "theory", "vocab", "knowledge-graph", "reading", "quiz", "writing", "exam", "speaking"];
+const PRELOAD_CORE_LIST = ["study-plan", "workbook", "theory", "vocab", "knowledge-graph", "reading", "quiz", "writing", "exam", "fe-clones", "speaking"];
 let _preloaded = false;
 export function preloadCoreDatasets() {
   if (_preloaded) return;

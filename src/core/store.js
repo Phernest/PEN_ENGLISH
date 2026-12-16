@@ -266,6 +266,9 @@ export const uiState = {
   readingHelperTab: "questions",
   activeTheoryUnit: 1,
   theoryViewMode: "scroll", // Simplified single Vertical Split-View mode
+  theoryLeftTab: "mindset", // "mindset" | "formulas" | "examples" | "traps"
+  theoryExampleFilter: "all",
+  theoryCheatsheetOpen: false,
   theoryPracticeTab: "recognize", // "recognize" | "apply" | "fix"
   theoryHideVi: false,
   theoryUnitDropdownOpen: false,

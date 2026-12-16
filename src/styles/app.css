@@ -662,62 +662,93 @@ body.exam-focus-mode #floatingCatBtn {
 }
 
 /* ============================================================================
- * Notion / Obsidian Flat Editorial Theory Primitives (PEN_ENGLISH)
- * Zero nested boxes — hierarchy driven by typography, whitespace & flat tints
+ * Warm Minimalist Editorial Theory Primitives (PEN_ENGLISH)
+ * Palette: Warm Ivory (#FFFEFB), Sand (#F7F5F0 / #F5F2EB / #F6EFE6),
+ * Terracotta (#C2592B), Charcoal (#2D2D2D / #333333), Muted Gray (#787774),
+ * Soft Exception Yellow (#FFFBEB / #FFF9E6), Alert Rose (#FEF2F2 / #FDF2F2)
  * ============================================================================ */
 .notion-sheet {
   background: #FFFEFB;
-  border: 1px solid rgba(47, 62, 40, 0.11);
-  border-radius: 22px;
-  box-shadow: 0 1px 2px rgba(34, 28, 18, 0.03);
+  border: 1px solid #E5E0D8;
+  border-radius: 20px;
+  box-shadow: 0 1px 3px rgba(45, 45, 45, 0.03);
+  color: #333333;
+}
+.notion-sheet strong {
+  color: #2D2D2D;
+  font-weight: 700;
 }
 .notion-section + .notion-section {
-  margin-top: 2rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid rgba(47, 62, 40, 0.09);
+  margin-top: 2.15rem;
+  padding-top: 1.85rem;
+  border-top: 1px solid #EAE5DC;
 }
 .notion-quote {
-  border-left: 3px solid #2F3E28;
-  background: #F7F4EC;
-  padding: 12px 16px;
+  border-left: 3px solid #C6BDB0;
+  background: #FAF7F0;
+  padding: 13px 16px;
   border-radius: 0 8px 8px 0;
 }
+.notion-formula-card {
+  background: #F7F5F0;
+  border: 1px solid #EAE5DC;
+  border-radius: 10px;
+  padding: 13px 16px;
+}
 .notion-code-block {
-  background: #F3EFE6;
+  background: #F7F5F0;
   border-radius: 10px;
   padding: 14px 18px;
-  border: none;
+  border: 1px solid #EAE5DC;
 }
 .notion-code-formula {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 13.5px;
-  line-height: 1.6;
-  color: #2B3318;
+  line-height: 1.65;
+  color: #2D2D2D;
   font-weight: 600;
 }
 .notion-code-formula .notion-sym {
-  color: #C25E28;
+  color: #C2592B;
   font-weight: 700;
   white-space: nowrap;
 }
+.notion-formula-ex {
+  font-size: 13.5px;
+  font-style: italic;
+  color: #333333;
+  line-height: 1.6;
+}
 .notion-inline-code,
-.notion-sheet code {
+.notion-sheet code,
+.notion-sheet .wb-prose code {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  background: rgba(135, 131, 120, 0.14);
-  color: #C25E28;
+  background: #F6EFE6;
+  color: #C2592B;
   padding: 1.5px 6px;
   border-radius: 4px;
   border: none;
   font-size: 0.87em;
   font-weight: 600;
 }
+.notion-sheet .wb-prose u {
+  text-decoration: none;
+  border-bottom: 2px solid #C2592B;
+  padding-bottom: 1px;
+  font-weight: 700;
+  color: #2D2D2D;
+}
 .notion-hl,
-.notion-sheet .hl-yellow {
-  background: #FEF0C7;
-  color: #1F2937;
-  padding: 1px 4px;
-  border-radius: 3px;
-  font-weight: 600;
+.notion-sheet .hl-yellow,
+.notion-exc-mark {
+  background: #FFF9E6;
+  color: #2D2D2D;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.notion-callout-warn .notion-exc-mark {
+  background: #FDEFB8;
 }
 .notion-sheet .hl-green,
 .notion-sheet .hl-rose,
@@ -727,25 +758,25 @@ body.exam-focus-mode #floatingCatBtn {
   border-radius: 0;
   font-weight: 700;
 }
-.notion-sheet .hl-green { color: #266039; }
-.notion-sheet .hl-rose { color: #A61B38; }
+.notion-sheet .hl-green { color: #1F7A4C; }
+.notion-sheet .hl-rose { color: #DC2626; }
 .notion-sheet .hl-sky { color: #1E4E79; }
 .notion-callout-warn {
-  background: #FEF9E7;
-  border-radius: 8px;
+  background: #FFFBEB;
+  border: 1px solid #F3E2B3;
+  border-radius: 10px;
   padding: 14px 16px;
-  border: none;
 }
 .notion-callout-danger {
-  background: #FDF2F2;
-  border-radius: 8px;
+  background: #FEF2F2;
+  border: 1px solid #F8D0D0;
+  border-radius: 10px;
   padding: 14px 16px;
-  border: none;
 }
 .notion-table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid rgba(47, 62, 40, 0.11);
+  border: 1px solid #E5E0D8;
   border-radius: 8px;
   overflow: hidden;
   font-size: 13.5px;
@@ -753,10 +784,11 @@ body.exam-focus-mode #floatingCatBtn {
 .notion-table th,
 .notion-table td {
   padding: 12px 14px;
-  border-bottom: 1px solid rgba(47, 62, 40, 0.09);
-  border-right: 1px solid rgba(47, 62, 40, 0.07);
+  border-bottom: 1px solid #E5E0D8;
+  border-right: 1px solid #E5E0D8;
   vertical-align: top;
   text-align: left;
+  color: #333333;
 }
 .notion-table th:last-child,
 .notion-table td:last-child {
@@ -766,14 +798,14 @@ body.exam-focus-mode #floatingCatBtn {
   border-bottom: none;
 }
 .notion-table thead th {
-  background: #F7F4EC;
+  background: #F5F2EB;
   font-weight: 700;
-  color: #2F3E28;
+  color: #2D2D2D;
   font-size: 12.5px;
 }
 .notion-toggle {
-  border-top: 1px solid rgba(47, 62, 40, 0.08);
-  border-bottom: 1px solid rgba(47, 62, 40, 0.08);
+  border-top: 1px solid #E5E0D8;
+  border-bottom: 1px solid #E5E0D8;
   padding: 2px 0;
 }
 .notion-toggle + .notion-toggle {
@@ -788,7 +820,7 @@ body.exam-focus-mode #floatingCatBtn {
   gap: 8px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #2F3E28;
+  color: #2D2D2D;
   user-select: none;
   transition: color 0.15s ease;
 }
@@ -802,18 +834,170 @@ body.exam-focus-mode #floatingCatBtn {
   width: 18px;
   height: 18px;
   font-size: 11px;
-  color: #656F64;
+  color: #787774;
   transition: transform 0.16s ease;
 }
 .notion-toggle[open] > summary .notion-chev {
   transform: rotate(90deg);
-  color: #C25E28;
+  color: #C2592B;
 }
 .notion-toggle[open] > summary .notion-toggle-hint {
   display: none;
 }
 .notion-toggle > summary:hover {
-  color: #C25E28;
+  color: #C2592B;
+}
+
+/* ============================================================================
+ * Dual-Track Semantic Workspace & 1-Screen Bento Cheatsheet (PEN_ENGLISH)
+ * Track A (Teal): #0F766E / #F0FDFA / #CCFBF1
+ * Track B (Terracotta): #C2592B / #FFF7ED / #FFEDD5
+ * Exception (Amber): #B45309 / #FFFBEB / #FDE68A
+ * Trap (Coral): #BE123C / #FFF1F2 / #FECDD3
+ * ============================================================================ */
+.dt-workspace-sheet {
+  background: #FFFFFF;
+  border: 1px solid #E7E5E4;
+  border-radius: 20px;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04);
+  color: #1C1917;
+}
+.dt-workspace-sheet strong {
+  color: #1C1917;
+  font-weight: 700;
+}
+.dt-code-neutral {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  background: #F3EFE8;
+  color: #292524;
+  border: 1px solid #E5DFD5;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.86em;
+  font-weight: 700;
+}
+.dt-col-a code,
+.dt-code-a {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  background: #F0FDFA;
+  color: #0F766E;
+  border: 1px solid #CCFBF1;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.86em;
+  font-weight: 700;
+}
+.dt-col-b code,
+.dt-code-b {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  background: #FFF7ED;
+  color: #C2592B;
+  border: 1px solid #FFEDD5;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.86em;
+  font-weight: 700;
+}
+.dt-bento-table th,
+.dt-bento-table td {
+  padding: 7px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+.dt-sym-a {
+  color: #0F766E;
+  font-weight: 700;
+}
+.dt-sym-b {
+  color: #C2592B;
+  font-weight: 700;
+}
+.dt-hl-a {
+  background: #F0FDFA;
+  color: #0F766E;
+  border-bottom: 2px solid #0F766E;
+  padding: 0 4px 1px;
+  border-radius: 4px 4px 2px 2px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.dt-hl-b {
+  background: #FFF7ED;
+  color: #C2592B;
+  border-bottom: 2px solid #C2592B;
+  padding: 0 4px 1px;
+  border-radius: 4px 4px 2px 2px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #E7E5E4;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13.5px;
+}
+.dt-table th,
+.dt-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid #E7E5E4;
+  border-right: 1px solid #E7E5E4;
+  vertical-align: top;
+  text-align: left;
+}
+.dt-table th:last-child,
+.dt-table td:last-child {
+  border-right: none;
+}
+.dt-table tr:last-child td {
+  border-bottom: none;
+}
+.dt-table th.dt-th-neutral {
+  background: #FAF8F5;
+  color: #57534E;
+  font-weight: 700;
+  font-size: 12px;
+}
+.dt-table th.dt-th-a {
+  background: #F0FDFA;
+  color: #0F766E;
+  font-weight: 800;
+  font-size: 12.5px;
+  border-bottom-color: #CCFBF1;
+}
+.dt-table th.dt-th-b {
+  background: #FFF7ED;
+  color: #C2592B;
+  font-weight: 800;
+  font-size: 12.5px;
+  border-bottom-color: #FFEDD5;
+}
+.dt-vi-blur {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+  opacity: 0.72;
+}
+.dt-ex-card:hover .dt-vi-blur,
+.dt-ex-card.is-revealed .dt-vi-blur {
+  filter: blur(0);
+  user-select: auto;
+  opacity: 1;
+}
+.dt-bento-card {
+  background: #FFFFFF;
+  border: 1px solid #E7E5E4;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+@keyframes dtFocusPulse {
+  0% { box-shadow: 0 0 0 0 rgba(194, 89, 43, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(194, 89, 43, 0.16); }
+  100% { box-shadow: 0 0 0 0 rgba(194, 89, 43, 0); }
+}
+.dt-focus-pulse {
+  animation: dtFocusPulse 1.1s ease-out 1;
 }
 
 /* Speaking Conversation Speech Bubbles (Left Speaker Sage/Sky, Right Speaker Peach/Rose) */

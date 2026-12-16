@@ -83,7 +83,7 @@ const TAB_DATASETS = {
   reading: ["reading"],
   writing: ["writing", "vocab"],
   speaking: ["speaking"],
-  exam: ["exam", "quiz", "reading"]
+  exam: ["exam", "fe-clones", "quiz", "reading"]
 };
 
 const VALID_TABS = new Set(["dashboard", "mindmap", "theory", "flashcards", "quiz", "reading", "writing", "speaking", "exam", "dictionary", "practice"]);

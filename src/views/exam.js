@@ -149,9 +149,56 @@ function startVirtualExam(preset) {
   showToast(`Bắt đầu ${preset.title} (${items.length} câu • ${preset.durationMin} phút)!`, "info");
 }
 
+function startCloneExam(cloneExam) {
+  if (!cloneExam || !Array.isArray(cloneExam.questions) || !cloneExam.questions.length) {
+    showToast("Không tìm thấy dữ liệu đề Clone FE này.", "error");
+    return;
+  }
+
+  // Keep authentic FPT FE Final 2-block structure: Q1–20 Grammar + Q21–40 Vocabulary/Idioms
+  // while shuffling A/B/C/D option order via Fisher-Yates (persisted in optOrder for F5 reload!)
+  const items = cloneExam.questions.map(q => buildExamQuestionItem(q, "vg", null, true));
+  const now = Date.now();
+  const durationMin = cloneExam.durationMin || 25;
+  const durationMs = durationMin * 60 * 1000;
+
+  appState.activeExam = {
+    id: `exam_${now}`,
+    cloneId: cloneExam.id,
+    cloneCode: cloneExam.code,
+    title: cloneExam.title,
+    status: "in_progress",
+    startedAt: now,
+    endsAt: now + durationMs,
+    durationMs,
+    configUnits: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    finishedAt: null,
+    activeSection: "vg",
+    currentIdx: 0,
+    activeReadingPassageIdx: 0,
+    vgViewMode: "focus",
+    passageIds: [],
+    items,
+    answers: {},
+    flags: {}
+  };
+  examReviewFilter = "all";
+  examMobileNavOpen = false;
+  examCancelArmed = false;
+  appHooks.closeTheoryDrawer();
+  saveState();
+  appHooks.syncSidebarExamFocus?.();
+  renderExam();
+  syncExamTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  showToast(`Bắt đầu ${cloneExam.code} (${items.length} câu: 20 Grammar + 20 Vocab • ${durationMin} phút)!`, "info");
+}
+
 function getOriginalQuestionObj(item) {
   if (item.section === "vg") {
-    return db.EXAM_EXCLUSIVE_VG.find(q => q.id === item.qid) || db.QUIZ_QUESTIONS.find(q => q.id === item.qid);
+    return (db.FE_CLONE_QMAP && db.FE_CLONE_QMAP[item.qid])
+      || db.EXAM_EXCLUSIVE_VG.find(q => q.id === item.qid)
+      || db.QUIZ_QUESTIONS.find(q => q.id === item.qid);
   }
   const p = db.EXAM_EXCLUSIVE_READING.find(x => x.id === item.passageId) || db.READING_PASSAGES.find(x => x.id === item.passageId);
   if (!p) return null;
@@ -217,6 +264,8 @@ export function gradeAndFinishExam(autoSubmitted = false) {
   if (!Array.isArray(appState.examHistory)) appState.examHistory = [];
   appState.examHistory.unshift({
     id: exam.id,
+    cloneId: exam.cloneId || null,
+    cloneCode: exam.cloneCode || null,
     title: exam.title,
     date: finishedAt,
     total,
@@ -316,11 +365,11 @@ function renderExamLobby(el) {
       group: "FE",
       badge: "Final Exam (FE) • Unit 1–10",
       color: "honey",
-      title: "Final Exam (FE) — Vocab & Grammar (Unit 1–10)",
-      desc: "30 câu tổng hợp Từ vựng & Ngữ pháp toàn bộ giáo trình Connectivity 2 (Unit 1–10), ưu tiên câu đề độc quyền chưa từng gặp.",
-      summaryText: "30 câu Vocab & Grammar • Unit 1–10",
+      title: "Final Exam (FE) — Đề Random 40 câu (Unit 1–10)",
+      desc: "40 câu tổng hợp Từ vựng & Ngữ pháp toàn bộ giáo trình Connectivity 2 (Unit 1–10), ưu tiên câu đề độc quyền chưa từng gặp.",
+      summaryText: "40 câu Vocab & Grammar • Unit 1–10",
       units: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-      vgCount: 30,
+      vgCount: 40,
       readingCount: 0,
       durationMin: 25
     },
@@ -339,6 +388,18 @@ function renderExamLobby(el) {
     }
   ];
 
+  const cloneExams = Array.isArray(db.FE_CLONE_EXAMS) ? db.FE_CLONE_EXAMS : [];
+  const cloneBestMap = {};
+  history.forEach(h => {
+    if (h.cloneId) {
+      const prev = cloneBestMap[h.cloneId];
+      if (!prev || h.score10 > prev.score10) {
+        cloneBestMap[h.cloneId] = { score10: h.score10, correct: h.correct, total: h.total };
+      }
+    }
+  });
+  const completedCloneCount = Object.keys(cloneBestMap).length;
+
   el.innerHTML = `
     <div class="space-y-6">
       <!-- Top Hero Header -->
@@ -347,9 +408,9 @@ function renderExamLobby(el) {
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ink-900 text-white text-xs font-extrabold uppercase tracking-wider">
             <svg class="w-3.5 h-3.5 text-honey-400" aria-hidden="true"><use href="#i-shield-check"/></svg> Phòng Thi Ảo PEN_ENGLISH • PT2 &amp; Final Exam (FE)
           </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight">Thi mô phỏng <span class="italic text-honey-500">PT2 (U1–8) &amp; Final FE (U1–10).</span></h1>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight">Thi mô phỏng <span class="italic text-honey-500">PT2 &amp; 10 Đề Clone FE Final.</span></h1>
           <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
-            Đúng chuẩn thời lượng <strong>25 phút mỗi đề</strong>: tách riêng <strong>Vocab &amp; Grammar (30 câu)</strong> và <strong>Reading (2 bài · 10 câu)</strong>. Đồng hồ đếm ngược chuẩn thời gian thực, <strong>ẩn toàn bộ đáp án trước khi nộp</strong> và tự lưu khi bấm F5.
+            Chuẩn cấu trúc đề thi thật <strong>25 phút</strong>: gồm <strong>10 Bộ Đề Clone FE Final (400 câu độc lập • 20 Grammar C1–20 + 20 Vocab &amp; Idioms C21–40 • Full 10 Unit)</strong> và các đề PT2 / Reading. Đồng hồ thời gian thực, <strong>ẩn đáp án trước khi nộp</strong> và tự lưu khi bấm F5.
           </p>
         </div>
         <div class="grid grid-cols-3 gap-2.5 shrink-0 tabular-nums">
@@ -367,6 +428,58 @@ function renderExamLobby(el) {
           </div>
         </div>
       </div>
+
+      <!-- 10 Fixed FE Final Clone Exams (Full 10 Units • 400 Unique Questions) -->
+      ${cloneExams.length ? `
+        <div id="exFeClonesSection" class="space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-extrabold text-ink-900 flex items-center gap-2">
+                <svg class="w-5 h-5 text-honey-600" aria-hidden="true"><use href="#i-award"/></svg> Bộ 10 Đề Clone FE Final — Chuẩn PEN301 (Unit 1–10)
+              </h2>
+              <p class="text-xs sm:text-sm text-ink-600 mt-0.5">
+                Đúng form đề chính thức: <strong>C1–20 Grammar</strong> (có hội thoại A–B &amp; đổi câu bị động) + <strong>C21–40 Vocab &amp; Idioms</strong> (400 câu độc lập không trùng lặp).
+              </p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-[#F0FDFA] border border-[#CCFBF1] text-[#0F766E] text-xs font-extrabold tabular-nums">
+              Đã chinh phục ${completedCloneCount}/${cloneExams.length} đề
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-3.5">
+            ${cloneExams.map(cx => {
+              const best = cloneBestMap[cx.id] || null;
+              return `
+                <div class="bg-white rounded-[24px] border ${best ? (best.score10 >= 8 ? "border-leaf-500/50" : "border-honey-400/60") : "border-cream-border"} p-4 sm:p-5 shadow-nyan-sm nyan-card-lift flex flex-col justify-between gap-3">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="inline-flex items-center gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-ink-900 text-white font-mono text-[11px] font-black">${escapeHtml(cx.code)}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-honey-50 text-honey-700 border border-honey-200/80 text-[11px] font-extrabold">Full Unit 1–10</span>
+                      </div>
+                      ${best ? `
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums ${best.score10 >= 8 ? "bg-leaf-100 text-leaf-700" : best.score10 >= 5 ? "bg-honey-100 text-honey-700" : "bg-rose-100 text-rose-700"}">
+                          Cao nhất: ${best.score10}/10 (${best.correct}/${best.total})
+                        </span>
+                      ` : `
+                        <span class="text-[11px] font-bold text-ink-400 flex items-center gap-1"><svg class="w-3 h-3" aria-hidden="true"><use href="#i-clock"/></svg> ${cx.durationMin || 25} phút</span>
+                      `}
+                    </div>
+                    <h3 class="text-[15.5px] font-extrabold text-ink-900 leading-snug">${escapeHtml(cx.title)}</h3>
+                    <p class="text-xs text-ink-600 leading-relaxed">${escapeHtml(cx.focus || cx.subtitle || "")}</p>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-cream-border/70">
+                    <span class="text-[11.5px] font-extrabold text-ink-500">20 Grammar + 20 Vocab • 40 câu</span>
+                    <button type="button" data-clone-id="${escapeHtml(cx.id)}" class="start-clone-btn ${best ? "tactile-btn text-ink-900" : "tactile-btn-honey"} px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 shrink-0">
+                      ${best ? `Thi lại ${escapeHtml(cx.code)}` : `Thi đề ${escapeHtml(cx.code)}`} <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : ""}
 
       <!-- 4 Ready Exam Presets -->
       <div class="space-y-3">
@@ -510,6 +623,10 @@ function renderExamLobby(el) {
     </div>
   `;
 
+  el.querySelectorAll(".start-clone-btn").forEach(btn => btn.addEventListener("click", () => {
+    const target = cloneExams.find(c => c.id === btn.dataset.cloneId);
+    if (target) startCloneExam(target);
+  }));
   el.querySelectorAll(".start-preset-btn").forEach(btn => btn.addEventListener("click", () => {
     startVirtualExam(presets[Number(btn.dataset.examPreset)]);
   }));
@@ -581,7 +698,7 @@ function renderExamInProgress(el, exam) {
               <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-flag"/></svg> ${isFlagged ? 'Đã đánh dấu' : 'Đánh dấu xem lại'}
             </button>
           </div>
-          <p class="text-lg sm:text-xl font-extrabold text-ink-900 leading-relaxed">${orig.question}</p>
+          <p class="text-lg sm:text-xl font-extrabold text-ink-900 leading-relaxed whitespace-pre-line">${escapeHtml(orig.question)}</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${item.optOrder.map((origOptIdx, dispIdx) => {
               const selected = chosen === dispIdx;
@@ -1002,7 +1119,7 @@ function renderExamReview(el, exam) {
                 </div>
               `;
             })() : ''}
-            <p class="font-extrabold text-ink-900 text-base sm:text-lg leading-relaxed">${orig.question}</p>
+            <p class="font-extrabold text-ink-900 text-base sm:text-lg leading-relaxed whitespace-pre-line">${escapeHtml(orig.question)}</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${item.optOrder.map((origOptIdx, dispIdx) => {
                 const isTrueAns = origOptIdx === orig.answer;
@@ -1042,6 +1159,13 @@ function renderExamReview(el, exam) {
     renderExam();
   });
   document.getElementById("exRetakeSameBtn").addEventListener("click", () => {
+    if (exam.cloneId) {
+      const target = (db.FE_CLONE_EXAMS || []).find(c => c.id === exam.cloneId);
+      if (target) {
+        startCloneExam(target);
+        return;
+      }
+    }
     const units = Array.isArray(exam.configUnits) && exam.configUnits.length ? exam.configUnits : [...new Set(exam.items.map(i => i.unit))];
     const vgCount = exam.items.filter(i => i.section === "vg").length;
     const readingCount = (exam.passageIds || []).length;
