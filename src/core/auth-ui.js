@@ -20,15 +20,15 @@ export function updateAccountHeaderUi() {
 
   if (!isSupabaseConfigured) {
     btn.title = "Chế độ cục bộ (Guest) — bấm để xem hướng dẫn bật đồng bộ đám mây Supabase";
-    btn.className = "inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-white hover:bg-honey-50 text-ink-800 text-xs font-extrabold shadow-nyan-pill border border-cream-border transition whitespace-nowrap";
+    btn.className = "inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-9 sm:px-3 rounded-full bg-white hover:bg-honey-50 text-ink-800 text-xs font-extrabold shadow-nyan-pill border border-cream-border transition whitespace-nowrap";
     btn.innerHTML = `${icon("cloud-off", "w-4 h-4 text-ink-400")}<span class="hidden md:inline">Cục bộ</span>`;
     return;
   }
 
   if (!user) {
     btn.title = "Đăng nhập Google / Email để đồng bộ tiến độ giữa điện thoại và máy tính";
-    btn.className = "inline-flex items-center gap-1.5 h-9 px-3 sm:px-3.5 rounded-full bg-white hover:bg-honey-50 text-ink-800 text-xs font-extrabold shadow-nyan-pill border border-cream-border transition whitespace-nowrap";
-    btn.innerHTML = `${icon("user", "w-4 h-4 text-honey-600")}<span>Đăng nhập</span>`;
+    btn.className = "inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-9 sm:px-3.5 rounded-full bg-white hover:bg-honey-50 text-ink-800 text-xs font-extrabold shadow-nyan-pill border border-cream-border transition whitespace-nowrap";
+    btn.innerHTML = `${icon("user", "w-4 h-4 text-honey-600")}<span class="hidden sm:inline">Đăng nhập</span>`;
     return;
   }
 

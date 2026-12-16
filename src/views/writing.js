@@ -2,6 +2,7 @@ import { db, DATASET_META } from "../core/data-loader.js";
 import { appState, uiState, appHooks, getTodayStr, getAllVocabCards, touchStreak, saveState, saveStateDebounced } from "../core/store.js";
 import { playKeyClick, playCorrectSound, speakEnglish } from "../core/audio.js";
 import { escapeHtml, showToast } from "../core/dom.js";
+import { renderSkillSticker } from "../core/nyan-art.js";
 
 let pendingExportPromptKey = null;
 
@@ -632,19 +633,22 @@ export function renderWriting() {
     <div class="space-y-3">
       <!-- Unified 3-Skill Practice Switcher Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2 no-print">
-        <div class="inline-flex items-center p-1 rounded-2xl bg-white border border-cream-border shadow-xs">
-          <button type="button" id="wrSwitchToQuizBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-check-square"/></svg> Trắc nghiệm (${DATASET_META.quizCount})
-          </button>
-          <button type="button" id="wrSwitchToReadingBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-leaf-600" aria-hidden="true"><use href="#i-book-open-text"/></svg> Đọc hiểu (${DATASET_META.readingCount})
-          </button>
-          <button type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-honey-500 text-white shadow-xs inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-pen-tool"/></svg> Luyện Viết (${allTopicsFlat.length})
-          </button>
+        <div class="flex items-center gap-2.5">
+          ${renderSkillSticker("writing", "w-10 h-10 hidden sm:block")}
+          <div class="inline-flex items-center p-1 rounded-2xl bg-white border border-cream-border shadow-xs">
+            <button type="button" id="wrSwitchToQuizBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-check-square"/></svg> Trắc nghiệm (${DATASET_META.quizCount})
+            </button>
+            <button type="button" id="wrSwitchToReadingBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-leaf-600" aria-hidden="true"><use href="#i-book-open-text"/></svg> Đọc hiểu (${DATASET_META.readingCount})
+            </button>
+            <button type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#435622] text-[#FFFAF0] shadow-xs inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-pen-tool"/></svg> Luyện Viết (${allTopicsFlat.length})
+            </button>
+          </div>
         </div>
         <button type="button" id="wrGoVirtualExamBtn" class="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-white hover:bg-honey-50 border border-cream-border text-ink-800 text-xs font-extrabold transition">
-          <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-timer"/></svg> Thi thử 45p →
+          <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-timer"/></svg> Thi thử 25p →
         </button>
       </div>
       <!-- COMPACT TOP CONTROL BAR (Topic Selector + Unit Drawer + Master Guide Toggle) -->

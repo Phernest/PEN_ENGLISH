@@ -68,6 +68,9 @@ async function loadViewModule(name) {
       mod = await import("./views/exam.js");
       appHooks.syncExamTimer = mod.syncExamTimer;
       break;
+    case "sketchpad":
+      mod = await import("./views/sketchpad.js");
+      break;
     default:
       throw new Error(`Unknown view: ${name}`);
   }
@@ -83,20 +86,22 @@ const TAB_DATASETS = {
   reading: ["reading"],
   writing: ["writing", "vocab"],
   speaking: ["speaking"],
-  exam: ["exam", "fe-clones", "quiz", "reading"]
+  exam: ["exam", "fe-clones", "quiz", "reading"],
+  sketchpad: []
 };
 
-const VALID_TABS = new Set(["dashboard", "mindmap", "theory", "flashcards", "quiz", "reading", "writing", "speaking", "exam", "dictionary", "practice"]);
+const VALID_TABS = new Set(["dashboard", "mindmap", "theory", "flashcards", "quiz", "reading", "writing", "speaking", "exam", "sketchpad", "dictionary", "practice"]);
 
 const TAB_BREADCRUMBS = {
-  dashboard: "Chào bạn!",
-  theory: "Lý thuyết.",
-  flashcards: "Từ vựng.",
-  quiz: "Trắc nghiệm (500 câu).",
-  reading: "Đọc hiểu (10 bài).",
-  writing: "Luyện Viết (50 đề).",
-  speaking: "Phòng Speaking (Role-Play & Wh-Q).",
-  exam: "Phòng Thi Ảo (PT2 & FE • 25p)."
+  dashboard: "Góc học tập Nyan",
+  theory: "Lý thuyết PEN301",
+  flashcards: "Sổ từ vựng & SRS",
+  quiz: "Trắc nghiệm (500 câu)",
+  reading: "Đọc hiểu (10 bài)",
+  writing: "Xưởng Luyện Viết (52 đề)",
+  speaking: "Phòng Speaking (U1–8)",
+  exam: "Phòng Thi Ảo (PT2 & FE • 25p)",
+  sketchpad: "Bảng vẽ Nyan Sketchpad"
 };
 
 const FC_SUBVIEW_BREADCRUMBS = {
@@ -213,12 +218,17 @@ export async function switchTab(tab, opts = {}) {
   });
   updateWorkspaceBreadcrumb(TAB_BREADCRUMBS[tab] || "PEN_ENGLISH");
   syncSidebarSubNav();
-  // Show Floating Cat quick-theory helper ONLY on Desktop/Tablet (>=768px) during Quiz & Reading (never overlap Mobile Bottom Nav!)
+  // Show Quick-Theory Cat Pill inside Header during Quiz & Reading (Zero floating overlap!)
   const catBtn = document.getElementById("floatingCatBtn");
   if (catBtn) {
     const showCat = tab === "quiz" || tab === "reading";
-    catBtn.classList.add("hidden");
-    catBtn.classList.toggle("md:flex", showCat);
+    catBtn.classList.toggle("hidden", !showCat);
+    catBtn.classList.toggle("inline-flex", showCat);
+  }
+  const headerSketchBtn = document.getElementById("headerSketchBtn");
+  if (headerSketchBtn) {
+    const inLiveExam = tab === "exam" && appState.activeExam?.status === "in_progress";
+    headerSketchBtn.classList.toggle("hidden", inLiveExam || tab === "sketchpad");
   }
   syncSidebarExamFocus();
 
@@ -245,7 +255,7 @@ export async function switchTab(tab, opts = {}) {
     btn.className = `mobile-bottom-nav-btn min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] transition ${
       active
         ? (isExam ? "font-extrabold bg-honey-500 text-white shadow-xs" : "font-extrabold bg-honey-50 text-honey-700 border border-honey-200")
-        : (isExam ? "font-extrabold text-honey-700 hover:bg-honey-50" : "font-bold text-ink-500 hover:text-ink-900")
+        : "font-bold text-ink-500 hover:text-ink-900"
     }`;
   });
 
@@ -284,6 +294,7 @@ export async function switchTab(tab, opts = {}) {
         mod.renderFlashcards();
       }
     } else if (tab === "exam") mod.renderExam();
+    else if (tab === "sketchpad") mod.renderSketchpad();
 
     if (viewCache.exam) viewCache.exam.syncExamTimer();
     syncSidebarExamFocus();
@@ -314,6 +325,17 @@ appHooks.closeTheoryDrawer = () => {
     document.getElementById("theoryDrawer")?.classList.add("translate-x-full", "invisible", "pointer-events-none");
   }
 };
+appHooks.openSketchpadDrawer = async (boardId) => {
+  const mod = await loadViewModule("sketchpad");
+  mod.openSketchpadDrawer(boardId);
+};
+appHooks.closeSketchpadDrawer = () => {
+  if (viewCache.sketchpad) viewCache.sketchpad.closeSketchpadDrawer();
+  else {
+    document.getElementById("sketchpadDrawerBackdrop")?.classList.add("hidden");
+    document.getElementById("sketchpadDrawer")?.classList.add("translate-x-full", "invisible", "pointer-events-none");
+  }
+};
 appHooks.buildFlashcardQueue = (resetBatchIdx = false) => {
   if (viewCache.flashcards) {
     viewCache.flashcards.buildFlashcardQueue(resetBatchIdx);
@@ -331,10 +353,11 @@ function openDataModal() {
   document.getElementById("resetConfirmBox").classList.add("hidden");
   const kb = (JSON.stringify(appState).length / 1024).toFixed(1);
   const updated = new Date(appState.updatedAt || Date.now()).toLocaleString("vi-VN");
+  const sketchCount = Object.values(appState.sketchpads || {}).filter(b => b && ((b.strokes && b.strokes.length) || (b.stickers && b.stickers.length))).length;
   document.getElementById("storageStatsBox").innerHTML = `
     <div><strong>Trạng thái:</strong> Lưu tự động tại máy người dùng</div>
     <div><strong>Dung lượng:</strong> ${kb} KB • <strong>Cập nhật:</strong> ${updated}</div>
-    <div><strong>Đã lưu:</strong> ${Object.keys(appState.quizProgress).length} câu trắc nghiệm, ${Object.keys(appState.readingProgress).length} câu đọc hiểu, ${Object.keys(appState.srs).length} thẻ SRS, ${(appState.examHistory || []).length} đề thi ảo, ${Object.keys(appState.writingDrafts || {}).length} bài Writing</div>
+    <div><strong>Đã lưu:</strong> ${Object.keys(appState.quizProgress).length} câu trắc nghiệm, ${Object.keys(appState.readingProgress).length} câu đọc hiểu, ${Object.keys(appState.srs).length} thẻ SRS, ${(appState.examHistory || []).length} đề thi ảo, ${Object.keys(appState.writingDrafts || {}).length} bài Writing, ${sketchCount} trang Bảng vẽ</div>
   `;
 }
 
@@ -521,6 +544,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   document.getElementById("floatingCatBtn").addEventListener("click", () => appHooks.openTheoryDrawer(uiState.drawerUnit));
+  document.getElementById("floatingSketchBtn")?.addEventListener("click", () => appHooks.openSketchpadDrawer());
+  document.getElementById("headerSketchBtn")?.addEventListener("click", () => appHooks.openSketchpadDrawer());
+  document.getElementById("closeSketchpadDrawerBtn")?.addEventListener("click", () => appHooks.closeSketchpadDrawer());
+  document.getElementById("sketchpadDrawerBackdrop")?.addEventListener("click", () => appHooks.closeSketchpadDrawer());
+  document.getElementById("expandSketchpadBtn")?.addEventListener("click", () => {
+    appHooks.closeSketchpadDrawer();
+    switchTab("sketchpad");
+  });
   document.getElementById("closeDrawerBtn").addEventListener("click", () => appHooks.closeTheoryDrawer());
   document.getElementById("theoryDrawerBackdrop").addEventListener("click", () => appHooks.closeTheoryDrawer());
 
@@ -749,6 +780,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       const dM = document.getElementById("dataModal");
       if (dM && !dM.classList.contains("hidden")) {
         closeDataModal();
+        return;
+      }
+      const skDrawer = document.getElementById("sketchpadDrawer");
+      if (skDrawer && !skDrawer.classList.contains("translate-x-full")) {
+        appHooks.closeSketchpadDrawer();
         return;
       }
       const drawer = document.getElementById("theoryDrawer");

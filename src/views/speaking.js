@@ -2,6 +2,7 @@ import { db } from "../core/data-loader.js";
 import { appState, appHooks } from "../core/store.js";
 import { playKeyClick, playCorrectSound, speakEnglish } from "../core/audio.js";
 import { escapeHtml, formatCountdown, showToast } from "../core/dom.js";
+import { renderNyanSticker, renderSkillSticker, renderWashiTape } from "../core/nyan-art.js";
 
 // ============================================================================
 // PEN_ENGLISH — PHÒNG SPEAKING (Chuẩn 100% file PDF speaking_test Unit 1–8)
@@ -68,35 +69,15 @@ function renderAvatarSvg(speaker) {
   if (speaker === "A") {
     return `
       <div class="flex flex-col items-center gap-1 shrink-0 w-16 sm:w-[70px]">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#DCECFB] border-2 border-[#8FBCE8] flex items-center justify-center shadow-xs overflow-hidden">
-          <svg viewBox="0 0 44 44" class="w-9 h-9" aria-hidden="true">
-            <circle cx="22" cy="17" r="8" fill="#F4C7A1"/>
-            <path d="M14 16 C14 9, 30 9, 30 16 C28 12, 16 12, 14 16 Z" fill="#5A3E2B"/>
-            <circle cx="19" cy="17" r="1.2" fill="#2B3318"/>
-            <circle cx="25" cy="17" r="1.2" fill="#2B3318"/>
-            <path d="M19.5 20.5 Q22 22.5 24.5 20.5" fill="none" stroke="#8C4A32" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M9 40 C9 30, 35 30, 35 40 Z" fill="#2F6DA8"/>
-            <path d="M18 31 L22 36 L26 31" fill="#FFFFFF"/>
-          </svg>
-        </div>
-        <span class="text-[10px] font-black tracking-wide text-[#1E568E] uppercase whitespace-nowrap text-center">Student A</span>
+        ${renderNyanSticker("studentA", "w-11 h-11 drop-shadow-xs")}
+        <span class="font-display text-[10.5px] font-extrabold tracking-wide text-[#C2592B] uppercase whitespace-nowrap text-center">Student A</span>
       </div>
     `;
   }
   return `
     <div class="flex flex-col items-center gap-1 shrink-0 w-16 sm:w-[70px]">
-      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FBE5E8] border-2 border-[#E79BA6] flex items-center justify-center shadow-xs overflow-hidden">
-        <svg viewBox="0 0 44 44" class="w-9 h-9" aria-hidden="true">
-          <path d="M12 18 C11 8, 33 8, 32 18 L34 26 L10 26 Z" fill="#6E3B2B"/>
-          <circle cx="22" cy="17" r="7.5" fill="#F7CEAB"/>
-          <circle cx="19.2" cy="17" r="1.2" fill="#2B3318"/>
-          <circle cx="24.8" cy="17" r="1.2" fill="#2B3318"/>
-          <path d="M19.5 20.5 Q22 22.3 24.5 20.5" fill="none" stroke="#A64452" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M9 40 C10 30, 34 30, 35 40 Z" fill="#C4455E"/>
-          <path d="M18 31 L22 35.5 L26 31" fill="#FFFAF0"/>
-        </svg>
-      </div>
-      <span class="text-[10px] font-black tracking-wide text-[#B42341] uppercase whitespace-nowrap text-center">Student B</span>
+      ${renderNyanSticker("studentB", "w-11 h-11 drop-shadow-xs")}
+      <span class="font-display text-[10.5px] font-extrabold tracking-wide text-[#0F766E] uppercase whitespace-nowrap text-center">Student B</span>
     </div>
   `;
 }
@@ -872,23 +853,30 @@ export function renderSpeaking() {
   el.innerHTML = `
     <div class="space-y-4">
       <!-- TOP COMPACT CONTROL BAR: 3 Mode Tabs + Unit 1–8 Set Selector -->
-      <div class="rounded-2xl bg-white border border-[#E5DEC9] p-3.5 sm:p-4 shadow-xs space-y-3">
+      <div class="nyan-stationery-card nyan-desk-paper p-4 sm:p-5 space-y-3">
+        ${renderWashiTape("coral", "absolute -top-2 left-8 -rotate-2")}
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#6D3EC4]">Phòng Luyện Speaking PEN301 · Chuẩn PDF Unit 1–8</div>
-            <h1 class="text-lg sm:text-xl font-black text-[#2B3318] tracking-tight">${escapeHtml(activeSet.unitLabel)} — ${escapeHtml(activeSet.topic)}</h1>
+          <div class="flex items-center gap-3 min-w-0">
+            ${renderSkillSticker("speaking", "w-11 h-11")}
+            <div class="min-w-0">
+              <div class="font-hand text-sm text-[#BE123C]">Phòng Luyện Speaking PEN301 · Chuẩn PDF Unit 1–8</div>
+              <h1 class="font-display text-lg sm:text-xl font-extrabold text-[#2B3318] tracking-tight truncate">${escapeHtml(activeSet.unitLabel)} — ${escapeHtml(activeSet.topic)}</h1>
+            </div>
           </div>
 
-          <div class="inline-flex flex-wrap rounded-xl bg-[#F5EFE0] p-1 border border-[#E5DEC9] gap-1">
-            ${[
-              ["roleplay", "1. Part 1: Role-Play"],
-              ["discussion", "2. Part 2: Discussion"],
-              ["wh_guide", "3. Công thức Wh-Q / Wh-A"]
-            ].map(([val, lbl]) => `
-              <button type="button" data-spk-mtab="${val}" class="spk-mtab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold transition whitespace-nowrap ${
-                spkState.mainTab === val ? "bg-[#435622] text-[#FFFAF0] shadow-xs" : "text-[#2B3318] hover:bg-white/75"
-              }">${lbl}</button>
-            `).join("")}
+          <div class="flex items-center gap-2">
+            ${renderNyanSticker("mic", "w-9 h-9 hidden xl:block")}
+            <div class="inline-flex flex-wrap rounded-xl bg-[#F5EFE0] p-1 border border-[#E5DEC9] gap-1">
+              ${[
+                ["roleplay", "1. Part 1: Role-Play"],
+                ["discussion", "2. Part 2: Discussion"],
+                ["wh_guide", "3. Công thức Wh-Q / Wh-A"]
+              ].map(([val, lbl]) => `
+                <button type="button" data-spk-mtab="${val}" class="spk-mtab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold transition whitespace-nowrap ${
+                  spkState.mainTab === val ? "bg-[#435622] text-[#FFFAF0] shadow-xs" : "text-[#2B3318] hover:bg-white/75"
+                }">${lbl}</button>
+              `).join("")}
+            </div>
           </div>
         </div>
 

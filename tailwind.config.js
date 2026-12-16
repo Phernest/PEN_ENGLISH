@@ -8,6 +8,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Quicksand"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+        hand: ['"Patrick Hand"', '"Quicksand"', 'cursive'],
         serif: ['Georgia', '"Times New Roman"', '"Noto Serif"', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
       },

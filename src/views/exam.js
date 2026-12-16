@@ -3,6 +3,7 @@ import { appState, uiState, appHooks, touchStreak, saveState } from "../core/sto
 import { getWeakUnitsAnalytics } from "../core/srs.js";
 import { playKeyClick, playCorrectSound, playWrongSound, playStageCompleteSound } from "../core/audio.js";
 import { escapeHtml, showToast, formatCountdown, getExamRemainingMs, formatElapsed } from "../core/dom.js";
+import { renderNyanIllustration, renderSkillSticker, renderWashiTape } from "../core/nyan-art.js";
 
 let examTimerInterval = null;
 let examMobileNavOpen = false;
@@ -402,29 +403,39 @@ function renderExamLobby(el) {
 
   el.innerHTML = `
     <div class="space-y-6">
-      <!-- Top Hero Header -->
-      <div class="paper-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 mt-2">
-        <div class="space-y-2 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ink-900 text-white text-xs font-extrabold uppercase tracking-wider">
-            <svg class="w-3.5 h-3.5 text-honey-400" aria-hidden="true"><use href="#i-shield-check"/></svg> Phòng Thi Ảo PEN_ENGLISH • PT2 &amp; Final Exam (FE)
+      <!-- Top Hero Header (Cozy Focus Exam Lobby with Nyan Watercolor Art) -->
+      <div class="nyan-stationery-card nyan-desk-paper p-6 sm:p-8 mt-2">
+        ${renderWashiTape("honey", "absolute -top-2 left-8 -rotate-2")}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 space-y-2.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#2B3318] text-[#FFFAF0] text-xs font-extrabold uppercase tracking-wider">
+              <svg class="w-3.5 h-3.5 text-[#F4C055]" aria-hidden="true"><use href="#i-shield-check"/></svg> Phòng Thi Ảo PEN_ENGLISH • PT2 &amp; Final Exam (FE)
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#2B3318] tracking-tight leading-tight">
+              Thi mô phỏng <span class="nyan-hand-underline">PT2 &amp; 10 Đề FE Final</span>
+            </h1>
+            <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
+              Chuẩn cấu trúc đề thi thật <strong>25 phút</strong>: gồm <strong>10 Bộ Đề Clone FE Final (400 câu độc lập • 20 Grammar C1–20 + 20 Vocab &amp; Idioms C21–40 • Full 10 Unit)</strong> và các đề PT2 / Reading. Đồng hồ thời gian thực, <strong>ẩn đáp án trước khi nộp</strong> và tự lưu khi bấm F5.
+            </p>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight">Thi mô phỏng <span class="italic text-honey-500">PT2 &amp; 10 Đề Clone FE Final.</span></h1>
-          <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
-            Chuẩn cấu trúc đề thi thật <strong>25 phút</strong>: gồm <strong>10 Bộ Đề Clone FE Final (400 câu độc lập • 20 Grammar C1–20 + 20 Vocab &amp; Idioms C21–40 • Full 10 Unit)</strong> và các đề PT2 / Reading. Đồng hồ thời gian thực, <strong>ẩn đáp án trước khi nộp</strong> và tự lưu khi bấm F5.
-          </p>
-        </div>
-        <div class="grid grid-cols-3 gap-2.5 shrink-0 tabular-nums">
-          <div class="px-4 py-3 rounded-2xl bg-cream-warm border border-cream-border text-center">
-            <div class="text-2xl font-extrabold text-ink-900">${history.length}</div>
-            <div class="text-[11px] font-bold text-ink-500">Đề đã thi</div>
-          </div>
-          <div class="px-4 py-3 rounded-2xl bg-honey-50 border border-honey-200/80 text-center">
-            <div class="text-2xl font-extrabold text-honey-700">${avgScore}</div>
-            <div class="text-[11px] font-bold text-ink-500">Điểm TB /10</div>
-          </div>
-          <div class="px-4 py-3 rounded-2xl bg-leaf-50 border border-leaf-100 text-center">
-            <div class="text-2xl font-extrabold text-leaf-600">${bestScore}</div>
-            <div class="text-[11px] font-bold text-ink-500">Cao nhất</div>
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-end gap-4">
+            <div class="shrink-0">
+              ${renderNyanIllustration("examFocus", { className: "w-32 h-32 sm:w-36 sm:h-36 object-contain" })}
+            </div>
+            <div class="grid grid-cols-3 gap-2 shrink-0 tabular-nums w-full sm:w-auto">
+              <div class="px-3.5 py-3 rounded-2xl bg-white border border-[#E5DEC9] text-center shadow-xs">
+                <div class="font-display text-2xl font-extrabold text-[#2B3318]">${history.length}</div>
+                <div class="text-[11px] font-bold text-ink-500">Đề đã thi</div>
+              </div>
+              <div class="px-3.5 py-3 rounded-2xl bg-honey-50 border border-honey-200/80 text-center">
+                <div class="font-display text-2xl font-extrabold text-honey-700">${avgScore}</div>
+                <div class="text-[11px] font-bold text-ink-500">Điểm TB /10</div>
+              </div>
+              <div class="px-3.5 py-3 rounded-2xl bg-leaf-50 border border-leaf-100 text-center">
+                <div class="font-display text-2xl font-extrabold text-leaf-600">${bestScore}</div>
+                <div class="text-[11px] font-bold text-ink-500">Cao nhất</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -433,13 +444,16 @@ function renderExamLobby(el) {
       ${cloneExams.length ? `
         <div id="exFeClonesSection" class="space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-xl font-extrabold text-ink-900 flex items-center gap-2">
-                <svg class="w-5 h-5 text-honey-600" aria-hidden="true"><use href="#i-award"/></svg> Bộ 10 Đề Clone FE Final — Chuẩn PEN301 (Unit 1–10)
-              </h2>
-              <p class="text-xs sm:text-sm text-ink-600 mt-0.5">
-                Đúng form đề chính thức: <strong>C1–20 Grammar</strong> (có hội thoại A–B &amp; đổi câu bị động) + <strong>C21–40 Vocab &amp; Idioms</strong> (400 câu độc lập không trùng lặp).
-              </p>
+            <div class="flex items-center gap-2.5">
+              ${renderSkillSticker("exam", "w-10 h-10 hidden sm:block")}
+              <div>
+                <h2 class="font-display text-xl font-extrabold text-ink-900">
+                  Bộ 10 Đề Clone FE Final — Chuẩn PEN301 (Unit 1–10)
+                </h2>
+                <p class="text-xs sm:text-sm text-ink-600 mt-0.5">
+                  Đúng form đề chính thức: <strong>C1–20 Grammar</strong> (có hội thoại A–B &amp; đổi câu bị động) + <strong>C21–40 Vocab &amp; Idioms</strong> (400 câu độc lập không trùng lặp).
+                </p>
+              </div>
             </div>
             <span class="px-3.5 py-1.5 rounded-full bg-[#F0FDFA] border border-[#CCFBF1] text-[#0F766E] text-xs font-extrabold tabular-nums">
               Đã chinh phục ${completedCloneCount}/${cloneExams.length} đề
@@ -1019,14 +1033,21 @@ function renderExamReview(el, exam) {
   el.innerHTML = `
     <div class="space-y-6">
       <!-- Score Summary Hero -->
-      <div class="paper-card p-6 sm:p-8 space-y-6 mt-2">
+      <div class="nyan-stationery-card p-6 sm:p-8 space-y-6 mt-2">
+        ${renderWashiTape(r.score10 >= 8 ? "olive" : "honey", "absolute -top-2 left-8 -rotate-2")}
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-dashed border-cream-border pb-5">
-          <div class="space-y-1">
-            <span class="px-3 py-1 rounded-full ${r.score10 >= 8 ? 'bg-leaf-100 text-leaf-600' : r.score10 >= 5 ? 'bg-honey-100 text-honey-600' : 'bg-rose-100 text-rose-700'} text-xs font-extrabold uppercase">
-              ${r.autoSubmitted ? 'Hết giờ • Đã chấm tự động' : 'Kết quả bài thi ảo'}
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-ink-900">${exam.title}</h1>
-            <p class="text-sm text-ink-500">Thời gian làm bài: <strong>${formatElapsed(r.elapsedMs)}</strong> • Đúng <strong>${r.correct}/${r.total} câu</strong></p>
+          <div class="flex items-center gap-4">
+            <div class="hidden sm:block shrink-0">
+              ${renderNyanIllustration(r.score10 >= 8 ? "celebrate" : "teaRest", { className: "w-28 h-28 object-contain" })}
+            </div>
+            <div class="space-y-1">
+              <span class="px-3 py-1 rounded-full ${r.score10 >= 8 ? 'bg-leaf-100 text-leaf-600' : r.score10 >= 5 ? 'bg-honey-100 text-honey-600' : 'bg-rose-100 text-rose-700'} text-xs font-extrabold uppercase">
+                ${r.autoSubmitted ? 'Hết giờ • Đã chấm tự động' : 'Kết quả bài thi ảo'}
+              </span>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">${exam.title}</h1>
+              <p class="font-hand text-sm text-[#C2592B]">${r.score10 >= 8 ? "Đỉnh cao! Mèo Nyan đội vương miện chúc mừng bạn ~" : "Nghỉ tay ngụm trà rồi xem kỹ các câu sai bên dưới nhé ~"}</p>
+              <p class="text-sm text-ink-500">Thời gian làm bài: <strong>${formatElapsed(r.elapsedMs)}</strong> • Đúng <strong>${r.correct}/${r.total} câu</strong></p>
+            </div>
           </div>
           <div class="flex items-center gap-4">
             <div class="w-24 h-24 rounded-full border-4 ${r.score10 >= 8 ? 'border-leaf-500 bg-leaf-50 text-leaf-600' : r.score10 >= 5 ? 'border-honey-500 bg-honey-50 text-honey-600' : 'border-rose-500 bg-rose-50 text-rose-600'} flex flex-col items-center justify-center shadow-sm">

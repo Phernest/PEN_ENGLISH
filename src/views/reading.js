@@ -2,6 +2,7 @@ import { db, DATASET_META } from "../core/data-loader.js";
 import { appState, uiState, appHooks, touchStreak, saveState } from "../core/store.js";
 import { playCorrectSound, playWrongSound, playKeyClick, speakEnglish } from "../core/audio.js";
 import { escapeHtml, showToast } from "../core/dom.js";
+import { renderSkillSticker } from "../core/nyan-art.js";
 
 // Per-session shuffled option order for Reading questions (maps displayed idx -> original idx)
 const readingOptOrders = {};
@@ -31,19 +32,22 @@ export function renderReading() {
     <div class="space-y-3">
       <!-- Unified 3-Skill Practice Switcher Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <div class="inline-flex items-center p-1 rounded-2xl bg-white border border-[#E5DEC9] shadow-xs">
-          <button type="button" id="readSwitchToQuizBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-check-square"/></svg> Trắc nghiệm (${db.QUIZ_QUESTIONS.length || DATASET_META.quizCount})
-          </button>
-          <button type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F4C055] text-[#2B3318] shadow-xs inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-book-open-text"/></svg> Đọc hiểu (${db.READING_PASSAGES.length || DATASET_META.readingCount})
-          </button>
-          <button type="button" id="readSwitchToWritingBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-lavender-600" aria-hidden="true"><use href="#i-pen-tool"/></svg> Luyện Viết (${DATASET_META.writingCount})
-          </button>
+        <div class="flex items-center gap-2.5">
+          ${renderSkillSticker("reading", "w-10 h-10 hidden sm:block")}
+          <div class="inline-flex items-center p-1 rounded-2xl bg-white border border-[#E5DEC9] shadow-xs">
+            <button type="button" id="readSwitchToQuizBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-check-square"/></svg> Trắc nghiệm (${db.QUIZ_QUESTIONS.length || DATASET_META.quizCount})
+            </button>
+            <button type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#435622] text-[#FFFAF0] shadow-xs inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-book-open-text"/></svg> Đọc hiểu (${db.READING_PASSAGES.length || DATASET_META.readingCount})
+            </button>
+            <button type="button" id="readSwitchToWritingBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-lavender-600" aria-hidden="true"><use href="#i-pen-tool"/></svg> Luyện Viết (${DATASET_META.writingCount})
+            </button>
+          </div>
         </div>
         <button type="button" id="readGoVirtualExamBtn" class="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-white hover:bg-honey-50 border border-[#E5DEC9] text-[#2B3318] text-xs font-extrabold transition">
-          <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-timer"/></svg> Thi thử 45p →
+          <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-timer"/></svg> Thi thử 25p →
         </button>
       </div>
 

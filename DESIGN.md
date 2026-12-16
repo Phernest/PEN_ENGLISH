@@ -1,15 +1,19 @@
 ---
-version: "2.0"
-name: "nyanpen301 — High-Contrast Warm Bento Workspace"
+version: "3.0"
+name: "PEN_ENGLISH — Nyan Study Desk Edition (Cozy Japanese Stationery)"
 inspiredBy:
   - "https://getdesign.md/design-md/airbnb"
   - "https://getdesign.md/design-md/clay"
   - "https://getdesign.md/design-md/basecamp"
+  - "Hobonichi Techo & Studio Ghibli Cozy Lofi Study Desk"
 description: >-
-  High-Contrast Warm Bento EdTech workspace for nyanpen301 (PEN301 / Connectivity 2).
-  Features a fixed collapsible Left Sidebar shell on Desktop, a Warm Stone canvas (#F3EFE7)
-  that makes pure white Bento cards (#FFFFFF) pop with crisp 1px borders (#E2D9C8), pastel
-  skill coding, interactive SVG Mind Maps & Knowledge Trees, and auto-focus Exam Mode.
+  Cozy Japanese Stationery & Lofi Study Desk EdTech workspace for PEN_ENGLISH (PEN301 / Connectivity 2).
+  Features a fixed collapsible Olive-Green Left Sidebar (#435622) with Honey Gold active pills (#F4C055),
+  Warm Cream paper canvas (#FFFAF0), Hobonichi dot-grid & washi-tape cards, bespoke offline watercolor
+  Nyan cat illustrations (public/illustrations/*.webp), Duotone SVG icon sprite + 9 illustrated skill
+  stickers, 4 local Vietnamese-complete fonts (Quicksand Display + Be Vietnam Pro Body + Patrick Hand
+  Notes + JetBrains Mono), Ring-bound Tangochō vocabulary flashcards, and an interactive vector Nyan
+  Sketchpad (saved per Unit in localStorage with PNG export).
 
 colors:
   # Core Surfaces (High-Contrast Warm Stone Canvas + Pure White Bento Cards)

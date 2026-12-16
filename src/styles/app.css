@@ -172,9 +172,13 @@ body {
   }
 }
 
-/* Live Exam Focus Mode on Mobile: hide Bottom Nav so answers are never blocked and users cannot accidentally exit */
+/* Live Exam Focus Mode on Mobile: hide Bottom Nav & Floating Helpers so answers are never blocked and users cannot accidentally exit */
 body.exam-focus-mode #mobileBottomNav,
-body.exam-focus-mode #floatingCatBtn {
+body.exam-focus-mode #floatingCatBtn,
+body.exam-focus-mode #floatingStudyDock,
+body.exam-focus-mode #headerSketchBtn,
+body.exam-focus-mode #sketchpadDrawer,
+body.exam-focus-mode #sketchpadDrawerBackdrop {
   display: none !important;
 }
 
@@ -1024,8 +1028,8 @@ body.exam-focus-mode #floatingCatBtn {
   box-shadow: 0 2px 10px rgba(43, 51, 24, 0.04);
 }
 .spk-pdf-table {
-  border: 1.5px solid #262C22;
-  border-radius: 4px;
+  border: 1.5px solid #C9BDA4;
+  border-radius: 12px;
   overflow: hidden;
   background: #FFFFFF;
 }
@@ -1039,6 +1043,132 @@ body.exam-focus-mode #floatingCatBtn {
   border-radius: 4px;
 }
 
+/* ============================================================================
+ * PEN_ENGLISH — Nyan Study Desk Stationery System (Cozy Japanese Studio)
+ * Quicksand Display + Be Vietnam Pro Body + Patrick Hand Notes + Duotone Art
+ * ============================================================================ */
+h1, h2, .font-display {
+  font-family: "Quicksand", "Be Vietnam Pro", system-ui, sans-serif;
+}
+.font-hand {
+  font-family: "Patrick Hand", "Quicksand", cursive;
+  letter-spacing: 0.01em;
+}
+
+/* True Transparent RGBA Watercolor Art — floats seamlessly on dot-grid stationery */
+.nyan-illus-blend {
+  filter: drop-shadow(0 8px 14px rgba(43, 51, 24, 0.08));
+}
+.nyan-illus-frame {
+  background-color: #FDF9EE;
+}
+
+/* Cozy Hobonichi Dot-Grid & Ruled Stationery Surfaces */
+.nyan-desk-paper {
+  background-color: #FFFDF7;
+  background-image: radial-gradient(rgba(168, 152, 120, 0.24) 1.15px, transparent 1.15px);
+  background-size: 18px 18px;
+}
+.nyan-desk-lined {
+  background-color: #FFFDF7;
+  background-image:
+    linear-gradient(90deg, transparent 34px, rgba(215, 132, 108, 0.22) 34px, rgba(215, 132, 108, 0.22) 35.5px, transparent 35.5px),
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(196, 184, 158, 0.34) 27px, rgba(196, 184, 158, 0.34) 28px);
+}
+
+/* Pastel Washi Tape Strip Accent */
+.nyan-washi-tape {
+  display: inline-block;
+  width: 72px;
+  height: 16px;
+  border-radius: 3px;
+  border-width: 1px;
+  border-style: dashed;
+  box-shadow: 0 2px 6px -2px rgba(43, 51, 24, 0.14);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Hand-drawn Highlighter Underline Accent */
+.nyan-hand-underline {
+  background-image: linear-gradient(120deg, rgba(244, 192, 85, 0.42) 0%, rgba(244, 192, 85, 0.42) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 34%;
+  background-position: 0 88%;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+/* Japanese Ring-Bound Tangocho Flashcard Styling */
+.nyan-tangocho-shell {
+  position: relative;
+  background-color: #FFFDF8;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 31px,
+    rgba(218, 207, 185, 0.28) 31px,
+    rgba(218, 207, 185, 0.28) 32px
+  );
+  border: 1.5px solid #DED3BC;
+  box-shadow:
+    0 2px 0 #E5DAC4,
+    0 14px 34px -16px rgba(43, 51, 24, 0.16);
+}
+.nyan-tangocho-rings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  pointer-events: none;
+}
+.nyan-tangocho-ring {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #F3ECE0;
+  border: 2px solid #C8B799;
+  box-shadow: inset 0 1px 2px rgba(43, 51, 24, 0.18);
+}
+
+/* Cozy Sticker Chip & Interactive Lift */
+.nyan-stationery-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #E3DCC7;
+  border-radius: 24px;
+  box-shadow: 0 2px 0 rgba(212, 199, 173, 0.45), 0 10px 26px -14px rgba(43, 51, 24, 0.11);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nyan-stationery-card:hover {
+  border-color: #D5C8AD;
+  box-shadow: 0 3px 0 rgba(212, 199, 173, 0.55), 0 14px 30px -14px rgba(43, 51, 24, 0.15);
+}
+
+/* Nyan Sketchpad Canvas Surface */
+.nyan-sketch-stage {
+  position: relative;
+  border-radius: 20px;
+  border: 1.5px solid #DED3BC;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  box-shadow: inset 0 1px 3px rgba(43, 51, 24, 0.05);
+}
+.nyan-sketch-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.nyan-sketch-canvas.is-eraser {
+  cursor: cell;
+}
+.nyan-sketch-canvas.is-sticker {
+  cursor: copy;
+}
+
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1050,7 +1180,7 @@ body.exam-focus-mode #floatingCatBtn {
 }
 
 @media print {
-  header, #appSidebar, #floatingCatBtn, #toastContainer, #mobileBottomNav, .no-print { display: none !important; }
+  header, #appSidebar, #floatingCatBtn, #floatingStudyDock, #sketchpadDrawer, #sketchpadDrawerBackdrop, #toastContainer, #mobileBottomNav, .no-print { display: none !important; }
   #appWorkspace { padding-left: 0 !important; margin-left: 0 !important; }
   body { background: #FFFFFF !important; background-image: none !important; }
   .paper-card, .paper-card-tan, .paper-card-sky { box-shadow: none !important; border: 1px solid #D4D4D4 !important; }

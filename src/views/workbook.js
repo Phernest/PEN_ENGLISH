@@ -3,6 +3,7 @@ import { appState, uiState, appHooks, touchStreak, saveState, saveStateDebounced
 import { playKeyClick, playCorrectSound, playWrongSound, playStageCompleteSound, speakEnglish } from "../core/audio.js";
 import { escapeHtml, stripHtml, showToast } from "../core/dom.js";
 import { THEORY_STUDIO_META } from "../data/theory-studio-meta.js";
+import { renderSkillSticker } from "../core/nyan-art.js";
 
 // ============================================================================
 // DUAL-TRACK THEORY WORKSPACE (58% 4-Tab Learning | 42% Sticky 3-Level Practice)
@@ -1125,11 +1126,17 @@ export function renderWorkbookView() {
           </div>
         </div>
 
-        <!-- Right: Bento Cheatsheet Trigger + Progress Pill + Take-Note Drawer -->
+        <!-- Right: Bento Cheatsheet Trigger + Sketch Unit + Progress Pill + Take-Note Drawer -->
         <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           <button id="thOpenCheatsheetBtn" type="button"
             class="min-h-[34px] px-3 py-1 rounded-xl bg-[#FFF7ED] hover:bg-[#FFEDD5] border border-[#FDBA74] text-[#C2592B] text-[11.5px] font-black inline-flex items-center gap-1 transition">
             <span>⚡ Cheatsheet</span>
+          </button>
+
+          <button id="thOpenSketchUnitBtn" type="button" title="Vẽ sơ đồ nháp cho Unit ${wbUnit.unitId}"
+            class="min-h-[34px] px-2.5 py-1 rounded-xl bg-[#F2F7E9] hover:bg-[#E4F0D2] border border-[#CBE0AE] text-[#435622] text-[11.5px] font-extrabold inline-flex items-center gap-1 transition">
+            <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-paintbrush"/></svg>
+            <span class="hidden md:inline">Vẽ U${wbUnit.unitId}</span>
           </button>
 
           <span class="hidden sm:inline-flex px-2.5 py-1 rounded-xl bg-[#FAF8F5] border border-[#E7E5E4] text-[11.5px] font-extrabold text-[#1C1917] tabular-nums">
@@ -1291,7 +1298,11 @@ export function renderWorkbookView() {
     });
   }
 
-  // Notes Drawer Toggle & Auto-Save
+  // Notes Drawer Toggle & Auto-Save + Unit Sketchpad Quick Trigger
+  document.getElementById("thOpenSketchUnitBtn")?.addEventListener("click", () => {
+    playKeyClick();
+    appHooks.openSketchpadDrawer?.(`u${wbUnit.unitId}`);
+  });
   document.getElementById("thToggleNoteBtn")?.addEventListener("click", () => {
     playKeyClick();
     uiState.theoryNoteDrawerOpen = !uiState.theoryNoteDrawerOpen;

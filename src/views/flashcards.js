@@ -15,6 +15,7 @@ import {
 import { playKeyClick, playCorrectSound, playWrongSound, playStageCompleteSound, playFlipSound, speakEnglish, autoSpeakCardIfEnabled, toggleSoundPopover } from "../core/audio.js";
 import { escapeHtml, showToast, normalizeSentence, getAcceptedSentences, highlightWordInSentence, formatElapsed } from "../core/dom.js";
 import { lookupVocabAudioAndIpa } from "../core/vocab-lookup.js";
+import { renderNyanIllustration, renderNyanSticker, renderSkillSticker, renderWashiTape } from "../core/nyan-art.js";
 
 const UNIT_DECK_META = [
   { unit: 1, shortName: "Bạn bè & Tính cách", tag: "Unit 1", color: "#E88B5A", icon: `<svg viewBox="0 0 48 48" class="w-11 h-11"><circle cx="19" cy="18" r="7" fill="#F5A63B"/><circle cx="31" cy="20" r="6" fill="#7D9CE8"/><path d="M8 38 C8 30, 14 27, 19 27 C24 27, 30 30, 30 38 Z" fill="#F2992E"/><path d="M23 38 C23 31, 27 28, 32 28 C37 28, 41 31, 41 38 Z" fill="#5D82DB"/></svg>` },
@@ -949,14 +950,13 @@ function renderVocabBanner(learnedCount, unlearnedCount, totalCount) {
   const sv = uiState.fcState.subView || "hub";
   const pct = totalCount ? Math.round((learnedCount / totalCount) * 100) : 0;
   return `
-    <div class="rounded-[24px] border border-cream-border bg-white p-4 sm:p-5 shadow-nyan-sm space-y-3.5">
+    <div class="nyan-stationery-card nyan-desk-paper p-4 sm:p-5 space-y-3.5">
+      ${renderWashiTape("honey", "absolute -top-2 left-8 -rotate-2")}
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-honey-50 border border-honey-200 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-honey-600" aria-hidden="true"><use href="#i-book-open-check"/></svg>
-          </div>
+          ${renderSkillSticker("flashcards", "w-11 h-11")}
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-ink-900 tracking-tight leading-none">Từ vựng PEN301<span class="text-honey-500">.</span></h1>
+            <h1 class="font-display text-xl sm:text-2xl font-extrabold text-[#2B3318] tracking-tight leading-none">Sổ từ vựng <span class="nyan-hand-underline">Tangochō</span></h1>
             <div class="flex flex-wrap items-center gap-2 mt-1 text-xs font-bold text-ink-500">
               <span>Đã học <strong class="text-leaf-600 tabular-nums">${learnedCount}/${totalCount}</strong> từ (${pct}%)</span>
               <span class="w-20 h-1.5 rounded-full bg-cream-sand overflow-hidden inline-block align-middle">
@@ -1192,37 +1192,46 @@ function renderVocabHubBody(allCards, learnedCards, unlearnedCards) {
 
       <!-- 2. MIDDLE 2-COLUMN SPLIT: GIÁO TRÌNH TỪ VỰNG (8 cols) + DASHED BỘ TỪ CỦA TÔI (4 cols) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div class="lg:col-span-8 relative overflow-hidden rounded-[24px] bg-[#F4EDE0] border border-[#E5DEC9] p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div class="pointer-events-none absolute -bottom-10 -right-10 w-44 h-44 rounded-full bg-[#E7DEC7]/65" aria-hidden="true"></div>
-          <div class="relative z-10 space-y-1.5 max-w-xl">
-            <h2 class="text-xl sm:text-2xl font-black text-[#2B3318] tracking-tight">Giáo trình từ vựng PEN301</h2>
-            <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">
-              Học trọn bộ <strong>${totalCount} từ vựng chuẩn Connectivity 2</strong> (Unit 1–10) kèm phiên âm IPA, giọng đọc US/UK, ví dụ thực tế và quy trình nhớ sâu 4 chặng.
-            </p>
-          </div>
-          <div class="relative z-10 flex flex-wrap items-center gap-3 pt-1">
-            <button type="button" data-open-deck="unlearned" class="hub-deck-btn nyan-amber-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2">
-              <span>Học từ mới tiếp theo →</span>
-            </button>
-            <div class="flex-1 min-w-[140px] max-w-[240px] space-y-1">
-              <div class="flex justify-between text-[11px] font-extrabold text-ink-600 tabular-nums">
-                <span>${learnedCards.length}/${totalCount} từ đã học</span>
-                <span class="text-[#3E8B70]">${learnedPct}%</span>
+        <div class="lg:col-span-8 relative rounded-[26px] nyan-desk-paper border border-[#E5DEC9] p-5 sm:p-6 shadow-xs">
+          ${renderWashiTape("teal", "absolute -top-2 right-12 rotate-2")}
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-8 space-y-3">
+              <div class="font-hand text-sm text-[#C2592B]">Thẻ giấy Nhật Tangochō · 4 chặng ghi nhớ sâu</div>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#2B3318] tracking-tight leading-tight">Giáo trình từ vựng PEN301</h2>
+              <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">
+                Học trọn bộ <strong>${totalCount} từ vựng chuẩn Connectivity 2</strong> (Unit 1–10) kèm phiên âm IPA, giọng đọc US/UK, ví dụ thực tế và lịch ôn SRS 5 cấp.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" data-open-deck="unlearned" class="hub-deck-btn nyan-amber-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2">
+                  <span>Học từ mới tiếp theo →</span>
+                </button>
+                <div class="flex-1 min-w-[130px] max-w-[220px] space-y-1">
+                  <div class="flex justify-between text-[11px] font-extrabold text-ink-600 tabular-nums">
+                    <span>${learnedCards.length}/${totalCount} từ đã học</span>
+                    <span class="text-[#3E8B70]">${learnedPct}%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/80 border border-[#E2D8C0] overflow-hidden">
+                    <div class="h-full bg-[#3E8B70] rounded-full transition-all" style="width:${learnedPct}%"></div>
+                  </div>
+                </div>
               </div>
-              <div class="h-2 rounded-full bg-white/80 border border-[#E2D8C0] overflow-hidden">
-                <div class="h-full bg-[#3E8B70] rounded-full transition-all" style="width:${learnedPct}%"></div>
-              </div>
+            </div>
+            <div class="sm:col-span-4 flex justify-center">
+              ${renderNyanIllustration("vocabCards", { className: "w-36 h-36 sm:w-40 sm:h-40 object-contain" })}
             </div>
           </div>
         </div>
 
-        <!-- Dashed "Bộ từ của tôi" Card (Exact Screenshot 3 style) -->
-        <div class="lg:col-span-4 rounded-[24px] bg-[#FCF9F1] border-2 border-dashed border-[#D6CCB4] p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div class="space-y-1">
-            <h3 class="text-lg font-black text-[#2B3318]">Bộ từ của tôi</h3>
-            <p class="text-xs text-ink-600 leading-relaxed">
-              Đã lưu <strong>${learnedCards.length} từ</strong> vào lịch SRS${customCount ? ` (gồm <strong>${customCount}</strong> từ tự tạo)` : ""} • Tự động nhắc ôn đúng điểm rơi quên.
-            </p>
+        <!-- Dashed "Bộ từ của tôi" Card -->
+        <div class="lg:col-span-4 rounded-[26px] bg-[#FCF9F1] border-2 border-dashed border-[#D6CCB4] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <h3 class="font-display text-lg font-extrabold text-[#2B3318]">Bộ từ của tôi</h3>
+              <p class="text-xs text-ink-600 leading-relaxed">
+                Đã lưu <strong>${learnedCards.length} từ</strong> vào lịch SRS${customCount ? ` (gồm <strong>${customCount}</strong> từ tự tạo)` : ""} • Tự động nhắc ôn đúng điểm rơi quên.
+              </p>
+            </div>
+            ${renderNyanSticker("study", "w-10 h-10")}
           </div>
           <div class="space-y-2">
             <button type="button" data-open-deck="unit_1" data-open-kind="all" class="hub-deck-btn nyan-olive-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
@@ -1861,11 +1870,12 @@ function renderSrsReviewView(el) {
           <span class="px-3 py-1 rounded-full bg-leaf-100 text-leaf-600 text-xs font-extrabold">Ôn tập SRS 5 Cấp độ</span>
         </div>
         <div class="p-8 sm:p-12 text-center bg-[#FFFDF9] space-y-6">
-          <div class="w-16 h-16 rounded-full bg-leaf-100 text-leaf-600 flex items-center justify-center mx-auto">
-            <svg class="w-9 h-9" aria-hidden="true"><use href="#i-trophy"/></svg>
+          <div class="flex justify-center">
+            ${renderNyanIllustration(totalDone > 0 ? "celebrate" : "teaRest", { framed: true, className: "w-36 h-36 object-contain" })}
           </div>
           <div class="space-y-2 max-w-lg mx-auto">
-            <h2 id="srsDoneHeadline" class="text-2xl sm:text-3xl font-extrabold text-ink-900">${titleTxt}</h2>
+            <div class="font-hand text-base text-[#C2592B]">${totalDone > 0 ? "Mèo Nyan vỗ tay cổ vũ bạn!" : "Nghỉ ngơi làm ngụm trà matcha nhé ~"}</div>
+            <h2 id="srsDoneHeadline" class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">${titleTxt}</h2>
             <p class="text-sm sm:text-base text-ink-600">${descTxt}</p>
           </div>
           ${totalDone > 0 ? `
@@ -1931,7 +1941,10 @@ function renderSrsReviewView(el) {
   ];
 
   el.innerHTML = `
-    <div class="max-w-3xl mx-auto rounded-[28px] border border-cream-border bg-white shadow-nyan overflow-hidden animate-fade-slide">
+    <div class="max-w-3xl mx-auto rounded-[28px] nyan-tangocho-shell overflow-hidden animate-fade-slide">
+      <div class="nyan-tangocho-rings pt-2.5 pb-1 bg-[#FAF5E9]" aria-hidden="true">
+        <span class="nyan-tangocho-ring"></span><span class="nyan-tangocho-ring"></span><span class="nyan-tangocho-ring"></span><span class="nyan-tangocho-ring"></span><span class="nyan-tangocho-ring"></span>
+      </div>
       <!-- Top Bar -->
       <div class="px-4 sm:px-6 py-3.5 bg-cream-bg border-b border-cream-border flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
@@ -2262,26 +2275,32 @@ function render4StageStudyCard(card) {
     </div>
   `;
 
-  // ===== CHẶNG 1/4: GHI NHỚ (FLASHCARD) =====
+  // ===== CHẶNG 1/4: GHI NHỚ (TANGOCHŌ JAPANESE PAPER INDEX CARD) =====
   if (st === 1) {
     return `
       <div class="animate-fade-slide">
         ${integratedRibbonHtml}
-        <div class="p-6 sm:p-9 bg-[#FFFDF9] space-y-6 min-h-[320px] flex flex-col justify-between">
+        <div class="nyan-tangocho-rings pt-3 pb-1 bg-[#FFFDF8]" aria-hidden="true">
+          <span class="nyan-tangocho-ring"></span><span class="nyan-tangocho-ring"></span><span class="nyan-tangocho-ring"></span><span class="nyan-tangocho-ring"></span><span class="nyan-tangocho-ring"></span>
+        </div>
+        <div class="p-6 sm:p-9 bg-[#FFFDF8] nyan-tangocho-shell !border-0 !shadow-none space-y-6 min-h-[320px] flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="space-y-2.5">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-3 py-0.5 rounded-full bg-honey-100 text-honey-700 text-xs font-extrabold">Chặng 1/4 • Ghi nhớ</span>
+                  <span class="px-3 py-0.5 rounded-full bg-honey-100 text-honey-700 text-xs font-extrabold">Chặng 1/4 • Thẻ Tangochō</span>
                   <span class="px-3 py-0.5 rounded-full bg-cream-sand text-ink-600 text-xs font-extrabold">Unit ${card.unit}</span>
                   ${renderKindBadge(card)}
                   <span class="px-3 py-0.5 rounded-full bg-[#E5EBFA] text-[#45569B] text-xs font-bold">${card.cat}</span>
                 </div>
-                <h2 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight">${formatEnWithPosHtml(card)}</h2>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-[#2B3318] tracking-tight">${formatEnWithPosHtml(card)}</h2>
               </div>
-              <button id="toggleHideMeaningBtn" type="button" class="min-h-[34px] px-3 py-1 rounded-full bg-white border border-cream-border text-xs font-bold text-ink-700 hover:bg-honey-50 shadow-xs shrink-0">
-                ${fc.hideMeaningFlip ? "Hiện sẵn nghĩa" : `Che nghĩa<span class="hidden sm:inline"> (Space)</span>`}
-              </button>
+              <div class="flex items-center gap-2 shrink-0">
+                ${renderNyanSticker("happy", "w-10 h-10 hidden sm:block")}
+                <button id="toggleHideMeaningBtn" type="button" class="min-h-[34px] px-3 py-1 rounded-full bg-white border border-cream-border text-xs font-bold text-ink-700 hover:bg-honey-50 shadow-xs shrink-0">
+                  ${fc.hideMeaningFlip ? "Hiện sẵn nghĩa" : `Che nghĩa<span class="hidden sm:inline"> (Space)</span>`}
+                </button>
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -2669,12 +2688,13 @@ function renderBatchOrUnitCompletionHtml(batches, batchTotal) {
     const uInfo = fc.unitCompletedInfo;
     return `
       <div class="p-8 sm:p-11 text-center bg-[#FFFDF9] space-y-6 animate-fade-slide">
-        <div class="w-20 h-20 rounded-full bg-leaf-100 text-leaf-600 flex items-center justify-center mx-auto ring-8 ring-leaf-50">
-          <svg class="w-10 h-10" aria-hidden="true"><use href="#i-trophy"/></svg>
+        <div class="flex justify-center">
+          ${renderNyanIllustration("celebrate", { framed: true, className: "w-36 h-36 object-contain" })}
         </div>
         <div class="space-y-2.5 max-w-2xl mx-auto">
           <span class="px-4 py-1 rounded-full bg-leaf-500 text-white text-xs font-extrabold uppercase tracking-wider">✓ Hoàn thành 100% Bộ từ</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900">Chúc mừng! Bạn đã hoàn thành 100% ${escapeHtml(uInfo.unitName)} (${uInfo.totalWords}/${uInfo.totalWords} từ)</h2>
+          <div class="font-hand text-base text-[#C2592B]">Tuyệt vời ông mặt trời! Nyan đội vương miện chúc mừng bạn ~</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">Chúc mừng! Bạn đã hoàn thành 100% ${escapeHtml(uInfo.unitName)} (${uInfo.totalWords}/${uInfo.totalWords} từ)</h2>
           <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
             Tất cả <strong>${uInfo.totalWords} từ</strong> đã được lưu vào kho <strong>Ôn tập ngắt quãng (SRS 5 Cấp độ)</strong> và sẽ tự động nhắc ôn lại vào <strong>04:00 sáng ngày mai</strong>.
           </p>
@@ -2718,12 +2738,13 @@ function renderBatchOrUnitCompletionHtml(batches, batchTotal) {
   // LEVEL 1: BATCH COMPLETION VIEW (Spec Section 5.2)
   return `
     <div class="p-8 sm:p-11 text-center bg-[#FFFDF9] space-y-6 animate-fade-slide">
-      <div class="w-16 h-16 rounded-full bg-leaf-100 text-leaf-600 flex items-center justify-center mx-auto">
-        <svg class="w-9 h-9" aria-hidden="true"><use href="#i-trophy"/></svg>
+      <div class="flex justify-center">
+        ${renderNyanIllustration("celebrate", { framed: true, className: "w-32 h-32 object-contain" })}
       </div>
       <div class="space-y-2 max-w-xl mx-auto">
         <span class="px-3.5 py-1 rounded-full bg-honey-50 border border-honey-200 text-honey-700 text-xs font-extrabold uppercase">Hoàn thành Đợt ${fc.batchIdx + 1} (${batchTotal}/${batchTotal} từ) • ${escapeHtml(deckTitle)}</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-900">Xuất sắc! Toàn bộ ${batchTotal} từ đã vượt qua đủ 4/4 chặng!</h2>
+        <div class="font-hand text-base text-[#C2592B]">Xịn xò quá! Nyan chấm 10 điểm chăm chỉ ~</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900">Xuất sắc! Toàn bộ ${batchTotal} từ đã vượt qua đủ 4/4 chặng!</h2>
         <p class="text-sm sm:text-base text-ink-600">Mọi từ trong đợt đã chuyển vào kho <strong>Đã học</strong> và cập nhật lịch ôn SRS 5 Cấp độ.</p>
       </div>
 

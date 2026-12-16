@@ -35,6 +35,7 @@ export function defaultState() {
     customVocab: [],
     writingDrafts: {},
     theoryNotes: {},
+    sketchpads: {},
     guidedProgress: {},
     workbookProgress: { completedUnits: {}, spreadDone: {}, miniTestScores: {}, theoryAnswers: {}, flip3d: true },
     cramChecks: { c1: false, c2: false, c3: false, c4: false, c5: false },
@@ -73,6 +74,7 @@ export function mergeWithDefaultState(parsed) {
     customVocab: Array.isArray(parsed.customVocab) ? parsed.customVocab : [],
     writingDrafts: parsed.writingDrafts || {},
     theoryNotes: parsed.theoryNotes || {},
+    sketchpads: parsed.sketchpads && typeof parsed.sketchpads === "object" ? parsed.sketchpads : {},
     guidedProgress: parsed.guidedProgress || {},
     workbookProgress: parsed.workbookProgress && typeof parsed.workbookProgress === "object"
       ? {
@@ -304,6 +306,15 @@ export const uiState = {
   writingShowVocabHelper: false,
   writingShowModel: false,
   writingShowMasterGuide: false,
+  sketchpadState: {
+    boardId: "u1",
+    tool: "pen",        // "pen" | "highlighter" | "eraser" | "sticker"
+    color: "#2B3318",
+    highlightColor: "#FDE047",
+    width: 3,
+    stickerKind: "cat_happy",
+    drawerOpen: false
+  },
   guidedUiState: { activeTrack: "grammar", finalIdx: 0, chunkDrafts: {} },
   fcState: {
     subView: "hub",
@@ -370,5 +381,7 @@ export const appHooks = {
   buildTheoryUnitMarkup: () => "",
   ensureTheoryModule: async () => {},
   setBreadcrumb: () => {},
-  syncSidebarSubNav: () => {}
+  syncSidebarSubNav: () => {},
+  openSketchpadDrawer: async () => {},
+  closeSketchpadDrawer: () => {}
 };

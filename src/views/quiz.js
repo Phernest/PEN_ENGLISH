@@ -2,6 +2,7 @@ import { db, DATASET_META } from "../core/data-loader.js";
 import { appState, uiState, appHooks, touchStreak, saveState } from "../core/store.js";
 import { playCorrectSound, playWrongSound, playKeyClick } from "../core/audio.js";
 import { showToast } from "../core/dom.js";
+import { renderNyanIllustration, renderNyanSticker, renderSkillSticker, renderWashiTape } from "../core/nyan-art.js";
 
 const SET_SIZE = 25;
 const LIST_PAGE_SIZE = 25;
@@ -72,11 +73,12 @@ function buildQuestionCardMarkup(q, idx, total, isFocusMode = false) {
       : "bg-leaf-50 text-leaf-600";
 
   return `
-    <article class="paper-card cv-auto-card p-6 sm:p-8 space-y-5">
+    <article class="nyan-stationery-card ${isFocusMode ? "" : "cv-auto-card"} p-6 sm:p-8 space-y-5">
+      ${isFocusMode ? renderWashiTape(q.trap ? "coral" : "olive", "absolute -top-2 left-8 -rotate-2") : ""}
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3.5 py-1 rounded-full bg-ink-900 text-white text-xs sm:text-sm font-extrabold">Câu ${idx + 1}/${total}</span>
-          <span class="px-3 py-1 rounded-full bg-honey-50 text-honey-600 text-xs sm:text-sm font-bold">Unit ${q.unit}</span>
+          <span class="px-3.5 py-1 rounded-full bg-[#2B3318] text-[#FFFAF0] font-display text-xs sm:text-sm font-extrabold">Câu ${idx + 1}/${total}</span>
+          <span class="px-3 py-1 rounded-full bg-honey-50 text-honey-700 border border-honey-200/70 text-xs sm:text-sm font-bold">Unit ${q.unit}</span>
           <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold ${typeCls}">${typeLabel}</span>
           ${q.trap ? `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold">⚠ Bẫy thi</span>` : ""}
         </div>
@@ -85,7 +87,7 @@ function buildQuestionCardMarkup(q, idx, total, isFocusMode = false) {
         </button>
       </div>
 
-      <p class="text-lg sm:text-xl font-extrabold text-ink-900 leading-relaxed">${q.question}</p>
+      <p class="font-display text-lg sm:text-[21px] font-extrabold text-[#2B3318] leading-relaxed">${q.question}</p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         ${q.options.map((opt, oi) => {
@@ -115,10 +117,13 @@ function buildQuestionCardMarkup(q, idx, total, isFocusMode = false) {
 
       ${isAnswered ? `
         <div class="rounded-2xl border border-cream-border overflow-hidden animate-fade-slide">
-          <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 ${prog.correct ? "bg-leaf-50 text-leaf-600" : "bg-rose-50 text-rose-700"}">
-            <div class="flex items-center gap-2 font-extrabold text-base">
-              <svg class="w-5 h-5" aria-hidden="true"><use href="#i-${prog.correct ? "check-circle-2" : "x-circle"}"/></svg>
-              <span>${prog.correct ? `Chính xác! Đáp án đúng là ${letters[q.answer]}` : `Chưa chính xác — Đáp án đúng là ${letters[q.answer]}`}</span>
+          <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 ${prog.correct ? "bg-leaf-50 text-leaf-700" : "bg-rose-50 text-rose-700"}">
+            <div class="flex items-center gap-2.5 font-extrabold text-base">
+              ${renderNyanSticker(prog.correct ? "cheer" : "think", "w-9 h-9")}
+              <div>
+                <div class="font-display leading-tight">${prog.correct ? `Chính xác! Đáp án đúng là ${letters[q.answer]}` : `Chưa chính xác — Đáp án đúng là ${letters[q.answer]}`}</div>
+                <div class="font-hand text-[13.5px] ${prog.correct ? "text-leaf-700" : "text-rose-800"}">${prog.correct ? "Nyan khen bạn làm chuẩn bài!" : "Ghi chú nhanh vào Bảng vẽ để lần sau né bẫy nhé ~"}</div>
+              </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" data-retry-qid="${q.id}" class="retry-q-btn min-h-[34px] px-3.5 py-1 rounded-full bg-white border border-cream-border text-ink-700 hover:text-ink-900 text-xs font-bold">Làm lại câu này</button>
@@ -186,20 +191,23 @@ export function renderQuiz() {
     <div class="space-y-4 pt-1 scroll-mt-24">
       <!-- Unified 3-Skill Practice Switcher Bar (Clear on Desktop & Mobile) -->
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <div class="inline-flex items-center p-1 rounded-2xl bg-white border border-cream-border shadow-xs">
-          <button type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-honey-500 text-white shadow-xs inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-check-square"/></svg> Trắc nghiệm (${allBank.length})
-          </button>
-          <button type="button" id="quizSwitchToReadingBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-leaf-600" aria-hidden="true"><use href="#i-book-open-text"/></svg> Đọc hiểu (${db.READING_PASSAGES.length || DATASET_META.readingCount})
-          </button>
-          <button type="button" id="quizSwitchToWritingBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-lavender-600" aria-hidden="true"><use href="#i-pen-tool"/></svg> Luyện Viết (${DATASET_META.writingCount})
-          </button>
+        <div class="flex items-center gap-2.5">
+          ${renderSkillSticker("quiz", "w-10 h-10 hidden sm:block")}
+          <div class="inline-flex items-center p-1 rounded-2xl bg-white border border-cream-border shadow-xs">
+            <button type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#435622] text-[#FFFAF0] shadow-xs inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-check-square"/></svg> Trắc nghiệm (${allBank.length})
+            </button>
+            <button type="button" id="quizSwitchToReadingBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-leaf-600" aria-hidden="true"><use href="#i-book-open-text"/></svg> Đọc hiểu (${db.READING_PASSAGES.length || DATASET_META.readingCount})
+            </button>
+            <button type="button" id="quizSwitchToWritingBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-ink-600 hover:bg-cream-bg hover:text-ink-900 transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-lavender-600" aria-hidden="true"><use href="#i-pen-tool"/></svg> Luyện Viết (${DATASET_META.writingCount})
+            </button>
+          </div>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="quizGoVirtualExamBtn" class="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-white hover:bg-honey-50 border border-cream-border text-ink-800 text-xs font-extrabold transition">
-            <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-timer"/></svg> Thi thử 45p →
+            <svg class="w-3.5 h-3.5 text-honey-600" aria-hidden="true"><use href="#i-timer"/></svg> Thi thử 25p →
           </button>
           <button id="toggleInlineTheoryBtn" type="button" class="hidden xl:inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full border text-xs font-extrabold transition ${uiState.quizInlineTheory ? "bg-honey-500 text-white border-honey-500 shadow-xs" : "bg-white text-ink-900 border-cream-border hover:bg-honey-50 shadow-xs"}">
             <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-columns-2"/></svg> ${uiState.quizInlineTheory ? "Ẩn Lý thuyết" : "Lý thuyết song song"}
@@ -326,10 +334,10 @@ export function renderQuiz() {
     </div>
 
     ${filtered.length === 0 ? `
-      <div class="bg-white rounded-3xl border border-cream-border p-12 text-center shadow-nyan space-y-3">
-        <svg class="w-12 h-12 text-honey-500 mx-auto" aria-hidden="true"><use href="#i-party-popper"/></svg>
-        <div class="text-xl font-extrabold text-ink-900">Không có câu hỏi nào trong bộ lọc này!</div>
-        <p class="text-base text-ink-500">Bạn có thể chọn lại "Tất cả" để tiếp tục luyện tập.</p>
+      <div class="nyan-stationery-card p-10 sm:p-12 text-center space-y-3">
+        <div class="flex justify-center">${renderNyanIllustration("teaRest", { framed: true, className: "w-32 h-32 object-contain" })}</div>
+        <div class="font-display text-xl font-extrabold text-ink-900">Không có câu hỏi nào trong bộ lọc này!</div>
+        <p class="font-hand text-base text-ink-500">Nghỉ tay ngụm trà rồi chọn lại "Tất cả" để tiếp tục luyện tập nhé ~</p>
       </div>
     ` : `
       <div class="grid grid-cols-1 ${uiState.quizInlineTheory ? "xl:grid-cols-12" : ""} gap-6 items-start">

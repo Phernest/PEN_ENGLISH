@@ -31,8 +31,8 @@
           </svg>
         </div>
         <div class="sb-label min-w-0">
-          <div class="font-extrabold text-[#FFFAF0] text-[15px] leading-tight tracking-tight truncate">PEN_ENGLISH</div>
-          <div class="text-[9.5px] font-bold text-[#C7D6A7] uppercase tracking-wider">Connectivity 2</div>
+          <div class="font-display font-extrabold text-[#FFFAF0] text-[15.5px] leading-tight tracking-tight truncate">PEN_ENGLISH</div>
+          <div class="font-hand text-[12px] text-[#DCE8BC] leading-tight">Nyan Study Desk · U1–10</div>
         </div>
       </button>
     </div>
@@ -118,10 +118,10 @@
         </div>
       </div>
 
-      <!-- Group 3: Luyện thi -->
+      <!-- Group 3: Kiểm tra & Công cụ -->
       <div class="sb-group pt-2 mt-1.5 border-t border-white/10 space-y-0.5" data-sb-group="exam">
         <button type="button" class="sb-group-hdr sb-section-title w-full px-2.5 py-0.5 flex items-center justify-between text-[10.5px] font-bold text-[#B8C89A] hover:text-[#FFFAF0] transition" aria-expanded="true">
-          <span>Kiểm tra</span>
+          <span>Thi thử &amp; Sổ tay</span>
           <svg class="sb-group-chev w-3.5 h-3.5 transition-transform" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button>
         <div class="sb-group-body space-y-0.5">
@@ -131,6 +131,13 @@
               <span class="sb-label truncate">Phòng Thi Ảo</span>
             </span>
             <span id="navExamLiveBadge" class="sb-badge-full hidden font-mono text-[10.5px] px-1.5 py-0.5 rounded-full bg-rose-500 text-white tabular-nums shrink-0"></span>
+          </button>
+          <button type="button" data-tab="sketchpad" data-sb-tip="Bảng vẽ Nyan" aria-label="Bảng vẽ tay Nyan Sketchpad" class="nav-btn sb-nav-item w-full px-3 py-1.5 rounded-xl text-[13px] flex items-center justify-between gap-2 transition">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-paintbrush"/></svg>
+              <span class="sb-label truncate">Bảng vẽ Nyan</span>
+            </span>
+            <span class="sb-badge-full font-hand text-[11px] text-[#F4C055] shrink-0">Nháp</span>
           </button>
         </div>
       </div>
@@ -183,13 +190,36 @@
         <span class="font-extrabold text-ink-900 text-[15px] tracking-tight">PEN_ENGLISH</span>
       </button>
 
-      <!-- Desktop Workspace Context Breadcrumb (Nyan English golden italic title style) -->
-      <div class="hidden lg:flex items-center gap-2 min-w-0">
-        <span id="workspaceBreadcrumb" class="text-[16px] font-extrabold italic text-[#C8881E] tracking-tight truncate">Chào bạn!</span>
+      <!-- Desktop Workspace Context Breadcrumb (Nyan Study Desk display title) -->
+      <div class="hidden lg:flex items-center gap-2.5 min-w-0">
+        <span id="workspaceBreadcrumb" class="font-display text-[17px] font-extrabold text-[#435622] tracking-tight truncate">Chào bạn!</span>
       </div>
 
       <!-- Floating White Pill Buttons on Right -->
       <div class="flex items-center gap-1 sm:gap-1.5 xl:gap-2 shrink-0">
+        <!-- Quick Theory Cat Pill (Shown cleanly in Header during Quiz & Reading — ZERO content overlap!) -->
+        <button id="floatingCatBtn" type="button" aria-label="Mở bảng tra nhanh Lý thuyết PEN301" title="Tra nhanh Lý thuyết PEN301"
+          class="hidden items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-full bg-[#FFFDF7] hover:bg-[#FFF5DC] text-[#2B3318] shadow-nyan-pill border border-[#E5D3A7] transition whitespace-nowrap">
+          <span class="w-6 h-6 rounded-full bg-[#FFFAF0] border border-[#E3DCC7] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 48 48" class="w-5 h-5" aria-hidden="true">
+              <path d="M22 12 C18 6, 14 7, 13 10 C17 11, 20 12, 22 13" fill="#5D934A"/>
+              <path d="M25 12 C29 6, 33 7, 34 10 C30 11, 27 12, 25 13" fill="#73AC5E"/>
+              <polygon points="11,19 15,11 20,16" fill="#888C91"/>
+              <polygon points="37,19 33,11 28,16" fill="#888C91"/>
+              <ellipse cx="24" cy="29" rx="15" ry="13" fill="#888C91"/>
+              <circle cx="18.5" cy="27" r="1.7" fill="#FFFFFF"/>
+              <circle cx="29.5" cy="27" r="1.7" fill="#FFFFFF"/>
+              <ellipse cx="15" cy="30.5" rx="2.2" ry="1.3" fill="#F2992E" opacity="0.85"/>
+              <ellipse cx="33" cy="30.5" rx="2.2" ry="1.3" fill="#F2992E" opacity="0.85"/>
+            </svg>
+          </span>
+          <span class="hidden md:inline text-xs font-extrabold">Tra lý thuyết</span>
+        </button>
+
+        <button id="headerSketchBtn" type="button" title="Mở nhanh Bảng vẽ nháp Nyan" aria-label="Mở nhanh Bảng vẽ nháp Nyan" class="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-9 sm:px-3 rounded-full bg-[#FFF8E8] hover:bg-[#FCECC8] text-[#435622] shadow-nyan-pill border border-[#E5D3A7] transition whitespace-nowrap">
+          <svg class="w-4 h-4 text-[#C2592B]" aria-hidden="true"><use href="#i-paintbrush"/></svg>
+          <span class="hidden sm:inline text-xs font-extrabold">Bảng vẽ</span>
+        </button>
         <div class="relative" id="soundControlWrap">
           <button id="toggleSoundBtn" type="button" title="Âm thanh phím cơ & hiệu ứng Quiz (bấm để tùy chỉnh)" aria-label="Cài đặt âm thanh" class="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-9 sm:px-3 rounded-full bg-white hover:bg-honey-50 text-ink-900 shadow-nyan-pill border border-cream-border transition">
             <svg class="w-4 h-4 text-honey-600" aria-hidden="true"><use href="#i-volume-2"/></svg>
@@ -285,7 +315,10 @@
       <button data-tab="speaking" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-2xl text-base font-bold flex items-center gap-3">
         <svg class="w-5 h-5" aria-hidden="true"><use href="#i-mic"/></svg> <span>3d. Luyện tập: Phòng Speaking (U1–8)</span>
       </button>
-      <div class="border-t border-dashed border-cream-border my-2 pt-2">
+      <div class="border-t border-dashed border-cream-border my-2 pt-2 space-y-1.5">
+        <button data-tab="sketchpad" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-2xl text-base font-bold flex items-center gap-3">
+          <svg class="w-5 h-5 text-[#435622]" aria-hidden="true"><use href="#i-paintbrush"/></svg> Bảng vẽ nháp Nyan (Lưu theo Unit)
+        </button>
         <button data-tab="exam" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-2xl text-base font-extrabold bg-honey-50 text-honey-700 border border-honey-200 flex items-center gap-3">
           <svg class="w-5 h-5 text-honey-600" aria-hidden="true"><use href="#i-timer"/></svg> 4. Phòng Thi Ảo (PT2 &amp; FE • 25p)
         </button>
@@ -305,31 +338,35 @@
     <section id="view-flashcards" class="app-view hidden space-y-5"></section>
     <section id="view-dictionary" class="app-view hidden space-y-5"></section>
     <section id="view-exam" class="app-view hidden space-y-5"></section>
+    <section id="view-sketchpad" class="app-view hidden space-y-5"></section>
   </main>
   </div> <!-- /#appWorkspace -->
 
-  <!-- FLOATING CUTE CAT HELPER (Unified 1-click tactile pill on Desktop/Tablet during Quiz & Reading) -->
-  <button id="floatingCatBtn" type="button" aria-label="Mở bảng tra nhanh Lý thuyết PEN301"
-    class="hidden md:flex fixed bottom-5 right-5 z-30 group items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full bg-white hover:bg-[#FFF9ED] border-2 border-[#E3DCC7] hover:border-[#F4C055] shadow-nyan cursor-pointer transition hover:-translate-y-0.5 active:translate-y-0 focus:outline-none">
-    <span class="text-xs font-extrabold text-[#2B3318] whitespace-nowrap">
-      Tra lý thuyết
-    </span>
-    <span class="w-9 h-9 rounded-full bg-[#FFFAF0] border border-[#E3DCC7] flex items-center justify-center shrink-0">
-      <svg viewBox="0 0 48 48" class="w-7 h-7" aria-hidden="true">
-        <path d="M22 12 C18 6, 14 7, 13 10 C17 11, 20 12, 22 13" fill="#5D934A"/>
-        <path d="M25 12 C29 6, 33 7, 34 10 C30 11, 27 12, 25 13" fill="#73AC5E"/>
-        <rect x="23" y="11" width="2" height="5" rx="1" fill="#497A39"/>
-        <polygon points="11,19 15,11 20,16" fill="#888C91"/>
-        <polygon points="37,19 33,11 28,16" fill="#888C91"/>
-        <ellipse cx="24" cy="29" rx="15" ry="13" fill="#888C91"/>
-        <circle cx="18.5" cy="27" r="1.7" fill="#FFFFFF"/>
-        <circle cx="29.5" cy="27" r="1.7" fill="#FFFFFF"/>
-        <ellipse cx="15" cy="30.5" rx="2.2" ry="1.3" fill="#F2992E" opacity="0.85"/>
-        <ellipse cx="33" cy="30.5" rx="2.2" ry="1.3" fill="#F2992E" opacity="0.85"/>
-        <path d="M21 29.5 Q22.5 31.8 24 29.5 Q25.5 31.8 27 29.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-    </span>
-  </button>
+  <!-- NYAN SKETCHPAD SLIDE-OVER DRAWER -->
+  <div id="sketchpadDrawerBackdrop" class="fixed inset-0 bg-ink-900/35 z-40 hidden transition-opacity"></div>
+  <aside id="sketchpadDrawer" role="dialog" aria-modal="true" aria-label="Bảng vẽ nháp Nyan Sketchpad" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-[#FFFAF0] shadow-2xl z-50 transform translate-x-full invisible pointer-events-none transition-all duration-200 flex flex-col border-l border-[#DFD5BE]">
+    <div class="px-5 py-3.5 border-b border-[#E5DEC9] flex items-center justify-between gap-2 bg-white">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-2xl bg-[#EEF6E6] border border-[#CBE0AE] text-[#435622] inline-flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" aria-hidden="true"><use href="#i-paintbrush"/></svg>
+        </span>
+        <div class="min-w-0">
+          <h2 class="font-display font-extrabold text-[#2B3318] text-base leading-tight truncate">Bảng vẽ nháp Nyan</h2>
+          <p class="font-hand text-xs text-[#656F64]">Vẽ sơ đồ, ghi chú nhanh — tự lưu theo từng Unit</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="expandSketchpadBtn" type="button" title="Mở toàn màn hình Studio" class="px-2.5 py-1.5 rounded-xl bg-[#FAF6EC] hover:bg-[#F1E8D3] border border-[#E3DCC7] text-xs font-extrabold text-[#435622] inline-flex items-center gap-1 transition">
+          <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-maximize-2"/></svg>
+          <span class="hidden sm:inline">Studio lớn</span>
+        </button>
+        <button id="closeSketchpadDrawerBtn" type="button" aria-label="Đóng bảng vẽ" class="p-2 rounded-full bg-cream-sand hover:bg-[#E7DEC9] text-ink-700">
+          <svg class="w-4 h-4" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="sketchpadDrawerBody" class="flex-1 overflow-y-auto custom-scroll p-4"></div>
+  </aside>
 
   <!-- QUICK THEORY SLIDE-OVER DRAWER (invisible + pointer-events-none when closed so edge/shadow never peeks!) -->
   <div id="theoryDrawerBackdrop" class="fixed inset-0 bg-ink-900/35 z-40 hidden transition-opacity"></div>
@@ -527,7 +564,7 @@
       <svg class="w-[18px] h-[18px]" aria-hidden="true"><use href="#i-check-square"/></svg>
       <span>Luyện tập</span>
     </button>
-    <button type="button" data-btab="exam" class="mobile-bottom-nav-btn min-h-[50px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-honey-700 transition">
+    <button type="button" data-btab="exam" class="mobile-bottom-nav-btn min-h-[50px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-ink-500 transition">
       <svg class="w-[18px] h-[18px]" aria-hidden="true"><use href="#i-timer"/></svg>
       <span>Thi thử</span>
     </button>
