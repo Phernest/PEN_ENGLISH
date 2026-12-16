@@ -5,7 +5,7 @@ export const DATASET_META = {
   vocabCount: 387,
   quizCount: 500,
   readingCount: 10,
-  writingCount: 50,
+  writingCount: 52,
   speakingCount: 20,
   examVgCount: 40,
   examReadingCount: 2,

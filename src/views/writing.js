@@ -538,9 +538,14 @@ function renderCoachPanelBody(tab, unitObj, topic, coach, draft, analysis, unitV
         </ul>
       </div>
 
+      ${(() => {
+        const modelTitle = coach?.modelTitle || sup.modelTitle;
+        const modelText = coach?.modelText || sup.modelText;
+        const modelHighlights = Array.isArray(coach?.modelHighlights) ? coach.modelHighlights : [];
+        return `
       <div class="p-4 rounded-xl bg-white border border-cream-border space-y-2.5 shadow-xs">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-extrabold text-gray-900">${escapeHtml(sup.modelTitle)}</div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-extrabold text-gray-900">${escapeHtml(modelTitle)}</div>
           <div class="flex items-center gap-1.5">
             <button type="button" id="wrSpeakModelBtn" class="px-2.5 py-1 rounded-lg bg-gray-50 hover:bg-honey-50 border border-cream-border text-[11px] font-bold text-honey-700 inline-flex items-center gap-1">
               <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-volume-2"/></svg> Nghe mẫu
@@ -551,9 +556,19 @@ function renderCoachPanelBody(tab, unitObj, topic, coach, draft, analysis, unitV
           </div>
         </div>
         ${uiState.writingShowModel ? `
-          <p class="text-[13px] text-gray-800 leading-relaxed whitespace-pre-line bg-[#FAF8F5] p-3.5 rounded-lg border border-cream-border">${escapeHtml(sup.modelText)}</p>
+          <p class="text-[13px] text-gray-800 leading-relaxed whitespace-pre-line bg-[#FAF8F5] p-3.5 rounded-lg border border-cream-border">${escapeHtml(modelText)}</p>
+          ${modelHighlights.length ? `
+            <div class="p-3 rounded-lg bg-[#F0FDFA] border border-[#CCFBF1] space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F766E]">Điểm ăn điểm theo tiêu chí chấm bài</div>
+              <ul class="space-y-1 text-[12px] text-gray-800 leading-relaxed">
+                ${modelHighlights.map(hl => `<li class="flex items-start gap-1.5"><span class="text-[#0F766E] font-bold shrink-0">✓</span><span>${escapeHtml(hl)}</span></li>`).join("")}
+              </ul>
+            </div>
+          ` : ""}
         ` : `<p class="text-xs text-gray-500">Hãy tự viết ít nhất 100 từ trước khi mở bài mẫu để luyện phản xạ thi thật tốt nhất.</p>`}
       </div>
+        `;
+      })()}
     </div>
   `;
 }
@@ -590,6 +605,13 @@ export function renderWriting() {
   const masterGuide = db.WRITING_MASTER_GUIDE || null;
 
   const allTopicsFlat = db.WRITING_UNITS.flatMap(u => u.topics.map(t => ({ unit: u.unit, id: t.id })));
+  const featuredTopics = db.WRITING_UNITS.flatMap(u =>
+    u.topics.filter(t => t.featured).map(t => ({
+      unit: u.unit,
+      id: t.id,
+      label: t.shortHotLabel || `U${u.unit} · ${t.title}`
+    }))
+  );
   const flatTopicIdx = Math.max(0, allTopicsFlat.findIndex(x => x.id === topic.id));
 
   // Quick-insert bar connectors (deduplicated, single-row horizontal scroll)
@@ -644,7 +666,7 @@ export function renderWriting() {
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <span class="px-2.5 py-1 rounded-lg bg-cream-bg border border-cream-border text-xs font-bold text-ink-600 tabular-nums">
-              Đã luyện: <strong class="text-leaf-600">${totalDraftsSaved}/50</strong>
+              Đã luyện: <strong class="text-leaf-600">${totalDraftsSaved}/${allTopicsFlat.length}</strong>
             </span>
             ${masterGuide ? `
               <button id="wrToggleMasterGuideBtn" type="button" class="h-9 px-3 rounded-xl border text-xs font-bold transition inline-flex items-center gap-1.5 ${
@@ -656,6 +678,23 @@ export function renderWriting() {
             ` : ""}
           </div>
         </div>
+
+        ${featuredTopics.length ? `
+          <div id="wrHotTopicsStrip" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-cream-border/70">
+            <span class="text-[11px] font-extrabold text-[#B45309] uppercase tracking-wider inline-flex items-center gap-1 shrink-0 mr-0.5">🔥 Trọng tâm thi:</span>
+            ${featuredTopics.map(ft => {
+              const isAct = ft.id === topic.id;
+              return `
+                <button type="button" data-hot-unit="${ft.unit}" data-hot-topic="${ft.id}"
+                  class="wr-hot-topic-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition whitespace-nowrap ${
+                    isAct
+                      ? "bg-[#C2592B] text-white border-[#C2592B] shadow-xs"
+                      : "bg-[#FFF7ED] hover:bg-[#FFEDD5] text-[#9A3412] border-[#FED7AA]"
+                  }">${escapeHtml(ft.label)}</button>
+              `;
+            }).join("")}
+          </div>
+        ` : ""}
 
         ${masterGuide && uiState.writingShowMasterGuide ? `
           <div id="wrMasterGuidePanel" class="p-4 rounded-xl bg-[#FAF8F5] border border-cream-border space-y-3">
@@ -690,7 +729,7 @@ export function renderWriting() {
                     active ? "bg-honey-500 text-white border-honey-500" : "bg-gray-50 text-gray-700 border-cream-border hover:bg-honey-50"
                   }">
                     <span>Unit ${u.unit}</span>
-                    ${uDone > 0 ? `<span class="text-[10px] px-1 rounded ${active ? "bg-white/25 text-white" : "bg-emerald-100 text-emerald-700"}">${uDone}/5</span>` : ""}
+                    ${uDone > 0 ? `<span class="text-[10px] px-1 rounded ${active ? "bg-white/25 text-white" : "bg-emerald-100 text-emerald-700"}">${uDone}/${u.topics.length}</span>` : ""}
                   </button>
                 `;
               }).join("")}
@@ -704,8 +743,8 @@ export function renderWriting() {
                     active ? "bg-honey-50 border-honey-400 text-honey-900 font-extrabold" : "bg-white border-cream-border hover:bg-gray-50 text-gray-700 font-semibold"
                   }">
                     <div class="min-w-0">
-                      <div class="text-xs leading-snug line-clamp-2">${t.num}. ${escapeHtml(t.title)}</div>
-                      <div class="text-[10px] text-gray-400 mt-0.5">${escapeHtml(t.targetWords)}</div>
+                      <div class="text-xs leading-snug line-clamp-2">${t.featured ? `<span class="text-[#C2592B] font-black">★ </span>` : ""}${t.num}. ${escapeHtml(t.title)}</div>
+                      <div class="text-[10px] text-gray-400 mt-0.5">${escapeHtml(t.targetWords)}${t.featured ? " · Trọng tâm thi" : ""}</div>
                     </div>
                     ${wc > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${wc >= 135 ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"}">${wc}w</span>` : ""}
                   </button>
@@ -942,6 +981,15 @@ export function renderWriting() {
     renderWriting();
   }));
 
+  el.querySelectorAll(".wr-hot-topic-btn").forEach(btn => btn.addEventListener("click", () => {
+    playKeyClick();
+    uiState.activeWritingUnit = Number(btn.dataset.hotUnit || 1);
+    uiState.activeWritingTopicId = btn.dataset.hotTopic;
+    uiState.writingSelectorOpen = false;
+    pendingExportPromptKey = null;
+    renderWriting();
+  }));
+
   // Mobile pane toggle
   el.querySelectorAll(".wr-mob-pane-btn").forEach(btn => btn.addEventListener("click", () => {
     playKeyClick();
@@ -994,7 +1042,8 @@ export function renderWriting() {
   });
   document.getElementById("wrSpeakModelBtn")?.addEventListener("click", () => {
     const sup = db.WRITING_SUPPORT_BY_UNIT[unitObj.unit] || db.WRITING_SUPPORT_BY_UNIT[1];
-    if (sup?.modelText) speakEnglish(sup.modelText, appState.accent, 0.92);
+    const spokenText = coach?.modelText || sup?.modelText;
+    if (spokenText) speakEnglish(spokenText, appState.accent, 0.92);
   });
 
   el.querySelectorAll(".wr-rubric-cb[data-wrubric]").forEach(cb => cb.addEventListener("change", () => {
